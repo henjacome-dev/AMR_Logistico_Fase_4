@@ -1,0 +1,16 @@
+variante,fold,n_train,n_test
+con_IQR,1,448,112
+con_IQR,2,448,112
+con_IQR,3,448,112
+con_IQR,4,448,112
+con_IQR,5,448,112
+sin_137,1,425,112
+sin_137,2,425,112
+sin_137,3,429,112
+sin_137,4,433,112
+sin_137,5,428,112
+IQR_solo_entrenamiento,1,425,112
+IQR_solo_entrenamiento,2,410,112
+IQR_solo_entrenamiento,3,429,112
+IQR_solo_entrenamiento,4,433,112
+IQR_solo_entrenamiento,5,428,112

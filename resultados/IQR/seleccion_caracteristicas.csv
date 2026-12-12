@@ -1,0 +1,4 @@
+variante,n_train,terna_elegida
+con_IQR,560,"r,b,G_C"
+sin_137,535,"r,b,G_C"
+IQR_solo_entrenamiento,535,"r,b,G_C"

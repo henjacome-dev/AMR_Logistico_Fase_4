@@ -1,0 +1,17 @@
+estacion,altura_mm,iluminacion,n,marcadas
+E1,50,normal,100,18
+E1,150,alta,100,44
+E1,150,baja,100,4
+E1,150,normal,100,0
+E2,50,normal,100,2
+E2,150,alta,100,32
+E2,150,baja,100,0
+E2,150,normal,100,26
+E3,50,normal,100,0
+E3,150,alta,100,0
+E3,150,baja,100,0
+E3,150,normal,100,8
+E4,50,normal,100,2
+E4,150,alta,100,0
+E4,150,baja,100,1
+E4,150,normal,100,0

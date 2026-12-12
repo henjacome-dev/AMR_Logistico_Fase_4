@@ -1,0 +1,45 @@
+particion                          iluminacion_alta  prueba  prueba_altura_50mm  validacion
+variante               modelo                                                              
+IQR_solo_entrenamiento Arbol                   0.75     1.0                0.75         1.0
+                       MLP                     1.00     1.0                1.00         1.0
+                       MLP_RGB                 0.25     1.0                0.25         1.0
+                       SVM                     0.75     1.0                1.00         1.0
+                       Umbral_HSV              1.00     1.0                1.00         1.0
+                       kNN                     0.75     1.0                1.00         1.0
+con_IQR                Arbol                   0.50     1.0                1.00         1.0
+                       MLP                     1.00     1.0                1.00         1.0
+                       MLP_RGB                 0.25     1.0                0.25         1.0
+                       SVM                     0.75     1.0                1.00         1.0
+                       Umbral_HSV              1.00     1.0                1.00         1.0
+                       kNN                     0.75     1.0                1.00         1.0
+sin_137                Arbol                   0.75     1.0                0.75         1.0
+                       MLP                     1.00     1.0                1.00         1.0
+                       MLP_RGB                 0.25     1.0                0.25         1.0
+                       SVM                     0.75     1.0                1.00         1.0
+                       Umbral_HSV              1.00     1.0                1.00         1.0
+                       kNN                     0.75     1.0                1.00         1.0
+              variante  k  n_train  inercia  silueta  ARI_train
+               con_IQR  4      560 1.859278 0.970512        1.0
+               sin_137  4      535 1.741651 0.971094        1.0
+IQR_solo_entrenamiento  4      535 1.741651 0.971094        1.0
+              variante  k        particion evaluacion   n      ARI  PCA_varianza
+               con_IQR  4 iluminacion_alta      comun 400 0.712743      0.999061
+               sin_137  4 iluminacion_alta      comun 400 0.712743      0.999108
+IQR_solo_entrenamiento  4 iluminacion_alta      comun 400 0.712743      0.999108
+                 variante  n_train terna_elegida
+0                 con_IQR      560       r,b,G_C
+1                 sin_137      535       r,b,G_C
+2  IQR_solo_entrenamiento      535       r,b,G_C
+variante     modelo    n  mediana_us   media_us     p95_us
+ con_IQR        kNN 1000    713.4535 745.012565  915.53175
+ con_IQR      Arbol 1000    100.6660 112.934475  162.10650
+ con_IQR        SVM 1000    110.5410 120.778177  158.66700
+ con_IQR        MLP 1000    154.5275 168.857048  225.00905
+ con_IQR Umbral_HSV 1000     14.3465  15.492320   15.70600
+ con_IQR    MLP_RGB 1000    148.0075 162.071585  213.30105
+ sin_137        kNN 1000    763.8545 813.067382 1098.57405
+ sin_137      Arbol 1000    102.1335 114.886374  177.45015
+ sin_137        SVM 1000    113.6910 128.972332  194.64220
+ sin_137        MLP 1000    154.3170 168.594425  226.36510
+ sin_137 Umbral_HSV 1000     14.3420  15.710351   16.12995
+ sin_137    MLP_RGB 1000    153.5710 182.563661  309.23805
