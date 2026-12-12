@@ -1,0 +1,28 @@
+4512026 bajo 1 coll 262 stop 0 success 1054 node 1709 false 0 echo 0.0 time 13.22952911026151
+4512026 bajo 2 coll 252 stop 444 success 1271 node 1944 false 0 echo 11.723 time 13.22952911026151
+4512026 bajo 3 coll 244 stop 2902 success 1227 node 1787 false 394 echo 9.6026 time 13.22952911026151
+4512026 medio 1 coll 1273 stop 0 success 164 node 407 false 0 echo 0.0 time 13.22952911026151
+4512026 medio 2 coll 1096 stop 463 success 198 node 471 false 0 echo 9.7296 time 13.22952911026151
+4512026 medio 3 coll 1055 stop 3350 success 208 node 456 false 219 echo 7.7352 time 13.22952911026151
+4512026 alto 1 coll 2302 stop 0 success 12 node 84 false 0 echo 0.0 time 13.22952911026151
+4512026 alto 2 coll 2144 stop 338 success 20 node 93 false 0 echo 6.2778 time 13.22952911026151
+4512026 alto 3 coll 2026 stop 2819 success 19 node 87 false 92 echo 5.1476 time 13.22952911026151
+4512026 sesgo 1 coll 4180 stop 0 success 2 node 51 false 0 echo 0.0 time 13.22952911026151
+4512026 sesgo 2 coll 3774 stop 596 success 4 node 58 false 0 echo 5.1088 time 13.22952911026151
+4512026 sesgo 3 coll 3673 stop 1239 success 3 node 54 false 50 echo 4.6254 time 13.22952911026151
+baseline 7812026 bajo {'colision': 304, 'fallo_nodo': 3029, 'fallo_salida': 429, 'margen_insuficiente': 195, 'exito_geometrico': 1043}
+baseline 7812026 medio {'colision': 1285, 'fallo_nodo': 3274, 'fallo_salida': 206, 'margen_insuficiente': 66, 'exito_geometrico': 169}
+baseline 7812026 alto {'colision': 2285, 'fallo_nodo': 2637, 'fallo_salida': 50, 'margen_insuficiente': 14, 'exito_geometrico': 14}
+baseline 7812026 sesgo {'colision': 4220, 'fallo_nodo': 725, 'fallo_salida': 29, 'margen_insuficiente': 22, 'exito_geometrico': 4}
+7812026 bajo 1 coll 304 stop 0 success 1043 node 1667 false 0 echo 0.0 time 13.22952911026151
+7812026 bajo 2 coll 287 stop 429 success 1240 node 1900 false 0 echo 11.7064 time 13.22952911026151
+7812026 bajo 3 coll 282 stop 2855 success 1223 node 1729 false 411 echo 9.614 time 13.22952911026151
+7812026 medio 1 coll 1285 stop 0 success 169 node 441 false 0 echo 0.0 time 13.22952911026151
+7812026 medio 2 coll 1085 stop 465 success 186 node 492 false 0 echo 9.7422 time 13.22952911026151
+7812026 medio 3 coll 1031 stop 3379 success 198 node 450 false 235 echo 7.7696 time 13.22952911026151
+7812026 alto 1 coll 2285 stop 0 success 14 node 78 false 0 echo 0.0 time 13.22952911026151
+7812026 alto 2 coll 2124 stop 342 success 21 node 90 false 0 echo 6.329 time 13.22952911026151
+7812026 alto 3 coll 1999 stop 2865 success 22 node 87 false 72 echo 5.194 time 13.22952911026151
+7812026 sesgo 1 coll 4220 stop 0 success 4 node 55 false 0 echo 0.0 time 13.22952911026151
+7812026 sesgo 2 coll 3812 stop 557 success 5 node 70 false 0 echo 5.101 time 13.22952911026151
+7812026 sesgo 3 coll 3675 stop 1236 success 6 node 68 false 44 echo 4.6058 time 13.22952911026151

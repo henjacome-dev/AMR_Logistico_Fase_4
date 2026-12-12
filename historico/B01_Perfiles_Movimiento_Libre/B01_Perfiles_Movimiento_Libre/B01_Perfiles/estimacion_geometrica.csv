@@ -1,0 +1,6 @@
+ensayo,pwm_pct,avance_m,desvio_m_derecha_positivo,curvatura_m_inv,theta_deg,trim_pp_estimado,uso
+L1,30,0.2,0.03,1.4669926650366745,17.061531219896263,3.0806845965770164,no usado: corto abortado
+SUELO_WIN01,30,0.47,-0.02,-0.18075011296882063,-4.873296493620262,-0.37957523723452335,no usado: signo opuesto
+SUELO_WIN02,30,1.06,,,,,no usado: signo desconocido; magnitud trim 0.186484
+M1,35,1.05,0.18,0.317208564631245,19.455157102803206,0.7771609833465504,usado: estimacion preliminar; abortado HTTP
+H1,40,1.07,0.23,0.38403740190348973,24.262642133265004,1.0753047253297714,usado: estimacion preliminar; abortado HTTP

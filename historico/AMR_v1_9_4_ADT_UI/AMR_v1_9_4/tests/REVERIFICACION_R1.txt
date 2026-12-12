@@ -1,0 +1,20 @@
+Reverificación del candidato V1.7.5 R1 contra V1.7.4
+Entorno host Linux; sin SDK completo ESP32.
+PASS V157: bounds, opposed wheels, physical signs, fixed references, 800 ms local deadline, trace, watchdog, STOP, OTA, legacy 15 s.
+PASS V163: 24 pattern/profile combinations, min floors, correction directions, start 010 only, 101 stop/transient, loss, junction, obstacle, stale, watchdog, STOP, OTA, deadline.
+PASS V170: three profiles, fresh 111 confirmation, 3-node route, no duplicate count, initial 111 excluded, rearm, trace, exit timeout, lost/ambiguous, obstacle/stale, lease/STOP/OTA/deadline, bounds.
+PASS V173: 15 profile/pattern combinations, duplicate sample, reset, timeout, ambiguous, strict wire parser, client/id/sequence ownership, gap metrics and late watchdog renewal rejected.
+PASS V174: prepare nonce, owner, guard, one-shot, expiry, wrap, cancel and strict commit parser.
+PASS V175: on-demand trace, OOM fail-closed, optional full nav trace, explicit release, retained data, compact node/stop events, coherent motor snapshot, sensor freshness/wrap, mode gates, CSV exact block bytes and abort. Trace row size (host)=16, compact ring=256 B.
+PASS V175 actual .ino WS handlers: rejection reasons, owner, expiry, first heartbeat timing, compact JSON 495 B vs 716 B legacy-format V175, bounds, STOP, watchdog, failed STARTED send.
+PASS V175 actual .ino calibration: OOM, 200 rows, byte-identical CSV, bounded blocks, retry after disconnect, retention/release and active capture rejection; host CalRow=20 B.
+PASS V175 Chromium WS mock: compact preview, detailed start rejection, prepare/commit, lost prepare no start, route selection, start, ack, count/position, incremental SVG, STOP, no periodic HTTP, one heartbeat pending, disconnect/fallback and no restart; mobile, no JS errors.
+PASS GZIP: exact byte roundtrip for 6 assets; local Python HTTP response bytes verified with urllib; Chromium DecompressionStream decode and desktop/mobile rendering, no JS errors. Direct Chromium HTTP navigation blocked by environment; not ESP32 HTTP test.
+PASS identidad LineFollower.h
+PASS identidad NodeTracker.h
+PASS identidad MotorModel.h
+PASS identidad Locomotion.h
+PASS identidad ACI_Model.h
+PASS identidad MicroROS_AP.h
+PASS identidad NavWire.h
+Compilación completa ESP32, OTA, mediciones CPU/heap y prueba física: NO EJECUTADAS.

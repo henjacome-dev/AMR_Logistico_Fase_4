@@ -1,0 +1,22 @@
+# AMR V1.8.1 — Ultrasonic Echo Management Hotfix
+
+Base: ZIP V1.8.0 Multi-Segment Mission Executor. Firmware fuente, no binario. Abrir `AMR_v1_8_1.ino` desde la carpeta del mismo nombre y compilar con la placa, particiones y librerías de V1.8.0. Conservar V1.8.0 para rollback. No se cambian pinout, credenciales, perfiles de navegación, tiempos de giro, centrado ni esquema/namespace NVS (`navprofiles180`, 17901). Los perfiles guardados en NVS se mantienen si la instalación no borra la memoria. No hay A* ni Mamdani.
+
+## Uso en `/mision`
+1. Arrancar con robot inmóvil. Comprobar los tres ultrasónicos por separado con una superficie plana a 30–60 cm, superior al umbral configurado; confirmar una distancia válida para cada sensor. Si se usa un umbral personalizado mayor, situar reflector por encima de dicho umbral. Retirar los reflectores.
+2. Abrir http://192.168.4.1/mision y elegir **OPEN SPACE — ensayo supervisado** en Política ultrasónica. Confirmar verificación desde el último arranque, posición/orientación y pista despejada. Mantener STOP y corte de alimentación accesibles. Comenzar con CONTROL 25 % y la prueba de centrado aislado. No usar en presencia de personas, mascotas o obstáculos que puedan no reflejar ultrasonido.
+3. Telemetría Eco F/I/D muestra `VALID`, `NO_ECHO`, `FAULT` o `STALE`. El valor frontal medido sigue siendo inválido cuando falta eco. Si `NO_ECHO` no permite arrancar, comprobar que cada sensor haya tenido una lectura válida desde el arranque y que la última supere el umbral de seguridad; un fallo detectado requiere un nuevo eco válido. El `111` de origen y el centrado válido siguen siendo requisitos.
+4. La política se fija en el plan autorizado por HTTP + WS; no se puede cambiar durante movimiento. STRICT predeterminado, no persistencia de OPEN SPACE, confirmación explícita por misión. El endpoint de staging admite `openSpace=0|1`, y `echoAck=1` obligatorio para 1. Las rutas históricas sin parámetro usan STRICT. El JSON de misión exporta `open_space`.
+5. Confirmar físicamente parada ante obstáculo frontal a velocidad baja, con margen suficiente y supervisión, antes de ejecutar una ruta de giros. La protección lateral sigue activa durante maniobras/recuperación, como antes. Los paneles históricos de seguimiento rectilíneo y diagnóstico siguen STRICT.
+
+## Semántica de adquisición
+- VALID: pulso completo, pin bajo, 20–4000 mm. Lectura sin alteraciones.
+- NO_ECHO: sin flanco ascendente durante el ciclo (pin bajo), o pulso completo fuera de rango superior dentro de 45 ms. No es una distancia medida.
+- FAULT: pin alto antes de disparo o al finalizar espera, pulso incompleto con flanco ascendente, pulso demasiado corto o anómalo. Fallo retenido hasta medida válida; el silencio no lo borra.
+- STALE: no hay muestras, adquisición suspendida o antigüedad superior a 350 ms en navegación (el perfil puede exigir menos). Diagnóstico conserva el límite histórico de 450 ms.
+- Ventana de eco: 30 → 45 ms para permitir el retorno de ECHO de módulos que emiten un pulso largo (~38 ms) sin blanco. Disparos separados 65 ms; ciclo nominal por sensor 195 ms, sin aumentar periodo ni bloquear adquisición IR. La latencia real requiere medición física.
+- En STRICT, ausencia de eco no habilita avance. En OPEN SPACE, el adaptador de control admite NO_ECHO fresco únicamente después de una medida válida desde arranque y conserva la última distancia real como límite interno. Si esa distancia no supera el umbral activo, no permite avance. No se fabrican distancias de 400 cm ni infinitos en telemetría, calibración o micro-ROS. Un nuevo eco válido entra inmediatamente en la lógica anterior. Los controles existentes de obstáculo, edad, IR, watchdog, timeout, OTA, etc. se mantienen.
+- NO_ECHO no prueba espacio libre: un sensor desconectado con pin bajo, un blanco absorbente, ángulos desfavorables o interferencia pueden producir ausencia de eco incluso tras una comprobación válida. No hay redundancia ni certificación de seguridad. El modo abierto reduce cobertura de protección y solo sirve para pruebas supervisadas.
+
+## Validación
+`python tests/run_v181.py` reproduce las 19 suites (g++ host y Python/Chromium). `tests/RESULTS_V181.txt` contiene resultados. Simulación del productor real extraído del .ino, adquisición, 36 comprobaciones adicionales durante maniobras, autorización, interfaz, pruebas anteriores. No se compiló con SDK ESP32 ni se probó hardware real. Verificar tamaño de binario, partición OTA y funcionamiento físico antes de uso.

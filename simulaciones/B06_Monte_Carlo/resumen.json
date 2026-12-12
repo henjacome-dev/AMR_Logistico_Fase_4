@@ -1,0 +1,270 @@
+{
+  "nominal": {
+    "n": 1,
+    "collision": 0,
+    "clearance_below_2_5": 0,
+    "node_valid": 1,
+    "exit_valid": 1,
+    "route_valid_no_collision": 1,
+    "sequence": 1,
+    "false111": 0,
+    "outcomes": {
+      "colision": 0,
+      "fallo_nodo": 0,
+      "fallo_salida": 0,
+      "margen_insuficiente": 0,
+      "exito_geometrico": 1
+    },
+    "clearance_percentiles": [
+      3.1093306277689883,
+      3.1093306277689883,
+      3.1093306277689883,
+      3.1093306277689883,
+      3.1093306277689883
+    ],
+    "node_error_angle_p95": 8.142219984546603e-13,
+    "node_error_xy_p95": 0.0012440727790199778,
+    "stage_collision_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "stage_min": [
+      5.458475905893028,
+      5.747294964437847,
+      5.747921588820539,
+      9.500038874038633,
+      5.458444428985022,
+      3.1093306277689883,
+      4.803086428187179,
+      6.562960321120748
+    ],
+    "end": [
+      52.000460321120755,
+      0.0011557774634696626,
+      -8.142219984546603e-13,
+      7
+    ]
+  },
+  "bajo": {
+    "n": 5000,
+    "collision": 262,
+    "clearance_below_2_5": 1885,
+    "node_valid": 1709,
+    "exit_valid": 2314,
+    "route_valid_no_collision": 1248,
+    "sequence": 2185,
+    "false111": 3019,
+    "outcomes": {
+      "colision": 262,
+      "fallo_nodo": 3029,
+      "fallo_salida": 461,
+      "margen_insuficiente": 194,
+      "exito_geometrico": 1054
+    },
+    "clearance_percentiles": [
+      0.0,
+      0.0,
+      3.0733516034684523,
+      5.255988539251438,
+      6.020088117562795
+    ],
+    "node_error_angle_p95": 8.300013464771595,
+    "node_error_xy_p95": 6.291039919324236,
+    "stage_collision_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      241,
+      21,
+      0
+    ],
+    "stage_min": [
+      4.551403321100439,
+      3.748268928882279,
+      3.7659167233824444,
+      5.901828273862709,
+      2.3725723432825987,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "end": [
+      55.27995567924555,
+      4.125738341670991,
+      6.633210946339762,
+      1
+    ]
+  },
+  "medio": {
+    "n": 5000,
+    "collision": 1273,
+    "clearance_below_2_5": 2439,
+    "node_valid": 407,
+    "exit_valid": 993,
+    "route_valid_no_collision": 225,
+    "sequence": 1005,
+    "false111": 2541,
+    "outcomes": {
+      "colision": 1273,
+      "fallo_nodo": 3320,
+      "fallo_salida": 182,
+      "margen_insuficiente": 61,
+      "exito_geometrico": 164
+    },
+    "clearance_percentiles": [
+      0.0,
+      0.0,
+      2.5788152472437997,
+      5.473083091634705,
+      6.838851850386401
+    ],
+    "node_error_angle_p95": 16.55520958008175,
+    "node_error_xy_p95": 12.903439394735367,
+    "stage_collision_counts": [
+      0,
+      0,
+      0,
+      0,
+      6,
+      1108,
+      159,
+      0
+    ],
+    "stage_min": [
+      3.7012361547262422,
+      1.5450769426416944,
+      1.5480568910786374,
+      2.7933891180328683,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "end": [
+      46.716634996069196,
+      -4.132873093365374,
+      -8.55059759065269,
+      4
+    ]
+  },
+  "alto": {
+    "n": 5000,
+    "collision": 2302,
+    "clearance_below_2_5": 3220,
+    "node_valid": 89,
+    "exit_valid": 303,
+    "route_valid_no_collision": 22,
+    "sequence": 454,
+    "false111": 2423,
+    "outcomes": {
+      "colision": 2302,
+      "fallo_nodo": 2614,
+      "fallo_salida": 62,
+      "margen_insuficiente": 10,
+      "exito_geometrico": 12
+    },
+    "clearance_percentiles": [
+      0.0,
+      0.0,
+      0.5801530574187338,
+      5.609297284087277,
+      9.317751886740282
+    ],
+    "node_error_angle_p95": 32.25268895573778,
+    "node_error_xy_p95": 24.50397090017246,
+    "stage_collision_counts": [
+      0,
+      16,
+      32,
+      6,
+      390,
+      1644,
+      214,
+      0
+    ],
+    "stage_min": [
+      1.6339728888381382,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "end": [
+      53.488097439964136,
+      -5.136972075392305,
+      -5.066101559887308,
+      7
+    ]
+  },
+  "sesgo": {
+    "n": 5000,
+    "collision": 4180,
+    "clearance_below_2_5": 4840,
+    "node_valid": 64,
+    "exit_valid": 1163,
+    "route_valid_no_collision": 33,
+    "sequence": 125,
+    "false111": 373,
+    "outcomes": {
+      "colision": 4180,
+      "fallo_nodo": 769,
+      "fallo_salida": 18,
+      "margen_insuficiente": 31,
+      "exito_geometrico": 2
+    },
+    "clearance_percentiles": [
+      0.0,
+      0.0,
+      0.0,
+      1.8905222904639125,
+      5.33150268195627
+    ],
+    "node_error_angle_p95": 16.860224546619946,
+    "node_error_xy_p95": 16.783365301292132,
+    "stage_collision_counts": [
+      0,
+      0,
+      1,
+      1,
+      644,
+      3276,
+      257,
+      1
+    ],
+    "stage_min": [
+      3.4622750597288494,
+      2.144351916496092,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "end": [
+      40.455286510005045,
+      -0.4677823171906471,
+      -3.8030421500325002,
+      2
+    ]
+  },
+  "tiempo_nominal": {
+    "distancia_cm": 73.48423561808293,
+    "giro_absoluto_deg": 407.6882711525848,
+    "limite_eje_s": 9.47665205111819,
+    "limite_rueda_s": 11.245099743722161,
+    "total_eje_s": 12.470186308692824,
+    "total_rueda_s": 14.238634001296795
+  }
+}

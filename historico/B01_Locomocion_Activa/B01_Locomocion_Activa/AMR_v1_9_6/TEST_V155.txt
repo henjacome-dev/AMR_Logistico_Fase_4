@@ -1,0 +1,3 @@
+PASS: rampa asc/desc, PWM independiente, inversión con cero y 100 ms, modo/canal/id, registro cronológico firmado, STOP, watchdog 500 ms, limite 15 s, fallo PWM, OTA, banco.
+PASS V155: raw regression separately; both/individual boost, cancellation, dynamic refs, minimums, reversal/dwell, trace phases, watchdog/OTA/PWM failure/timer.
+PASS: sintaxis JavaScript

@@ -1,0 +1,15 @@
+V1.9.2 Hotfix 1: targeted regression (host g++)
+Original header: expected compilation failure with Arduino EXTERNAL macro:
+/tmp/amr192fix/original.cpp:1:18: error: expected identifier before numeric constant
+    1 | #define EXTERNAL 0
+      |                  ^
+/tmp/amr192fix/original.h:4:115: note: in expansion of macro 'EXTERNAL'
+    4 | enum Origin:uint8_t { NONE, BUTTON, HIDDEN, PAGEHIDE, ACK_TIMEOUT, STATUS_TIMEOUT, START_TIMEOUT, START_REJECTED, EXTERNAL };
+      |                                                                                                                   ^~~~~~~~
+/tmp/amr192fix/original.cpp:1:18: error: expected '}' before numeric constant
+PASS V192: all stop origins, first cause preserved, stale scoped STOP rejected, emergency button global, unchanged 500ms watchdog.
+PASS V191: actual sparse trace replay, synthetic continuation, directional entry, transient 101/111, no 000 required, no duplicate 180 branch, bounded ambiguity, both directions and 3 profiles, safety.
+PASS V192 actual WS STOP and failureJson: scope, origin, duplicate, diagnostic export.
+PASS V181 route policy WS: strict reject, OPEN authorized, raw invalid preserved, STOP.
+PASS V175 actual .ino WS handlers: rejection reasons, owner, expiry, first heartbeat timing, compact JSON 1068 B vs 1289 B legacy-format V175, bounds, STOP, watchdog, failed STARTED send.
+3 targeted suites passed. Full 32-suite regression not rerun; ESP32 SDK and physical tests not performed.

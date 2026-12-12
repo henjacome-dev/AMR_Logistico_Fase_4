@@ -1,0 +1,28 @@
+=== tests/TEST_V178_HF1_CPP.cpp
+PASS HF1: both 120ms boundaries, all 5 profile/mode combinations, duplicates, accumulated exposure, no direct count, valid 111 after 90ms, unchanged fail-closed and experimental confirmation.
+=== tests/TEST_V178_CPP.cpp
+PASS V178 entry eligibility, 101 cumulative budget, duplicate samples, no 101 count, candidate loss, safety, experimental 40/50 reduction, fresh/time confirmation, exit rearm, three nodes.
+=== tests/TEST_V177_CONTEXT.cpp
+PASS V177 contextual: 24 legacy patterns, 15 individual exit cases, mixed exit, 101 transient/persistent/cumulative/duplicate, origin, no count, safety precedence and recovery exclusion.
+=== tests/TEST_V177_CPP.cpp
+PASS V177: 3 profiles, selected crossing PWM, fresh 111, valid 150ms rearm, 3 nodes, origin excluded, duplicate sample, four deviation directions, zero/STBY pause, forward arcs, recovery count and map uncertainty, no branch recount, bounded search, side freshness/clearance, frontal/IR/lease/deadline/STOP/OTA, two-search budget.
+=== tests/TEST_V177_LAUNCH.cpp
+PASS V177 launch: initial 55% launch all profiles, origin excluded, cancel on first non-111, no intermediate boost, selected PWM return, timeout, frontal, 000, watchdog, STOP.
+=== tests/TEST_V175_CPP.cpp
+PASS V175: on-demand trace, OOM fail-closed, optional full nav trace, explicit release, retained data, compact node/stop events, coherent motor snapshot, sensor freshness/wrap, mode gates, CSV exact block bytes and abort. Trace row size (host)=16, compact ring=256 B.
+=== tests/TEST_V174_CPP.cpp
+PASS V174: prepare nonce, owner, guard, one-shot, expiry, wrap, cancel and strict commit parser.
+=== tests/TEST_V157_CPP.txt
+PASS V157: bounds, opposed wheels, physical signs, fixed references, 800 ms local deadline, trace, watchdog, STOP, OTA, legacy 15 s.
+=== tests/TEST_V175_WIRE.py
+PASS V175 actual .ino WS handlers: rejection reasons, owner, expiry, first heartbeat timing, compact JSON 694 B vs 915 B legacy-format V175, bounds, STOP, watchdog, failed STARTED send.
+=== tests/TEST_V175_CSV.py
+PASS V175 actual .ino calibration: OOM, 200 rows, byte-identical CSV, bounded blocks, retry after disconnect, retention/release and active capture rejection; host CalRow=20 B.
+=== tests/TEST_V176_SENSORS.py
+PASS V176 actual lineRead: side mapping, raw values, validity, 350ms freshness boundary, wrap, OTA, polarity.
+=== tests/TEST_V177_BROWSER.py
+PASS V177 Chromium WS mock: recovery phases, frozen position and count, reacquisition, compact preview, detailed start rejection, prepare/commit, lost prepare no start, route selection, start, ack, count/position, incremental SVG, STOP, no periodic HTTP, one heartbeat pending, disconnect/fallback and no restart; mobile, no JS errors.
+=== tests/TEST_V174_GZIP.py
+PASS GZIP: exact byte roundtrip for 6 assets; local Python HTTP response bytes verified with urllib; Chromium DecompressionStream decode and desktop/mobile rendering, no JS errors. Direct Chromium HTTP navigation blocked by environment; not ESP32 HTTP test.
+
+No ESP32 toolchain or physical tests. Historic V163 excluded as documented in V178.

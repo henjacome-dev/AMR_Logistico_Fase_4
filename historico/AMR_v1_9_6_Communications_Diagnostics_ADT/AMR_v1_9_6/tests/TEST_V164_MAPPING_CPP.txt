@@ -1,0 +1,11 @@
+#include <cstdint>
+#include <cassert>
+#include <cstdio>
+#include "LineFollower.h"
+constexpr uint8_t N=3;
+static constexpr uint8_t IR[N] = {39,33,32};
+static constexpr uint8_t IR_ADC_INDEX[2] = {2,1};
+bool pins[40];
+bool digitalRead(uint8_t p){return pins[p];}
+uint8_t readIR(){uint8_t bits=0; for(uint8_t i=0;i<N;++i) bits|=(digitalRead(IR[i])?1:0)<<i;return bits;}
+int main(){assert(IR[IR_ADC_INDEX[0]]==32&&IR[IR_ADC_INDEX[1]]==33);for(unsigned mask=0;mask<8;++mask){pins[39]=mask&1;pins[33]=mask&2;pins[32]=mask&4;assert(readIR()==mask);for(uint8_t base: (uint8_t[3]){25,40,50}){auto c=LineFollower::patternCommand(readIR(),base);if(mask==1||mask==3)assert(c.left<c.right);if(mask==4||mask==6)assert(c.left>c.right);if(mask==5)assert(c.decision==LineFollower::AMBIGUOUS&&!c.left&&!c.right);}}puts("PASS: GPIO39 I, GPIO33 C, GPIO32 D; 24 pattern/profile combinations; ADC32/33 retained");}

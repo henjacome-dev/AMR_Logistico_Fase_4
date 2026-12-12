@@ -1,0 +1,4 @@
+#include "Locomotion.h"
+#include <cassert>
+#include <iostream>
+int main(){using namespace MotorModel;using namespace Locomotion;float p;for(int i=0;i<8;i++){assert(inverse(RPM_I[i],false,p)&&p==PWM_I[i]);}for(int i=0;i<6;i++){assert(inverse(RPM_D[i],true,p)&&p==PWM_D[i]);}assert(inverse(84,false,p)&&std::fabs(p-53.333333)<0.0001);assert(inverse(84,true,p)&&p==55);assert(!inverse(31,false,p));assert(!inverse(51,true,p));assert(!inverse(97,true,p));assert(!inverse(NAN,true,p));assert(inverse(0,true,p)&&p==0);assert(counts(60)==614&&counts(25)==256&&counts(35)==358);Command c;assert(solve(.19,0,c)==OK&&std::fabs(c.rpmI-c.rpmD)<.001);assert(solve(.1,0,c)==BELOW_MIN);assert(solve(0,0,c)==STOP);assert(solve(NAN,0,c)==INVALID);assert(solve(0,3,c)==OK&&c.rpmI<0&&c.rpmD>0);assert(solve(.4,0,c)==OK&&std::fabs(c.rpmI-96)<.001&&c.scale<1);assert(solve(.25,1,c)==OK&&c.rpmI<c.rpmD);std::cout<<"PASS LUT, límites, PWM, cinemática, saturación, NaN, parada, giro\n";}

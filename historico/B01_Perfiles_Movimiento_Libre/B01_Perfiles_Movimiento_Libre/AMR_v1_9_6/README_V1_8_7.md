@@ -1,0 +1,25 @@
+# AMR V1.8.7 — Runtime Reliability
+
+Base exacta: AMR_v1_8_6_Motion_Power_Optimization.zip. Código fuente Arduino, no binario. Abrir AMR_v1_8_7.ino desde la carpeta AMR_v1_8_7. Mantener el entorno Arduino/ESP32 y las librerías del proyecto anterior. No borrar NVS. Recargar la página /mision después de la actualización.
+
+## Comunicación
+- Solo en /mision, latido nominal cada 95 ms, evaluado por temporizador de navegador cada 40 ms. La ventana de hasta cinco secuencias pendientes evita bloquear cada latido a la espera de su ACK. Solo ACK de propietario, ID y secuencia válida progresiva renuevan la supervisión del navegador. Si no progresa el ACK durante 450 ms, se solicita STOP y se cierra la conexión. Si se pierde conexión, se pierde la concesión; no se reanuda automáticamente.
+- El watchdog local de locomoción del ESP32 permanece en 500 ms. El controlador comprueba el vencimiento antes de renovar. STOP, interbloqueo de inversión de 100 ms, pausa predeterminada de 150 ms, OTA y protección ultrasónica/IR no se relajan.
+- Para misiones multisegmento, el ACK se emite antes del snapshot y se difiere la telemetría al loop, coalesciendo solicitudes. Intervalo nominal de estado 400 ms (antes 200 ms); se conserva primera actualización y estado al terminar. Se atiende WS alrededor de las operaciones HTTP. No se deshabilita el STOP HTTP. Los otros paneles mantienen su contrato anterior.
+- /api/runtime añade ws_us_max, http_us_max, ota_us_max, route_status_us_max (incluye envío), hb_count y hb_gap_max (ms). Son máximos acumulados desde arranque para servicios de red y estadísticas de la última concesión WS; no implican causalidad de una parada.
+
+## Diagnóstico de terminación
+En /api/route/log y JSON exportado, el objeto `failure` es nulo al completar una maniobra con éxito. En fallos conserva resultado, instante relativo (ms), nodo estimado (A1=0, D2=13), orientación, fase previa al fallo, antigüedad del último latido, límites efectivos de antigüedad y estado de IR/frontal/izquierdo/derecho. `sample_source=evaluated` significa muestra usada por la decisión para LINE_STALE, LINE_OBSTACLE y ROUTE_SIDE_BLOCKED; `at_stop` significa snapshot tomado al desenergizar ante otras terminaciones. No se afirma que sea causa física del fallo. Las muestras se conservan en RAM hasta una nueva misión o reinicio.
+
+`stale_primary` indica una categoría priorizada de invalidez; `cause_mask` conserva condiciones simultáneas: 1 IR age; 2 IR invalid; 4 IR pattern invalid; 8 front age; 16 front invalid; 32 front ECHO FAULT; 64 front NO_ECHO no admitido; 128 front ECHO STALE; 256 front ECHO UNKNOWN; 512 otra condición STALE. Un valor cero no significa que una misión fallida no tenga causa: ver `result` y los canales laterales. `control_mm` es el valor usado por el control, puede ser el último válido en OPEN SPACE; no equivale a distancia física actual cuando ECHO no es VALID. `pattern_bits` usa bit 0=I, bit 1=C, bit 2=D; decimal 4=001, decimal 1=100. No cambian los códigos de resultado históricos ni las columnas de eventos.
+
+## Corrección lógica adicional, explícita
+Se detectó en V1.8.6 que el selector de rueda de corrección híbrida estaba invertido respecto a la convención física del proyecto A=derecha, B=izquierda. Ahora 001/011 ordena avanzar la rueda izquierda, 100/110 la derecha. Los valores de PWM, el impulso, el máximo temporal, las comprobaciones de patrón y las protecciones permanecen iguales. Los tests heredados V185/V186 se actualizaron únicamente en sus expectativas de sentido de corrección para reflejar esta corrección; se verifica PWM aplicado, no movimiento físico.
+
+## MN.H06 — prueba física
+- Ruta D2→C2→C1, exterior, orientación norte, híbrida, ensayo de un giro, MEDIUM 35%. Política CALIBRACIÓN solo en área despejada y con supervisión, confirmación de sensores y corte físico disponible.
+- Centrado híbrido hasta parada 730 ms, salida dinámica 445 ms, giros dinámicos 600/610 ms, giro estático izquierdo 600 ms, pausa 150 ms, readquisición 1000 ms, estabilidad 100 ms y 3 muestras. Impulso centrado 55/55 %, 100 ms. Corrección IR 350 ms, 45 %, impulso 55 %, mantenimiento 100 ms. No cambiar los parámetros durante esta prueba.
+- Reportar resultado, patrón final, ángulo, errores N-S/E-O, movimiento de corrección, JSON de misión. Si falla, capturar /api/runtime antes de reiniciar. No repetir automáticamente ni modificar umbrales de seguridad. Si persiste baja potencia, verificar tensión de alimentación bajo carga.
+
+## Validación y límites
+`python tests/run_v187.py` ejecuta 26 suites (17 C++ y 9 Python, incluidas pruebas Chromium). `tests/RESULTS_V187.txt` contiene la ejecución real en host. Los tests utilizan stubs/sensores simulados o navegador con transporte simulado, además de extraer funciones reales de la .ino. No se compiló con SDK ESP32, no se realizó OTA ni pruebas físicas; no se garantiza que una latencia real de red inferior a 500 ms permita continuar, ni que LINE_STALE desaparezca. Los fallos de comunicación/lectura deben detener el robot. Los 730 ms de centrado interior con MEDIUM/HIGH y la corrección IR siguen pendientes de validación física.

@@ -1,0 +1,22 @@
+#include "Locomotion.h"
+#include "MotorBench.h"
+#include <cassert>
+#include <iostream>
+int pins[64];uint32_t duty[8];bool fail=false;int64_t clockUs=0;
+using namespace MotorBench;
+void advance(int ms, uint32_t id=0){for(int n=0;n<ms;n+=10){clockUs+=10000;if(id && n%100==0)heartbeat(id);checkLocked(clockUs);}}
+int main(){assert(init());assert(!pins[STBY]);
+assert(startLoc(1,0,0,true,false,true,20,100));assert(st.appliedA==0&&st.appliedB==0);
+assert(!updateLoc(2,409,409,true,false,true));assert(!updateLoc(1,615,0,true,false,true));assert(!updateLoc(1,409,409,true,false,false));
+assert(updateLoc(1,409,409,true,false,true));advance(100,1);assert(st.appliedA==20&&st.appliedB==20);advance(1900,1);assert(st.appliedA==400);advance(100,1);assert(st.appliedA==409&&st.appliedB==409);assert(pins[AIN2]&&pins[BIN1]);
+assert(updateLoc(1,205,307,true,false,true));advance(100,1);assert(st.appliedA==389&&st.appliedB==389);advance(1100,1);assert(st.appliedA==205&&st.appliedB==307);
+assert(updateLoc(1,205,307,false,true,true));advance(1000,1);assert(st.appliedA==5&&st.appliedB==107&&pins[AIN2]&&pins[BIN1]);advance(100,1);assert(st.appliedA==0&&pins[AIN2]);advance(90,1);assert(st.appliedA==0&&pins[AIN2]);advance(10,1);assert(st.appliedA==20&&pins[AIN1]);advance(400,1);assert(st.appliedB==0&&pins[BIN1]);advance(100,1);assert(st.appliedB==20&&pins[BIN2]);advance(2000,1);assert(st.appliedA==205&&st.appliedB==307);
+assert(updateLoc(1,0,0,false,true,true));advance(1600,1);assert(st.appliedA==0&&st.appliedB==0&&active.load());stop(MANUAL);assert(!pins[STBY]&&!active.load());
+auto t=traceBatch(1,0);assert(t.id==1&&t.rows[0].event==0&&t.rows[1].event==1&&t.rows[1].ti==409&&t.rows[1].td==409);uint32_t n=0;Trace last{};while(n<t.total){t=traceBatch(1,n);for(unsigned i=0;i<t.next-t.first;i++){assert(t.rows[i].ms>=last.ms);last=t.rows[i];}n=t.next;}assert(last.event==13&&last.ai==0&&last.ad==0&&last.ti==0&&last.td==0);
+assert(startLoc(2,409,409,true,false,true,51,20));advance(490);assert(active.load());advance(10);assert(!active.load()&&st.result==LEASE_LOST&&!pins[STBY]);t=traceBatch(2,0);assert(t.rows[t.next-1].event==14);
+assert(startLoc(3,409,409,true,false,true));advance(15000,3);assert(!active.load()&&st.result==COMPLETE&&!pins[STBY]);
+assert(startLoc(4,409,409,true,false,true));advance(20,4);fail=true;advance(20,4);assert(!pins[STBY]&&!active.load()&&st.result==PWM_ERROR&&!st.ready);fail=false;st.ready=true;
+assert(!startLoc(5,200,200,true,false,false));assert(startLoc(5,409,409,true,false,false));stop(OTA_STOP);assert(!pins[STBY]);
+assert(start(6,3,40,true,false));assert(!updateLoc(6,400,400,true,false,true));advance(15000,6);assert(st.result==COMPLETE&&!pins[STBY]);
+std::cout<<"PASS: rampa asc/desc, PWM independiente, inversión con cero y 100 ms, modo/canal/id, registro cronológico firmado, STOP, watchdog 500 ms, limite 15 s, fallo PWM, OTA, banco.\n";
+}

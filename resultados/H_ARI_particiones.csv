@@ -1,0 +1,5 @@
+particion,n,ARI
+entrenamiento,560,1.0
+prueba,120,1.0
+validacion,120,1.0
+iluminacion_alta,400,0.712742980561555

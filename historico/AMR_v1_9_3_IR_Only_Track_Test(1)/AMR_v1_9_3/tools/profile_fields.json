@@ -1,0 +1,632 @@
+[
+  [
+    "duration",
+    "Duración global ms (0 = ilimitada)",
+    0,
+    60000,
+    15000
+  ],
+  [
+    "segment",
+    "Tiempo nominal por segmento ms",
+    500,
+    10000,
+    5000
+  ],
+  [
+    "segmentMax",
+    "Tiempo máximo por segmento ms",
+    1000,
+    30000,
+    15000
+  ],
+  [
+    "speed",
+    "Velocidad de referencia mm/s",
+    20,
+    400,
+    90
+  ],
+  [
+    "period",
+    "Control normal ms",
+    10,
+    50,
+    10
+  ],
+  [
+    "crossPeriod",
+    "Control cruce ms",
+    10,
+    50,
+    10
+  ],
+  [
+    "recPeriod",
+    "Control recuperación ms",
+    10,
+    50,
+    10
+  ],
+  [
+    "rampStep",
+    "Rampa normal (cuentas LEDC)",
+    10,
+    102,
+    102
+  ],
+  [
+    "rampMs",
+    "Rampa normal ms",
+    10,
+    100,
+    10
+  ],
+  [
+    "crossStep",
+    "Rampa cruce (cuentas LEDC)",
+    10,
+    102,
+    102
+  ],
+  [
+    "crossMs",
+    "Rampa cruce ms",
+    10,
+    100,
+    10
+  ],
+  [
+    "recStep",
+    "Rampa recuperación (cuentas LEDC)",
+    10,
+    102,
+    102
+  ],
+  [
+    "recMs",
+    "Rampa recuperación ms",
+    10,
+    100,
+    10
+  ],
+  [
+    "nodeSamples",
+    "Muestras 111",
+    2,
+    20,
+    2
+  ],
+  [
+    "nodeMs",
+    "Confirmación 111 ms",
+    0,
+    500,
+    0
+  ],
+  [
+    "exitSamples",
+    "Muestras rearme",
+    3,
+    30,
+    3
+  ],
+  [
+    "exitMs",
+    "Línea válida para rearme ms",
+    100,
+    1000,
+    150
+  ],
+  [
+    "minExit",
+    "Mínimo desde nodo ms",
+    100,
+    1000,
+    150
+  ],
+  [
+    "maxExit",
+    "Timeout salida ms",
+    500,
+    3000,
+    1500
+  ],
+  [
+    "entry101",
+    "Tolerancia entrada 101 ms",
+    0,
+    300,
+    120
+  ],
+  [
+    "exit101",
+    "Tolerancia salida 101 ms",
+    0,
+    300,
+    120
+  ],
+  [
+    "gateMin",
+    "Inicio ventana % nominal",
+    20,
+    100,
+    55
+  ],
+  [
+    "gateMax",
+    "Fin ventana % nominal",
+    100,
+    250,
+    180
+  ],
+  [
+    "trackAge",
+    "Historial válido ms",
+    10,
+    100,
+    100
+  ],
+  [
+    "badSamples",
+    "Muestras fallo ambiguo",
+    2,
+    5,
+    2
+  ],
+  [
+    "lossSamples",
+    "Muestras pérdida",
+    2,
+    5,
+    2
+  ],
+  [
+    "pause",
+    "Pausa recuperación ms",
+    50,
+    300,
+    100
+  ],
+  [
+    "search",
+    "Arco máximo ms",
+    100,
+    500,
+    350
+  ],
+  [
+    "recovery",
+    "Episodio máximo ms",
+    200,
+    1200,
+    700
+  ],
+  [
+    "attempts",
+    "Búsquedas máximas",
+    0,
+    3,
+    2
+  ],
+  [
+    "memory",
+    "Memoria desviación ms",
+    50,
+    600,
+    400
+  ],
+  [
+    "exitMemory",
+    "Memoria desviación en salida ms",
+    50,
+    3000,
+    1500
+  ],
+  [
+    "align",
+    "Estabilidad centrada ms",
+    50,
+    500,
+    100
+  ],
+  [
+    "alignSamples",
+    "Muestras estabilización",
+    3,
+    30,
+    3
+  ],
+  [
+    "arcLI",
+    "Arco izquierda I %",
+    0,
+    60,
+    0
+  ],
+  [
+    "arcLD",
+    "Arco izquierda D %",
+    0,
+    60,
+    40
+  ],
+  [
+    "arcRI",
+    "Arco derecha I %",
+    0,
+    60,
+    35
+  ],
+  [
+    "arcRD",
+    "Arco derecha D %",
+    0,
+    60,
+    0
+  ],
+  [
+    "boostI",
+    "Impulso individual I %",
+    25,
+    60,
+    55
+  ],
+  [
+    "boostD",
+    "Impulso individual D %",
+    20,
+    60,
+    35
+  ],
+  [
+    "bothI",
+    "Impulso simultáneo I %",
+    25,
+    60,
+    55
+  ],
+  [
+    "bothD",
+    "Impulso simultáneo D %",
+    20,
+    60,
+    55
+  ],
+  [
+    "boostHold",
+    "Impulso mantenimiento ms",
+    100,
+    400,
+    200
+  ],
+  [
+    "launch",
+    "Límite lanzamiento ms",
+    100,
+    500,
+    400
+  ],
+  [
+    "boostStep",
+    "Rampa impulso cuentas LEDC",
+    10,
+    102,
+    102
+  ],
+  [
+    "boostMs",
+    "Rampa impulso ms",
+    10,
+    50,
+    20
+  ],
+  [
+    "minI",
+    "Mínimo I %",
+    25,
+    40,
+    25
+  ],
+  [
+    "minD",
+    "Mínimo D %",
+    20,
+    40,
+    20
+  ],
+  [
+    "front",
+    "Distancia frontal mínima mm",
+    200,
+    1000,
+    200
+  ],
+  [
+    "side",
+    "Distancia lateral mínima mm",
+    200,
+    1000,
+    200
+  ],
+  [
+    "irAge",
+    "Antigüedad máxima IR ms",
+    20,
+    100,
+    100
+  ],
+  [
+    "usAge",
+    "Antigüedad máxima US ms",
+    200,
+    350,
+    350
+  ],
+  [
+    "track1I",
+    "Seguimiento 100 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "track1D",
+    "Seguimiento 100 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "track2I",
+    "Seguimiento 010 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "track2D",
+    "Seguimiento 010 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "track3I",
+    "Seguimiento 110 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "track3D",
+    "Seguimiento 110 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "track4I",
+    "Seguimiento 001 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "track4D",
+    "Seguimiento 001 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "track6I",
+    "Seguimiento 011 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "track6D",
+    "Seguimiento 011 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "cross1I",
+    "Cruce 100 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "cross1D",
+    "Cruce 100 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "cross2I",
+    "Cruce 010 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "cross2D",
+    "Cruce 010 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "cross3I",
+    "Cruce 110 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "cross3D",
+    "Cruce 110 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "cross4I",
+    "Cruce 001 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "cross4D",
+    "Cruce 001 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "cross6I",
+    "Cruce 011 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "cross6D",
+    "Cruce 011 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "rec1I",
+    "Estabilización 100 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "rec1D",
+    "Estabilización 100 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "rec2I",
+    "Estabilización 010 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "rec2D",
+    "Estabilización 010 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "rec3I",
+    "Estabilización 110 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "rec3D",
+    "Estabilización 110 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "rec4I",
+    "Estabilización 001 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "rec4D",
+    "Estabilización 001 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "rec6I",
+    "Estabilización 011 I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "rec6D",
+    "Estabilización 011 D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "junctionI",
+    "111 cruce I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "junctionD",
+    "111 cruce D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "entryI",
+    "101 entrada I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "entryD",
+    "101 entrada D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "exitI",
+    "101 salida I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "exitD",
+    "101 salida D %",
+    0,
+    60,
+    25
+  ],
+  [
+    "launchI",
+    "Lanzamiento inicial I %",
+    0,
+    60,
+    25
+  ],
+  [
+    "launchD",
+    "Lanzamiento inicial D %",
+    0,
+    60,
+    25
+  ]
+]

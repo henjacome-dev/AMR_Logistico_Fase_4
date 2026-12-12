@@ -1,0 +1,17 @@
+PASS init: STBY low
+PASS invalid parameters
+PASS individual PWM and duplicate start rejected
+PASS heartbeat expiry and stale id
+PASS both motors / reverse A / 15 s cutoff
+PASS manual stop
+PASS OTA stop
+PASS PWM failure disables bridge
+
+PASS HTML embebido y sintaxis JS: PANEL.html
+PASS HTML embebido y sintaxis JS: CALIBRACION.html
+PASS HTML embebido y sintaxis JS: MOTORES.html
+PASS 18 GPIO sin duplicacion
+PASS ACI_Model.h identico a V1.4.3
+PASS 5 interbloqueos de configuracion
+
+Prueba C++ de escritorio con GPIO, PWM, reloj y FreeRTOS simulados; no valida concurrencia real, compilacion ESP32 ni hardware.

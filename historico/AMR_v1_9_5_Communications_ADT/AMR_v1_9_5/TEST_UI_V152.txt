@@ -1,0 +1,1 @@
+PASS: Chromium with simulated HTTP responses: slow decimal/negative typing, focus, four presets preview only, arm gate, start, running lock, applied PWM, STOP, offline state, recovery disarmed, mobile and desktop width, no JS errors. Hardware and ESP32 compilation pending.

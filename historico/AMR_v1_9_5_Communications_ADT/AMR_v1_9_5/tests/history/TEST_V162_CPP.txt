@@ -1,0 +1,32 @@
+#include "MotorBench.h"
+#include <cassert>
+#include <iostream>
+#include <cstring>
+int pins[64];uint32_t duty[8];bool fail=false;int64_t clockUs=0;
+using namespace MotorBench;
+LineFollower::Sample sample{2,true,true,500};
+LineFollower::Sample reader(){return sample;}
+void advance(int ms,uint32_t id=0){for(int n=0;n<ms;n+=10){clockUs+=10000;if(id&&n%100==0)heartbeat(id);checkLocked(clockUs);}}
+uint16_t counts(uint8_t p){return (p*1023+50)/100;}
+bool go(uint32_t id,uint32_t ms=1000,uint8_t base=40){return startLoc(id,counts(base),counts(base),true,false,true,51,20,true,200,ms,false,reader,base);}
+int main(){using namespace LineFollower;assert(init());
+const uint8_t slow[8][2]={{0,0},{25,35},{25,25},{25,30},{30,20},{0,0},{25,20},{0,0}};
+for(uint8_t base:{25,40,50}){
+ for(uint8_t b=0;b<8;++b){sample={b,true,true,500};auto c=decide(sample,base);auto p=patternCommand(b,base);assert(c.decision==p.decision&&c.left==p.left&&c.right==p.right);assert(canStart(sample,base)==(b==2));
+ if(b==0||b==5||b==7){assert(c.decision==(b==0?LOST:b==5?AMBIGUOUS:JUNCTION)&&!c.left&&!c.right);}else{assert(c.decision==TRACK);assert(c.left>=MIN_LEFT&&c.right>=MIN_RIGHT&&c.left<=60&&c.right<=60);if(base!=25){int delta[]={0,-10,0,-5,10,0,5,0};assert(c.left==base+delta[b]&&c.right==base-delta[b]);}assert((b==1||b==3)?c.left<c.right:(b==4||b==6)?c.left>c.right:c.left==c.right);}if(base==25)assert(c.left==slow[b][0]&&c.right==slow[b][1]);
+ }
+ sample={5,true,true,500};assert(!go(1,1000,base));sample.bits=2;assert(go(2,1000,base));assert(pins[AIN2]&&pins[BIN1]);assert(!updateLoc(2,500,500,true,false,true,true));advance(450,2);assert(st.appliedA>=MIN_A&&st.appliedB>=MIN_B);
+ for(uint8_t b:{1,3,4,6,2}){sample.bits=b;advance(20,2);auto c=patternCommand(b,base);assert(st.targetB==counts(c.left)&&st.targetA==counts(c.right));}
+ sample.bits=5;advance(20,2);assert(active.load());sample.bits=2;advance(20,2);assert(active.load());sample.bits=5;advance(40,2);assert(st.result==LINE_AMBIGUOUS&&!pins[STBY]&&!active.load());
+ for(uint8_t b:{0,7}){sample.bits=2;assert(go(3,1000,base));advance(20,3);sample.bits=b;advance(40,3);assert(st.result==(b==0?LINE_LOST:LINE_JUNCTION)&&!pins[STBY]);}
+ sample={2,true,true,200};assert(!go(4,1000,base));sample.frontMm=500;sample.irFresh=false;assert(!go(4,1000,base));sample.irFresh=true;sample.frontFresh=false;assert(!go(4,1000,base));sample.frontFresh=true;
+ assert(go(5,1000,base));sample.frontMm=200;advance(20,5);assert(st.result==LINE_OBSTACLE&&!pins[STBY]);sample.frontMm=500;
+ assert(go(6,1000,base));sample.irFresh=false;advance(20,6);assert(st.result==LINE_STALE&&!pins[STBY]);sample.irFresh=true;
+ assert(go(7,1000,base));sample.frontFresh=false;advance(20,7);assert(st.result==LINE_STALE&&!pins[STBY]);sample.frontFresh=true;
+ assert(go(8,1000,base));advance(500);assert(st.result==LEASE_LOST&&!pins[STBY]);
+ assert(go(9,1000,base));stop(MANUAL);assert(st.result==MANUAL&&!pins[STBY]);assert(go(10,1000,base));stop(OTA_STOP);assert(st.result==OTA_STOP&&!pins[STBY]);
+ assert(go(11,1000,base));advance(1000,11);assert(st.result==COMPLETE&&!pins[STBY]);
+ }
+ assert(!validBase(20)&&!validBase(30)&&!validBase(45));assert(!go(12,999,25)&&!go(12,5001,25));assert(std::strstr(actionLabel(5),"Indeterminado"));assert(decide({2,true,true,201},25).decision==TRACK);
+ std::cout<<"PASS V162: 24 pattern/profile combinations, min floors, correction directions, start 010 only, 101 stop/transient, loss, junction, obstacle, stale, watchdog, STOP, OTA, deadline.\n";
+}

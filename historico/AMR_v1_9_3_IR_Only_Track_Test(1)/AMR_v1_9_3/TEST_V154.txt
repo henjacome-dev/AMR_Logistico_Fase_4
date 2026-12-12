@@ -1,0 +1,5 @@
+C++ host con stubs: PASS rampa asc/desc, PWM independiente, inversión con cero y 100 ms, modo/canal/id, registro cronológico firmado, STOP, watchdog 500 ms, limite 15 s, fallo PWM, OTA, banco.
+Chromium mock: PASS foco, modos, preview, start/arm, PWM dinámico, deslizadores, cero, STOP, CSV, reconexión desarmada, ancho móvil/PC, sin errores JS.
+Node --check: PASS.
+Identidad de archivos ACI_Model.h, MicroROS_AP.h, Locomotion.h, MotorModel.h, PANEL.html y CALIBRACION.html: PASS.
+Compilación ESP32 y hardware: PENDIENTE.

@@ -1,0 +1,5 @@
+PASS C++ V170/V163/V157 (host, stubs).
+PASS Chromium V172: simulated mission.
+PASS Chromium five panels, CSS injected, offline fetch.
+PASS static preservation: ids/scripts and control code.
+Not tested: ESP32 compile, actual HTTP CSS delivery, OTA, hardware.

@@ -1,0 +1,21 @@
+=== TEST_V180_BROWSER.py
+PASS V184 browser (including explicit calibration authorization): deterministic/custom maps, adjacency, uncalibrated centering gate, staged plan, WS start/heartbeat, active lock, STOP, JSON export, mobile.
+=== TEST_V181_ACQUISITION.py
+PASS V181 actual pollUltrasonic/recordRange/rangeJson: 38ms timeout pulse, no rise, pre-high/stuck-high, fault latch, real measurement clears fault, raw JSON null, retained prior valid, cadence and stale.
+=== TEST_V187_BROWSER.py
+PASS V187 browser: 320ms ACK delay, independent heartbeat cadence, bounded in-flight window, invalid/duplicate ACK rejected, missing ACK causes STOP and disconnect.
+=== TEST_V192_BROWSER.py
+PASS V192 browser: 600ms ACK delay, bounded window, timeout origin and RTT metadata, idle tab does not STOP.
+=== TEST_V194_BROWSER.py
+PASS V194 browser: ADT calibrated defaults, isolated lateral start, wire fields, active lock, local editing during link loss, selection retained on reconnect, no auto-arm, mobile.
+=== TEST_V194_LINE_BROWSER.py
+PASS V194 LINEA browser: fresh IR distinguished from invalid frontal, no unsafe start, editable draft during offline, apply blocked.
+=== TEST_V195_GUARD.py
+PASS V195 HTTP guard: active, prepare, OTA, contention, STOP exception, release before rejection.
+PASS V195 integration invariants: isolated HTTP, deferred OTA and WS upgrade, nonblocking app TX, 500 ms watchdog.
+=== TEST_V195_TX.py
+PASS V195 actual nonblocking adapter: single write, frame, transient drop, partial/fatal close, invalid client.
+=== TEST_V196_BROWSER.py
+PASS V196 browser: event-loop stall detection, bounded send/ACK history, STOP freeze, combined export with matching IDs, reconnect retention and no rearm.
+=== TEST_V196_ENDPOINT.py
+PASS V196 exact diagnostic endpoints: stopped-only, correct mission ID, JSON bounds, ring and terminal data, runtime consistency.

@@ -1,0 +1,1 @@
+PASS: mock Chromium; slow decimal/negative typing, focus, four direction presets preview only, arm gate, start, running lock, applied PWM, STOP, offline state, recovery disarmed, mobile/desktop width, no JS errors.

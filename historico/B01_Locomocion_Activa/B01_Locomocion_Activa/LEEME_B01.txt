@@ -1,0 +1,5 @@
+B01 ACTIVO — candidato V1.9.6-b01a
+Abrir AMR_v1_9_6/AMR_v1_9_6.ino y verificar compilacion antes de cargar.
+Protocolo y ejecutor en B01_Pruebas/README.md y b01_run.py.
+El directorio evidencia_B01 conserva evidencia historica del modelo de vista previa, no de movimiento activo.
+No modifica Mamdani ni sensores. Ensayo manual sin evitacion de obstaculos ni seguimiento de linea. Corte VM accesible. No cargar ni probar en suelo antes de verificar compilacion y prueba de banco.

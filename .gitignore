@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.h
+credentials.h
+build/
+.DS_Store
+Thumbs.db

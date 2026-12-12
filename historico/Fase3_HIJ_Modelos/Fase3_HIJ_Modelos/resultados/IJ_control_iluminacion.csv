@@ -1,0 +1,11 @@
+modelo,iluminacion_excluida,exactitud,f1_macro,aciertos,n
+kNN,baja,1.0,1.0,294,294
+Arbol,baja,1.0,1.0,294,294
+SVM,baja,1.0,1.0,294,294
+MLP,baja,1.0,1.0,294,294
+Umbral_HSV,baja,1.0,1.0,294,294
+kNN,normal,1.0,1.0,266,266
+Arbol,normal,1.0,1.0,266,266
+SVM,normal,1.0,1.0,266,266
+MLP,normal,1.0,1.0,266,266
+Umbral_HSV,normal,1.0,1.0,266,266

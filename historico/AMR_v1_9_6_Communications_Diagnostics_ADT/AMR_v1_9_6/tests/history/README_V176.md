@@ -1,0 +1,1 @@
+V170 y V173 son fixtures históricos. Las expectativas de rearme por cualquier patrón válido se verificaron en la base V175 y han sido reemplazadas intencionalmente en V176 por la confirmación centrada de 100 ms. Usar TEST_V176_CPP.cpp para validar la nueva semántica.

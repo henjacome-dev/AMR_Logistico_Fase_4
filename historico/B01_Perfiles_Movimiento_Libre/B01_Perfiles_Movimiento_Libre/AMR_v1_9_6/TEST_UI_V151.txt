@@ -1,0 +1,1 @@
+Node --check: PASS. Chromium headless with mocked fetch, 50 ms response delay: PASS slow typing, focus retention, values, polarity selectors, preview payload, running lock, STOP enabled, values preserved. HTTP navigation in environment blocked; no real ESP32 tested.

@@ -1,0 +1,526 @@
+{
+  "label": "SUELO_WIN01",
+  "setup": "suelo",
+  "created_utc": "2026-12-11T18:21:27.003736+00:00",
+  "requested_v_m_s": 0.11121749,
+  "duration_ms": 5000,
+  "before": {
+    "id": 1322588124,
+    "elapsed_ms": 1009,
+    "mask": 3,
+    "duty": 0,
+    "ra": true,
+    "rb": false,
+    "ready": true,
+    "result": "complete",
+    "blocked": false,
+    "start_guard": 2,
+    "locomotion": true,
+    "target_a": 0,
+    "target_b": 0,
+    "applied_a": 0,
+    "applied_b": 0
+  },
+  "preview": {
+    "id": 0,
+    "mode": "kin_ground",
+    "preview_only": true,
+    "active_supported": true,
+    "v_est_m_s": 0.111217,
+    "pwm_common_pct": 30.0,
+    "pwm_counts": 307,
+    "pwm_quantized_pct": 30.009775,
+    "v_quantized_est_m_s": 0.111277,
+    "omega_ref": 0,
+    "duration_ms": 0
+  },
+  "heartbeat": [
+    {
+      "sent_ms": 31.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 140.0,
+      "rtt_ms": 32.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 250.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 359.0,
+      "rtt_ms": 16.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 468.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 562.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 672.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 781.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 875.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 984.0,
+      "rtt_ms": 16.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1078.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1172.0,
+      "rtt_ms": 46.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1265.0,
+      "rtt_ms": 63.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1359.0,
+      "rtt_ms": 63.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1453.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1547.0,
+      "rtt_ms": 46.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1640.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1734.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1828.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1922.0,
+      "rtt_ms": 15.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2031.0,
+      "rtt_ms": 16.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2125.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2218.0,
+      "rtt_ms": 32.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2312.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2406.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2500.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2593.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2687.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2781.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2875.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2984.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3078.0,
+      "rtt_ms": 15.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3187.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3281.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3375.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3468.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3562.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3672.0,
+      "rtt_ms": 15.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3781.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3890.0,
+      "rtt_ms": 16.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4000.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4109.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4218.0,
+      "rtt_ms": 16.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4312.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4406.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4500.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4593.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4703.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4812.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4922.0,
+      "rtt_ms": 15.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 5015.0,
+      "rtt_ms": 32.0,
+      "complete": true
+    }
+  ],
+  "start": {
+    "id": 4251901813,
+    "mode": "kin_ground",
+    "preview_only": false,
+    "active_supported": true,
+    "v_est_m_s": 0.111217,
+    "pwm_common_pct": 30.0,
+    "pwm_counts": 307,
+    "pwm_quantized_pct": 30.009775,
+    "v_quantized_est_m_s": 0.111277,
+    "omega_ref": 0,
+    "duration_ms": 5000
+  },
+  "after": {
+    "id": 4251901813,
+    "elapsed_ms": 5009,
+    "mask": 3,
+    "duty": 0,
+    "ra": true,
+    "rb": false,
+    "ready": true,
+    "result": "complete",
+    "blocked": false,
+    "start_guard": 3,
+    "locomotion": true,
+    "target_a": 0,
+    "target_b": 0,
+    "applied_a": 0,
+    "applied_b": 0
+  },
+  "stop_verified": true,
+  "trace": {
+    "metadata": {
+      "id": 4251901813,
+      "elapsed_ms": 5009,
+      "ready": true,
+      "blocked": false,
+      "result": "complete",
+      "locomotion": true,
+      "start_guard": 3,
+      "target_a": 0,
+      "target_b": 0,
+      "applied_a": 0,
+      "applied_b": 0,
+      "trace_id": 4251901813,
+      "first": 0,
+      "next": 16,
+      "oldest": 0,
+      "total": 16,
+      "comp": true,
+      "hold_ms": 200,
+      "ramp_step": 51,
+      "ramp_ms": 20,
+      "duration_ms": 5000,
+      "maneuver": false
+    },
+    "rows": [
+      [
+        0,
+        307,
+        307,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        307,
+        307,
+        0,
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        29,
+        307,
+        307,
+        102,
+        102,
+        2,
+        1,
+        1
+      ],
+      [
+        49,
+        307,
+        307,
+        204,
+        204,
+        2,
+        1,
+        1
+      ],
+      [
+        79,
+        307,
+        307,
+        306,
+        306,
+        2,
+        1,
+        1
+      ],
+      [
+        99,
+        307,
+        307,
+        408,
+        408,
+        2,
+        1,
+        1
+      ],
+      [
+        119,
+        307,
+        307,
+        510,
+        510,
+        2,
+        1,
+        1
+      ],
+      [
+        139,
+        307,
+        307,
+        563,
+        563,
+        2,
+        2,
+        2
+      ],
+      [
+        349,
+        307,
+        307,
+        563,
+        563,
+        2,
+        3,
+        3
+      ],
+      [
+        369,
+        307,
+        307,
+        512,
+        512,
+        2,
+        3,
+        3
+      ],
+      [
+        399,
+        307,
+        307,
+        461,
+        461,
+        2,
+        3,
+        3
+      ],
+      [
+        429,
+        307,
+        307,
+        410,
+        410,
+        2,
+        3,
+        3
+      ],
+      [
+        449,
+        307,
+        307,
+        359,
+        359,
+        2,
+        3,
+        3
+      ],
+      [
+        469,
+        307,
+        307,
+        308,
+        308,
+        2,
+        3,
+        3
+      ],
+      [
+        489,
+        307,
+        307,
+        307,
+        307,
+        2,
+        3,
+        3
+      ],
+      [
+        5009,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0,
+        0
+      ]
+    ],
+    "columns": [
+      "ms",
+      "target_i",
+      "target_d",
+      "applied_i",
+      "applied_d",
+      "event",
+      "phase_i",
+      "phase_d"
+    ]
+  },
+  "regime_verified": true,
+  "error": null,
+  "electrical_pass": true
+}

@@ -1,0 +1,20 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import json
+root=Path(__file__).resolve().parent.parent
+fixtures=json.loads((root/'tests/PROFILE_FIXTURES.json').read_text())
+state=dict(id=0,token=8,start_guard=9,ready=True,blocked=False,result='idle',elapsed_ms=0,ir_fresh=True,pattern='111',front_fresh=True,front_mm=500,centered=False,at_node_ready=True,target_i=0,target_d=0,applied_i=0,applied_d=0,nodes=0,node_goal=1)
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);p=b.new_page(viewport={'width':1000,'height':900},accept_downloads=True);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+ p.evaluate('''v=>{window.slots=v[0];window.mock=v[1];window.frames=[];window.forms=[];window.fetch=async(path,opt)=>{if(path.startsWith('/api/nav/profile?'))return {ok:true,json:async()=>structuredClone(slots[Number(path.split('=')[1])])};if(path==='/api/route/stage'){forms.push(Object.fromEntries(opt.body));mock.start_guard++;return {ok:true,json:async()=>({plan_id:77,guard:mock.start_guard})}}if(path.startsWith('/api/comms/log?'))return {ok:true,json:async()=>({id:55,accepted:2,records:[[100,1,0]]})};if(path==='/api/runtime')return {ok:true,json:async()=>({session_id:55,session_poll_gap_us_max:7000})};if(path==='/api/motor/stop')return {ok:true,json:async()=>({ok:true})};if(path.startsWith('/api/route/log?'))return {ok:true,json:async()=>({id:55,total:2,events:[[0,0,12,0,7],[10,108,12,0,7]]})};throw Error(path)};window.WebSocket=class{static OPEN=1;constructor(){this.readyState=0;setTimeout(()=>{this.readyState=1;this.onopen?.()},5)}reply(d){setTimeout(()=>{if(this.readyState===1)this.onmessage?.({data:JSON.stringify(d)})},1)}send(m){frames.push(m);let a=m.split(' ');if(m==='nav')this.reply(mock);if(a[0]==='prepare')this.reply({type:'prepared',seq:33});if(a[0]==='route'){mock={...mock,id:55,result:'running',route_phase:'follow',route_node:12,route_heading:0,route_goal:6,route_events:1};this.reply({type:'started',id:55,seq:33});}if(a[0]==='hb'){this.reply({type:'ack',id:55,seq:Number(a[3])});this.reply(mock)}if(a[0]==='stop'){mock={...mock,result:'manual',route_phase:'failed',route_events:2};this.reply({type:'stopped',id:55,seq:0});this.reply(mock)}}close(){this.readyState=3;}}}''',[fixtures,state])
+ html=(root/'MISION.html').read_text().replace('<link href="/ui.css" rel="stylesheet"/>','<style>'+(root/'UI_STYLE.css').read_text()+'</style>');p.set_content(html);p.wait_for_function('profile&&!loading',timeout=5000);assert p.locator('#routeText').inner_text()=='D1 → D2 → D3 → D4 → C4 → B4 → A4';assert p.locator('#start').is_disabled()
+ p.locator('#centerMs').fill('400');p.locator('#arm').check();p.wait_for_function('!document.querySelector("#start").disabled');p.locator('#start').click();p.wait_for_function('owner===55&&uiDiag.acks>=2');
+ # Force a browser event-loop stall in the mock, without any robot attached.
+ p.evaluate("()=>{const t=performance.now();while(performance.now()-t<560){}}")
+ p.wait_for_function('uiDiag.tick_gap_max_ms>=500');assert p.evaluate("uiDiag.records.some(r=>r[1]==='tick_gap'&&r[3]>=500)")
+ p.locator('#stop').click();p.wait_for_function('status.result==="manual"&&!busy');assert p.evaluate('uiDiag.finished&&uiDiag.end_reason==="button"');
+ with p.expect_download(timeout=5000) as d:p.locator('#export').click()
+ out=json.loads(Path(d.value.path()).read_text());assert out['ui_comms']['id']==55 and out['esp_comms']['id']==55 and out['runtime']['session_id']==55 and out['ui_comms']['tick_gap_max_ms']>=500
+ p.evaluate("disconnect();reconnectAt=performance.now()+30000");assert p.evaluate('uiSnapshot(55).finished&&uiSnapshot(56)===null');assert p.locator('#start').is_disabled();
+ p.evaluate("uiBegin(56);for(let i=0;i<150;i++)uiRecord('test',i);uiFinish('test');");assert p.evaluate("uiSnapshot(56).records.length===128&&uiSnapshot(56).total===151&&uiSnapshot(56).records[0][2]===23");assert not errors,errors;b.close()
+print('PASS V196 browser: event-loop stall detection, bounded send/ACK history, STOP freeze, combined export with matching IDs, reconnect retention and no rearm.')

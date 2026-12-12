@@ -1,0 +1,8 @@
+label,hb_ok,rtt_mean_ms,rtt_max_ms,max_gap_ms,duration_requested_ms,elapsed_ms,result,error,read_error,stop_verified
+BANCO01,10,20.931,26.113,100.528,1000,1000,complete,,,True
+L1,26,40.068,70.246,100.78999999999996,12000,3061,manual,TimeoutError: timed out,,True
+BANCO_WIN01,11,28.545,47.0,110.0,1000,1009,complete,,,True
+SUELO_WIN01,51,36.137,63.0,110.0,5000,5009,complete,,,True
+SUELO_WIN02,119,34.916,63.0,110.0,12000,12000,complete,,timed out,True
+M1,87,51.322,156.0,156.0,12000,9416,manual,URLError: <urlopen error timed out>,,True
+H1,72,46.931,94.0,110.0,12000,7853,manual,URLError: <urlopen error timed out>,,True

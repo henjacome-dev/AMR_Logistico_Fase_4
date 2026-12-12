@@ -1,0 +1,4 @@
+PASS V170: three profiles, fresh 111 confirmation, 3-node route, no duplicate count, initial 111 excluded, rearm, trace, exit timeout, lost/ambiguous, obstacle/stale, lease/STOP/OTA/deadline, bounds.
+PASS V163: 24 pattern/profile combinations, min floors, correction directions, start 010 only, 101 stop/transient, loss, junction, obstacle, stale, watchdog, STOP, OTA, deadline.
+PASS V157: bounds, opposed wheels, physical signs, fixed references, 800 ms local deadline, trace, watchdog, STOP, OTA, legacy 15 s.
+PASS V170 UI: start gating 010/111, duration limits, count/phase rendering, goal reached.

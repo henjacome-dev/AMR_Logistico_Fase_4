@@ -1,0 +1,16 @@
+{
+  "k_codo": 4,
+  "k_silueta": 4,
+  "k_elegido": 4,
+  "features": [
+    "r",
+    "b",
+    "G_C"
+  ],
+  "seed": 42,
+  "n_init": 50,
+  "explained_variance": [
+    0.7773209718634667,
+    0.2217396981538514
+  ]
+}

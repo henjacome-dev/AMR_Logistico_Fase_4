@@ -1,0 +1,1 @@
+CANDIDATO SOLO COMPILACION. No cargar hasta revisar resultado. Abrir AMR_v1_9_6/AMR_v1_9_6.ino en Arduino IDE. Mantener placa, core, particiones y bibliotecas de la V1.9.6 operativa. No copiar test_ground.cpp al sketch. Version interna 1.9.6, modo nuevo kin_ground solo vista previa. Respaldo original separado.

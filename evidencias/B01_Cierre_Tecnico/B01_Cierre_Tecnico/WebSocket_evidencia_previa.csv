@@ -1,0 +1,5 @@
+id,resultado,solo_ir,duracion_ms,hb_enviados,hb_aceptados,ack_enviados,ack_fallidos,rechazos_terminales,rtt_max_ms,max_intervalo_envio_ms,archivo
+1057357731,line_junction,True,3762,38,37,37,0,1,12,97,AMR-PC-mision-1057357731.json
+1859634906,line_junction,True,22201,237,236,236,0,1,35,100,AMR-PC-mision-1859634906.json
+313204120,line_junction,True,9752,98,97,97,0,1,13,98,AMR-PC-mision-313204120.json
+647533295,line_junction,True,18817,199,198,198,0,1,18,98,AMR-PC-mision-647533295.json

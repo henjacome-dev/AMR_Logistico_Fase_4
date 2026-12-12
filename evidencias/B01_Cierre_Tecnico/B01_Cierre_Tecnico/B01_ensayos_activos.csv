@@ -1,0 +1,8 @@
+ensayo,id,entorno,v_ref_m_s,pwm_pct,pwm_counts,duracion_obj_ms,duracion_real_ms,hb_confirmados,rtt_media_ms,rtt_max_ms,intervalo_max_envio_ms,resultado,error_movimiento,error_lectura,parada_verificada,regimen_verificado,traza_recuperada_separada,avance_long_m,desvio_m,direccion_desvio,v_media_sesion_m_s,error_media_sesion_pct,tiempo_tramo_45cm_s,v_tramo_m_s,error_tramo_pct,observaciones
+BANCO01,3655311734,WSL2,0.15,36.324352,372,1000,1000,10,20.931,26.113,100.528,complete,,,True,True,False,,,,,,,,,
+BANCO_WIN01,1322588124,Windows,0.15,36.324352,372,1000,1009,11,28.545,47.0,110.0,complete,,,True,True,False,,,,,,,,,
+L1,3384512057,WSL2,0.11121749,30.0,307,12000,3061,26,40.068,70.246,100.79,manual,TimeoutError: timed out,,True,True,False,0.2,0.03,derecha,0.06533812,-41.252,,,,"estimacion operador, ensayo abortado"
+SUELO_WIN01,4251901813,Windows,0.11121749,30.0,307,5000,5009,51,36.137,63.0,110.0,complete,,,True,True,False,0.47,0.02,izquierda,0.0938311,-15.633,,,,
+SUELO_WIN02,4019550738,Windows,0.11121749,30.0,307,12000,12000,119,34.916,63.0,110.0,complete,,timed out,True,True,True,1.06,0.05,no informado,0.08833333,-20.576,,,,primeros 45 cm aprox 4 s; no comparable con tramo posterior
+M1,79032886,Windows,0.14187874,35.0,358,12000,9416,87,51.322,156.0,156.0,manual,URLError: <urlopen error timed out>,,True,True,False,1.05,0.18,derecha,0.11151232,-21.403,3.7,0.12162162,-14.278,
+H1,764376899,Windows,0.17253999,40.0,409,12000,7853,72,46.931,94.0,110.0,manual,URLError: <urlopen error timed out>,,True,True,False,1.07,0.23,derecha,0.13625366,-21.031,2.8,0.16071429,-6.854,

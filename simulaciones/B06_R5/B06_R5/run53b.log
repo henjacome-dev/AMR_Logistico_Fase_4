@@ -1,0 +1,24 @@
+4512026 bajo True 100 hit 0 ok 91 false 6 safe 1 min 8.624495933665258 phase {1.0: 100} stop {0.0: 99, 4.0: 1}
+4512026 bajo False 100 hit 0 ok 48 false 6 safe 45 min 8.624495933665258 phase {1.0: 100} stop {0.0: 55, 1.0: 44, 4.0: 1}
+4512026 medio True 100 hit 0 ok 90 false 6 safe 4 min 7.659365336027484 phase {1.0: 100} stop {0.0: 96, 4.0: 4}
+4512026 medio False 100 hit 0 ok 52 false 1 safe 45 min 7.659365336027484 phase {1.0: 100} stop {0.0: 55, 1.0: 42, 4.0: 2, 5.0: 1}
+4512026 alto True 100 hit 0 ok 76 false 2 safe 21 min 5.6317152971805715 phase {1.0: 96, 0.0: 4} stop {0.0: 79, 4.0: 13, 3.0: 4, 5.0: 3, 1.0: 1}
+4512026 alto False 100 hit 0 ok 37 false 4 safe 59 min 5.6314330877037975 phase {1.0: 97, 0.0: 3} stop {0.0: 41, 1.0: 38, 4.0: 18, 3.0: 3}
+4512026 sesgo True 100 hit 0 ok 79 false 4 safe 11 min 7.923726960038769 phase {1.0: 100} stop {0.0: 89, 4.0: 9, 5.0: 2}
+4512026 sesgo False 100 hit 0 ok 42 false 1 safe 57 min 7.923726960038769 phase {1.0: 100} stop {1.0: 50, 0.0: 43, 4.0: 5, 5.0: 2}
+7812026 bajo True 100 hit 0 ok 84 false 7 safe 9 min 8.773030141205805 phase {1.0: 100} stop {0.0: 91, 4.0: 9}
+7812026 bajo False 100 hit 0 ok 59 false 3 safe 37 min 8.773030141205805 phase {1.0: 100} stop {0.0: 63, 1.0: 32, 4.0: 5}
+7812026 medio True 100 hit 0 ok 86 false 5 safe 7 min 7.913289967085191 phase {1.0: 99, 0.0: 1} stop {0.0: 93, 4.0: 6, 3.0: 1}
+7812026 medio False 100 hit 0 ok 52 false 3 safe 44 min 7.913289967085191 phase {1.0: 100} stop {0.0: 56, 1.0: 41, 4.0: 3}
+7812026 alto True 100 hit 0 ok 75 false 2 safe 21 min 6.451586373980673 phase {1.0: 98, 0.0: 2} stop {0.0: 79, 4.0: 13, 1.0: 3, 5.0: 3, 3.0: 2}
+7812026 alto False 100 hit 0 ok 33 false 2 safe 63 min 6.452557630170455 phase {1.0: 98, 0.0: 2} stop {1.0: 47, 0.0: 37, 4.0: 13, 3.0: 2, 5.0: 1}
+7812026 sesgo True 100 hit 0 ok 84 false 1 safe 14 min 7.932956871464089 phase {1.0: 100} stop {0.0: 86, 4.0: 9, 5.0: 5}
+7812026 sesgo False 100 hit 0 ok 45 false 4 safe 47 min 7.932956871464089 phase {1.0: 100} stop {0.0: 53, 1.0: 42, 4.0: 3, 5.0: 2}
+5512027 bajo True 100 hit 0 ok 93 false 5 safe 2 min 8.661758385833025 phase {1.0: 100} stop {0.0: 98, 4.0: 2}
+5512027 bajo False 100 hit 0 ok 52 false 2 safe 46 min 8.661758385833025 phase {1.0: 100} stop {0.0: 54, 1.0: 45, 4.0: 1}
+5512027 medio True 100 hit 0 ok 84 false 7 safe 6 min 8.185983383323121 phase {1.0: 100} stop {0.0: 94, 4.0: 6}
+5512027 medio False 100 hit 0 ok 47 false 2 safe 50 min 8.185983383323121 phase {1.0: 100} stop {0.0: 50, 1.0: 46, 4.0: 4}
+5512027 alto True 100 hit 0 ok 60 false 2 safe 35 min 6.530623298506516 phase {1.0: 94, 0.0: 6} stop {0.0: 65, 4.0: 23, 3.0: 6, 5.0: 5, 1.0: 1}
+5512027 alto False 100 hit 0 ok 36 false 2 safe 61 min 6.530623298506516 phase {1.0: 95, 0.0: 5} stop {1.0: 40, 0.0: 39, 4.0: 10, 3.0: 6, 5.0: 5}
+5512027 sesgo True 100 hit 0 ok 75 false 6 safe 17 min 7.775242375210317 phase {1.0: 99, 0.0: 1} stop {0.0: 83, 4.0: 11, 5.0: 5, 3.0: 1}
+5512027 sesgo False 100 hit 0 ok 50 false 2 safe 47 min 7.775242375210317 phase {1.0: 100} stop {0.0: 53, 1.0: 42, 4.0: 4, 5.0: 1}

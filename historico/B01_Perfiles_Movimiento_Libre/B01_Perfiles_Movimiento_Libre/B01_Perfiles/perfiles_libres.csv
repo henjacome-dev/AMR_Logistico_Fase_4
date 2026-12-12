@@ -1,0 +1,5 @@
+perfil,pwm_nominal_pct,v_nominal_m_s,trim_pp,pwm_I_pct,pwm_D_pct,cuentas_B_I,cuentas_A_D,estado
+FREE_LOW,30,0.111217486,0,30,30,307,307,provisional_no_validado
+FREE_MEDIUM,35,0.141878735,0.777160983,34.222839017,35.777160983,350,366,provisional_no_validado
+FREE_INTERP_37,37,0.154143235,0.89641848,36.10358152,37.89641848,369,388,provisional_no_validado
+FREE_HIGH,40,0.172539985,1.075304725,38.924695275,41.075304725,398,420,provisional_no_validado

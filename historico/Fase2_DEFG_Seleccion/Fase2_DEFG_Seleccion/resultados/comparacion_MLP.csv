@@ -1,0 +1,9 @@
+modelo,particion,n,aciertos,exactitud,f1_macro
+RGB_crudo,entrenamiento,560,560,1.0,1.0
+RGB_crudo,validacion,120,120,1.0,1.0
+RGB_crudo,prueba,120,120,1.0,1.0
+RGB_crudo,iluminacion_alta,400,100,0.25,0.1
+Seleccionadas,entrenamiento,560,560,1.0,1.0
+Seleccionadas,validacion,120,120,1.0,1.0
+Seleccionadas,prueba,120,120,1.0,1.0
+Seleccionadas,iluminacion_alta,400,400,1.0,1.0

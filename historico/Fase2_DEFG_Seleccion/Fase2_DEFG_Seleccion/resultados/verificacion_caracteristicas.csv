@@ -1,0 +1,11 @@
+prueba,cumple
+mismas_filas,True
+doce_caracteristicas,True
+metadatos_y_RGBC_intactos,True
+valores_finitos,True
+cromaticidad_suma_1,True
+cromaticidad_rango,True
+tono_rango,True
+saturacion_rango,True
+HSV_con_colorsys,True
+cocientes_reconstruyen_RGB,True

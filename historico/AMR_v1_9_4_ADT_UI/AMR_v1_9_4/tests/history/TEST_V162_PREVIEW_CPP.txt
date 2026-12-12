@@ -1,0 +1,10 @@
+#include <cstdio>
+#include "LineFollower.h"
+static int linePreviewJson(char* b,size_t cap,LineFollower::Sample x){
+  const uint8_t bits=x.irFresh?x.bits:255;
+  const auto a=LineFollower::patternCommand(bits,25), c=LineFollower::patternCommand(bits,40), d=LineFollower::patternCommand(bits,50);
+  char pattern[4]="---";
+  if(x.irFresh){pattern[0]='0'+(x.bits&1);pattern[1]='0'+((x.bits>>1)&1);pattern[2]='0'+((x.bits>>2)&1);}
+  return snprintf(b,cap,"{\"pattern\":\"%s\",\"action\":\"%s\",\"slow\":[%u,%u],\"normal40\":[%u,%u],\"normal50\":[%u,%u],\"safety\":\"%s\",\"sensor_stop\":%s}",pattern,LineFollower::actionLabel(bits),(unsigned)a.left,(unsigned)a.right,(unsigned)c.left,(unsigned)c.right,(unsigned)d.left,(unsigned)d.right,LineFollower::safetyLabel(x),a.decision!=LineFollower::TRACK?"true":"false");
+}
+int main(){char b[350];for(unsigned i=0;i<8;++i){linePreviewJson(b,sizeof(b),{uint8_t(i),true,true,500});puts(b);}linePreviewJson(b,sizeof(b),{2,false,true,500});puts(b);linePreviewJson(b,sizeof(b),{2,true,false,500});puts(b);linePreviewJson(b,sizeof(b),{2,true,true,200});puts(b);}

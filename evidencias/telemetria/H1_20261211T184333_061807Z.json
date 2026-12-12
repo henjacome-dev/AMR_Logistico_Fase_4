@@ -1,0 +1,614 @@
+{
+  "label": "H1",
+  "setup": "suelo",
+  "created_utc": "2026-12-11T18:44:24.213879+00:00",
+  "requested_v_m_s": 0.17253999,
+  "duration_ms": 12000,
+  "before": {
+    "id": 79032886,
+    "elapsed_ms": 9416,
+    "mask": 3,
+    "duty": 0,
+    "ra": true,
+    "rb": false,
+    "ready": true,
+    "result": "manual",
+    "blocked": false,
+    "start_guard": 6,
+    "locomotion": true,
+    "target_a": 0,
+    "target_b": 0,
+    "applied_a": 0,
+    "applied_b": 0
+  },
+  "preview": {
+    "id": 0,
+    "mode": "kin_ground",
+    "preview_only": true,
+    "active_supported": true,
+    "v_est_m_s": 0.17254,
+    "pwm_common_pct": 40.0,
+    "pwm_counts": 409,
+    "pwm_quantized_pct": 39.98045,
+    "v_quantized_est_m_s": 0.17242,
+    "omega_ref": 0,
+    "duration_ms": 0
+  },
+  "heartbeat": [
+    {
+      "sent_ms": 31.0,
+      "rtt_ms": 16.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 140.0,
+      "rtt_ms": 32.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 250.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 344.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 437.0,
+      "rtt_ms": 32.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 531.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 640.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 750.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 859.0,
+      "rtt_ms": 16.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 969.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1078.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1172.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1265.0,
+      "rtt_ms": 32.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1375.0,
+      "rtt_ms": 15.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1484.0,
+      "rtt_ms": 16.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1594.0,
+      "rtt_ms": 15.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1703.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1812.0,
+      "rtt_ms": 78.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 1906.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2000.0,
+      "rtt_ms": 62.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2109.0,
+      "rtt_ms": 16.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2203.0,
+      "rtt_ms": 62.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2297.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2406.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2515.0,
+      "rtt_ms": 79.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2609.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2703.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2812.0,
+      "rtt_ms": 32.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 2922.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3015.0,
+      "rtt_ms": 63.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3109.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3203.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3312.0,
+      "rtt_ms": 63.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3422.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3515.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3625.0,
+      "rtt_ms": 62.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3719.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3828.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 3922.0,
+      "rtt_ms": 78.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4015.0,
+      "rtt_ms": 16.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4125.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4219.0,
+      "rtt_ms": 62.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4312.0,
+      "rtt_ms": 32.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4406.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4515.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4609.0,
+      "rtt_ms": 63.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4719.0,
+      "rtt_ms": 46.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4812.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 4906.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 5015.0,
+      "rtt_ms": 32.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 5125.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 5234.0,
+      "rtt_ms": 63.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 5328.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 5437.0,
+      "rtt_ms": 32.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 5547.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 5640.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 5750.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 5844.0,
+      "rtt_ms": 78.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 5953.0,
+      "rtt_ms": 78.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 6047.0,
+      "rtt_ms": 78.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 6156.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 6265.0,
+      "rtt_ms": 94.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 6359.0,
+      "rtt_ms": 78.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 6453.0,
+      "rtt_ms": 62.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 6562.0,
+      "rtt_ms": 78.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 6672.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 6781.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 6875.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 6984.0,
+      "rtt_ms": 31.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 7094.0,
+      "rtt_ms": 93.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 7203.0,
+      "rtt_ms": 47.0,
+      "complete": false
+    },
+    {
+      "sent_ms": 7312.0,
+      "rtt_ms": 78.0,
+      "complete": false
+    }
+  ],
+  "start": {
+    "id": 764376899,
+    "mode": "kin_ground",
+    "preview_only": false,
+    "active_supported": true,
+    "v_est_m_s": 0.17254,
+    "pwm_common_pct": 40.0,
+    "pwm_counts": 409,
+    "pwm_quantized_pct": 39.98045,
+    "v_quantized_est_m_s": 0.17242,
+    "omega_ref": 0,
+    "duration_ms": 12000
+  },
+  "stop": {
+    "ok": true
+  },
+  "after": {
+    "id": 764376899,
+    "elapsed_ms": 7853,
+    "mask": 3,
+    "duty": 0,
+    "ra": true,
+    "rb": false,
+    "ready": true,
+    "result": "manual",
+    "blocked": false,
+    "start_guard": 8,
+    "locomotion": true,
+    "target_a": 0,
+    "target_b": 0,
+    "applied_a": 0,
+    "applied_b": 0
+  },
+  "stop_verified": true,
+  "trace": {
+    "metadata": {
+      "id": 764376899,
+      "elapsed_ms": 7853,
+      "ready": true,
+      "blocked": false,
+      "result": "manual",
+      "locomotion": true,
+      "start_guard": 8,
+      "target_a": 0,
+      "target_b": 0,
+      "applied_a": 0,
+      "applied_b": 0,
+      "trace_id": 764376899,
+      "first": 0,
+      "next": 14,
+      "oldest": 0,
+      "total": 14,
+      "comp": true,
+      "hold_ms": 200,
+      "ramp_step": 51,
+      "ramp_ms": 20,
+      "duration_ms": 12000,
+      "maneuver": false
+    },
+    "rows": [
+      [
+        0,
+        409,
+        409,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        409,
+        409,
+        0,
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        21,
+        409,
+        409,
+        102,
+        102,
+        2,
+        1,
+        1
+      ],
+      [
+        50,
+        409,
+        409,
+        204,
+        204,
+        2,
+        1,
+        1
+      ],
+      [
+        70,
+        409,
+        409,
+        306,
+        306,
+        2,
+        1,
+        1
+      ],
+      [
+        90,
+        409,
+        409,
+        408,
+        408,
+        2,
+        1,
+        1
+      ],
+      [
+        110,
+        409,
+        409,
+        510,
+        510,
+        2,
+        1,
+        1
+      ],
+      [
+        130,
+        409,
+        409,
+        563,
+        563,
+        2,
+        2,
+        2
+      ],
+      [
+        330,
+        409,
+        409,
+        563,
+        563,
+        2,
+        3,
+        3
+      ],
+      [
+        360,
+        409,
+        409,
+        512,
+        512,
+        2,
+        3,
+        3
+      ],
+      [
+        380,
+        409,
+        409,
+        461,
+        461,
+        2,
+        3,
+        3
+      ],
+      [
+        400,
+        409,
+        409,
+        410,
+        410,
+        2,
+        3,
+        3
+      ],
+      [
+        429,
+        409,
+        409,
+        409,
+        409,
+        2,
+        3,
+        3
+      ],
+      [
+        7853,
+        0,
+        0,
+        0,
+        0,
+        13,
+        0,
+        0
+      ]
+    ],
+    "columns": [
+      "ms",
+      "target_i",
+      "target_d",
+      "applied_i",
+      "applied_d",
+      "event",
+      "phase_i",
+      "phase_d"
+    ]
+  },
+  "regime_verified": true,
+  "error": "URLError: <urlopen error timed out>",
+  "electrical_pass": false
+}

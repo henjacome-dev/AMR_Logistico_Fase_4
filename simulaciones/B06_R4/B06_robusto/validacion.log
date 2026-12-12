@@ -1,0 +1,16 @@
+4512026 bajo 100.0 1000 coll 0 ok 1000 route 1000 false 0 stop 0 safe stop 0 time 16.925000000000107
+4512026 bajo 10.0 1000 coll 0 ok 0 route 0 false 0 stop 1000 safe stop 1000 time nan
+4512026 medio 100.0 1000 coll 0 ok 995 route 995 false 0 stop 5 safe stop 5 time 16.925000000000107
+4512026 medio 10.0 1000 coll 0 ok 0 route 0 false 0 stop 1000 safe stop 1000 time nan
+4512026 alto 100.0 1000 coll 0 ok 793 route 793 false 0 stop 207 safe stop 207 time 17.0250000000001
+4512026 alto 10.0 1000 coll 0 ok 0 route 0 false 0 stop 1000 safe stop 1000 time nan
+4512026 sesgo 100.0 1000 coll 0 ok 907 route 907 false 0 stop 93 safe stop 93 time 16.925000000000107
+4512026 sesgo 10.0 1000 coll 0 ok 0 route 0 false 0 stop 1000 safe stop 1000 time nan
+7812026 bajo 100.0 1000 coll 0 ok 1000 route 1000 false 0 stop 0 safe stop 0 time 16.925000000000107
+7812026 bajo 10.0 1000 coll 0 ok 0 route 0 false 0 stop 1000 safe stop 1000 time nan
+7812026 medio 100.0 1000 coll 0 ok 996 route 996 false 0 stop 4 safe stop 4 time 16.925000000000107
+7812026 medio 10.0 1000 coll 0 ok 0 route 0 false 0 stop 1000 safe stop 1000 time nan
+7812026 alto 100.0 1000 coll 0 ok 825 route 825 false 0 stop 175 safe stop 175 time 17.000000000000103
+7812026 alto 10.0 1000 coll 0 ok 0 route 0 false 0 stop 1000 safe stop 1000 time nan
+7812026 sesgo 100.0 1000 coll 0 ok 916 route 916 false 0 stop 84 safe stop 84 time 16.925000000000107
+7812026 sesgo 10.0 1000 coll 0 ok 0 route 0 false 0 stop 1000 safe stop 1000 time nan

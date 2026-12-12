@@ -1,0 +1,28 @@
+#include "Locomotion.h"
+#include "MotorBench.h"
+#include <cassert>
+#include <iostream>
+int pins[64];uint32_t duty[8];bool fail=false;int64_t clockUs=0;
+using namespace MotorBench;
+void advance(int ms,uint32_t id=0){for(int n=0;n<ms;n+=10){clockUs+=10000;if(id && n%100==0)heartbeat(id);checkLocked(clockUs);assert(st.appliedA<=614&&st.appliedB<=614);}}
+void begin(uint32_t id,uint16_t a,uint16_t b,bool ra=true,bool rb=false){assert(startLoc(id,a,b,ra,rb,true,51,20,true,200));}
+int main(){assert(init());assert(sizeof(Trace)==16);assert(!startLoc(1,204,256,true,false,true,51,20,true,200));assert(!startLoc(1,205,255,true,false,true,51,20,true,200));
+// both, same physical direction, equal 55% floors, no instantaneous jump
+begin(1,358,358);advance(10,1);assert(profA.phase==BOOST_RISE&&profB.phase==BOOST_RISE&&!st.appliedA);advance(20,1);assert(st.appliedA==102&&st.appliedB==102);advance(100,1);assert(st.appliedA==563&&st.appliedB==563&&profA.phase==BOOST_HOLD&&profB.phase==BOOST_HOLD);advance(190,1);assert(st.appliedA==563);advance(10,1);assert(profA.phase==REGIME);advance(100,1);assert(st.appliedA==358&&st.appliedB==358);assert(pins[AIN2]&&pins[BIN1]);
+// ordinary changes don't retrigger boost
+assert(updateLoc(1,205,256,true,false,true,true));advance(200,1);assert(st.appliedA==205&&st.appliedB==256&&profA.phase==REGIME&&profB.phase==REGIME);
+assert(!updateLoc(1,205,256,true,false,true,false));assert(updateLoc(1,0,0,true,false,true,true));advance(200,1);assert(!st.appliedA&&!st.appliedB&&profA.phase==REST&&profB.phase==REST);
+// one wheel: right only
+assert(updateLoc(1,205,0,true,false,true,true));advance(100,1);assert(st.appliedA==358&&!st.appliedB&&profA.phase==BOOST_HOLD);assert(updateLoc(1,0,0,true,false,true,true));advance(200,1);assert(!st.appliedA&&!st.appliedB);stop(MANUAL);assert(!pins[STBY]);
+auto t=traceBatch(1,0);assert(t.compensated&&t.holdMs==200&&t.step==51&&t.interval==20);bool seen=false;uint32_t seq=0;while(seq<t.total){t=traceBatch(1,seq);for(unsigned k=0;k<t.next-t.first;k++){if(t.rows[k].phaseI==BOOST_HOLD)seen=true;}seq=t.next;}assert(seen);
+// left only boost, cancellation while rising
+begin(2,0,256);advance(50,2);assert(st.appliedB==204&&!st.appliedA);assert(updateLoc(2,0,0,true,false,true,true));advance(200,2);assert(!st.appliedB&&profB.phase==REST);stop(MANUAL);
+// reverse from stable, zero dwell then new boost
+begin(3,358,358);advance(500,3);assert(st.appliedA==358&&st.appliedB==358);assert(updateLoc(3,358,358,false,true,true,true));advance(160,3);assert(!st.appliedA&&!st.appliedB&&pins[AIN2]&&pins[BIN1]);advance(80,3);assert(!st.appliedA&&!st.appliedB&&pins[AIN2]&&pins[BIN1]);advance(150,3);assert(pins[AIN1]&&pins[BIN2]&&st.appliedA==563&&st.appliedB==563);stop(MANUAL);
+// reversal during boost hold must ramp down first
+begin(4,358,358);advance(140,4);assert(profA.phase==BOOST_HOLD);assert(updateLoc(4,358,358,false,true,true,true));advance(250,4);assert(!st.appliedA&&!st.appliedB&&pins[AIN2]&&pins[BIN1]);advance(80,4);assert(!st.appliedA&&!st.appliedB);advance(150,4);assert(pins[AIN1]&&pins[BIN2]);stop(MANUAL);
+// watchdog / OTA / failure during boost
+begin(5,358,358);advance(500);assert(st.result==LEASE_LOST&&!pins[STBY]&&!active.load());begin(6,358,358);advance(50,6);stop(OTA_STOP);assert(!pins[STBY]);begin(7,358,358);advance(10,7);fail=true;advance(20,7);assert(st.result==PWM_ERROR&&!pins[STBY]);fail=false;st.ready=true;
+begin(9,358,358);advance(150,9);assert(profA.phase==BOOST_HOLD);assert(updateLoc(9,0,0,true,false,true,true));advance(300,9);assert(!st.appliedA&&!st.appliedB&&profA.phase==REST&&profB.phase==REST);stop(MANUAL);
+begin(8,358,358);advance(15000,8);assert(st.result==COMPLETE&&!pins[STBY]);
+std::cout<<"PASS V155: raw regression separately; both/individual boost, cancellation, dynamic refs, minimums, reversal/dwell, trace phases, watchdog/OTA/PWM failure/timer.\n";}

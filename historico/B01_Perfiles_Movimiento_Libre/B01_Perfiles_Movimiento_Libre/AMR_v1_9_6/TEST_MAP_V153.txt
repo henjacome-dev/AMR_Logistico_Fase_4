@@ -1,0 +1,9 @@
+avance I=55.8267 D=55.8267 PWM I=39.7833 D=39.7833 A=407 B=407
+retroceso I=-55.8267 D=-55.8267 PWM I=39.7833 D=39.7833 A=407 B=407
+giro izquierda I=-61.7032 D=61.7032 PWM I=42.3763 D=42.3763 A=434 B=434
+giro derecha I=61.7032 D=-61.7032 PWM I=42.3763 D=42.3763 A=434 B=434
+curva izquierda I=52.8884 D=94.0238 PWM I=36.1105 D=58.7649 A=601 B=369
+curva derecha I=94.0238 D=52.8884 PWM I=59.1766 D=36.1105 A=369 B=605
+saturacion I=96 D=96 PWM I=60 D=60 A=614 B=614
+PASS LUT, saturacion, signos, asignacion fisica y pines simulados, PWM, STOP
+PASS guard: arranque, exclusión, rampa, watchdog, 5s, banco 15s, OTA, fallo PWM

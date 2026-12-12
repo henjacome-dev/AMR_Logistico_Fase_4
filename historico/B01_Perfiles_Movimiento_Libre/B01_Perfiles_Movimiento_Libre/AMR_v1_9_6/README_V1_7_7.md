@@ -1,0 +1,22 @@
+# AMR 1.7.7 — Contextual Intersection Control
+
+Base exacta: AMR_v1_7_6_Line_Recovery_Hotfix2.zip. Abrir AMR_v1_7_7.ino en Arduino IDE, conservando placa, librerías y partición OTA anteriores. La versión visible es 1.7.7.
+
+## Cambios
+- NodeTracker.h: mantiene el PWM base seleccionado (25/40/50) en aproximación, cruce y confirmación de salida. Las correcciones usan la matriz original del perfil seleccionado. La búsqueda/estabilización de recuperación real sigue usando Slow.
+- La salida se confirma con al menos tres muestras nuevas y 150 ms continuos de patrones TRACK (001/010/011/100/110). 111, 101 y 000 invalidan esta confirmación. El nodo inicial declarado no cuenta. El destino final sigue deteniendo la misión inmediatamente al confirmar el segundo 111 fresco.
+- 101 solo se tolera en salida de nodo contado o del origen declarado (validado 111), nunca en aproximación no confirmada, tramo libre ni recuperación. Avance simétrico con referencia del perfil, sin nuevo impulso, sin conteo/rearme. Presupuesto de 60 ms acumulados por salida desde observación de 101 hasta primera nueva muestra no-101; la repetición de 111 no renueva dicho presupuesto. El límite se comprueba incluso si la muestra IR no cambia. Al agotarlo, LINE_AMBIGUOUS. Los plazos se comprueban en los ciclos de control, no son límites físicos exactos. El reloj nominal de salida sigue en 1500 ms. La recuperación mantiene sus reglas más restrictivas (100 ms de 010 y al menos 3 muestras nuevas, más el plazo de salida si aplica).
+- MotorBench.h: conserva el Soft Start HF2 (55% simultáneo al arrancar, incluida salida desde origen), y no genera un nuevo impulso durante cruces intermedios. Durante el cruce usa la rampa del perfil elegido; durante recuperación conserva rampa Slow. Se mantienen las polaridades y protecciones previas.
+- LINEA.html: perfil 50% preseleccionado; fase exit_transition_101, reglas de salida y aviso contextual. El mapa sigue siendo una estimación, no verifica la rama. Los seis recursos GZIP se regeneraron.
+- No se cambian LineFollower.h (matriz, frecuencias), MotorModel.h, Locomotion.h, RuntimeOpt.h, NavWire.h, CsvBlocks.h, MicroROS_AP.h, ACI_Model.h ni el pinout. Se mantienen WebSocket, preparación de misión, memoria bajo demanda, CSV por bloques y watchdog local de 500 ms. El bloqueo de obstáculos frontal (<=200 mm), antigüedad sensorial, STOP, OTA y plazo global continúan. La protección lateral específica de la búsqueda se conserva; el cruce 101 es avance frontal, no búsqueda angular.
+
+## Verificación
+Ver tests/RESULTS_V177.txt: 11 invocaciones completadas (6 ejecutables C++ host, 5 scripts Python, incluyendo Chromium con WebSocket simulado y GZIP). El firmware ESP32 completo no se compiló en este entorno (sin SDK/Arduino CLI), no se ejecutó OTA ni se midió comportamiento físico. Se archivaron los ensayos de cruce HF2 cuyas expectativas de PWM/rearme ya no aplican en tests/history/V176_HF2; sus resultados originales no son resultados V1.7.7. Los ensayos de versiones antiguas con formato .txt/.cjs son históricos y pueden no reflejar el contrato actual.
+
+## Ensayos físicos propuestos
+1. Compilar y cargar con VM desconectada, verificar versión; ruedas suspendidas, comprobar STOP, pérdida de enlace, reconexión sin arranque y condiciones de bloqueo. No iniciar si VM o protecciones presentan anomalías.
+2. En pista despejada y supervisada, con corte físico accesible: 50%, desde 010 a un nodo (5 s máx.), desde 111 a un nodo (10 s máx.), luego dos nodos (10 s máx.) y tres (15 s máx.), tres repeticiones por condición. Orientar físicamente hacia la ruta. Registrar nodos reales/contados, parada final, patrón y causa de fallo, colisiones, tiempo y recuperaciones.
+3. Repetir con entrada oblicua moderada a ambos lados, primero con 2 nodos. No forzar manualmente el robot en movimiento. Registrar cualquier 101 transitorio si aparece; una salida por rama equivocada invalida la misión aunque el contador coincida.
+4. Comparar 40% y 25% después de obtener resultados satisfactorios al 50%. Si hay fallo persistente, detener pruebas y registrar fase/patrón/PWM efectivo. No ampliar automáticamente watchdog ni tolerancia 101.
+
+Los parámetros nuevos son candidatos, no una calibración física. No hay encoders/IMU ni localización absoluta. La tolerancia 101 es contextual y acotada, no prueba que la rama sea correcta. STBY bajo equivale a rueda libre, no freno activo. B04/B05/C08 siguen pendientes de cierre físico.

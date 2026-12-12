@@ -1,0 +1,6 @@
+modelo,n,aciertos,exactitud,f1_macro
+kNN,400,400,1.0,1.0
+Arbol,400,400,1.0,1.0
+SVM,400,400,1.0,1.0
+MLP,400,400,1.0,1.0
+Umbral_HSV,400,400,1.0,1.0

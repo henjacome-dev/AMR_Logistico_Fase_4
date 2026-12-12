@@ -1,0 +1,6 @@
+modelo,exactitud_cv,exactitud_cv_sd,f1_cv,f1_cv_sd
+kNN,1.0,0.0,1.0,0.0
+Arbol,1.0,0.0,1.0,0.0
+SVM,1.0,0.0,1.0,0.0
+MLP,1.0,0.0,1.0,0.0
+Umbral_HSV,1.0,0.0,1.0,0.0

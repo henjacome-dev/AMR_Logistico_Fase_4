@@ -1,0 +1,37 @@
+[
+  {
+    "resource": "PANEL.html",
+    "raw": 47746,
+    "gzip": 15915
+  },
+  {
+    "resource": "CALIBRACION.html",
+    "raw": 5875,
+    "gzip": 2706
+  },
+  {
+    "resource": "MOTORES.html",
+    "raw": 12046,
+    "gzip": 5073
+  },
+  {
+    "resource": "LOCOMOCION.html",
+    "raw": 28665,
+    "gzip": 10246
+  },
+  {
+    "resource": "LINEA.html",
+    "raw": 49118,
+    "gzip": 16362
+  },
+  {
+    "resource": "MISION.html",
+    "raw": 27558,
+    "gzip": 10164
+  },
+  {
+    "resource": "UI_STYLE.css",
+    "raw": 4402,
+    "gzip": 1591
+  }
+]

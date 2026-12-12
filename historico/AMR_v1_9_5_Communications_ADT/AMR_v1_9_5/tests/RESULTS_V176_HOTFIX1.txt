@@ -1,0 +1,7 @@
+V1.7.6 hotfix 1 — 2026-12-09
+Fix: serveCalCsv() lambda explicitly returns bool and converts connected() != 0.
+Regression stub: Client::connected() now returns uint8_t, matching the reported ESP32 API rather than bool.
+Executed: python tests/TEST_V175_CSV.py
+PASS: actual extracted .ino calibration handlers, allocation failure, 200 rows, byte-identical CSV, bounded blocks, disconnect/retry, retention/release, active capture rejection.
+Only production change: the lambda in AMR_v1_7_6.ino; all other original files except the CSV test remain byte-identical.
+Full ESP32 build and physical tests NOT RUN (Arduino CLI not available).

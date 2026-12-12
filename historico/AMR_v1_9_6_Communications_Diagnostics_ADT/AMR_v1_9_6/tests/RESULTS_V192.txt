@@ -1,0 +1,71 @@
+V1.9.2: ejecución host en grupos, 22 C++ y 10 Python.
+Primer intento API nuevo falló por ID incoherente de fixture (routeId 77, id 555); fixture corregida y API ejecutada correctamente. No se alteró el código de giro.
+PASS fixture extraction: actual JSON observations 010 -> 011 -> 001 -> 101 at 0/400/480/510 ms.
+=== TEST_V178_HF1_CPP.cpp
+PASS HF1: both 120ms boundaries, all 5 profile/mode combinations, duplicates, accumulated exposure, no direct count, valid 111 after 90ms, unchanged fail-closed and experimental confirmation.
+=== TEST_V178_CPP.cpp
+PASS V178 entry eligibility, 101 cumulative budget, duplicate samples, no 101 count, candidate loss, safety, experimental 40/50 reduction, fresh/time confirmation, exit rearm, three nodes.
+=== TEST_V177_CONTEXT.cpp
+PASS V177 contextual: 24 legacy patterns, 15 individual exit cases, mixed exit, 101 transient/persistent/cumulative/duplicate, origin, no count, safety precedence and recovery exclusion.
+=== TEST_V177_CPP.cpp
+PASS V177: 3 profiles, selected crossing PWM, fresh 111, valid 150ms rearm, 3 nodes, origin excluded, duplicate sample, four deviation directions, zero/STBY pause, forward arcs, recovery count and map uncertainty, no branch recount, bounded search, side freshness/clearance, frontal/IR/lease/deadline/STOP/OTA, two-search budget.
+=== TEST_V177_LAUNCH.cpp
+PASS V177 launch: initial 55% launch all profiles, origin excluded, cancel on first non-111, no intermediate boost, selected PWM return, timeout, frontal, 000, watchdog, STOP.
+=== TEST_V175_CPP.cpp
+PASS V175: on-demand trace, OOM fail-closed, optional full nav trace, explicit release, retained data, compact node/stop events, coherent motor snapshot, sensor freshness/wrap, mode gates, CSV exact block bytes and abort. Trace row size (host)=16, compact ring=256 B.
+=== TEST_V174_CPP.cpp
+PASS V174: prepare nonce, owner, guard, one-shot, expiry, wrap, cancel and strict commit parser.
+=== TEST_V157_CPP.txt
+PASS V157: bounds, opposed wheels, physical signs, fixed references, 800 ms local deadline, trace, watchdog, STOP, OTA, legacy 15 s.
+=== TEST_V179_CPP.cpp
+PASS V179 5 factories, NVS mock save/reboot/temp/failure/corruption, independent PWM, immutable config, custom entry/exit, confirmation, unlimited goal/watchdog/segment timeout, strict safety, bounded logs. Config bytes=360, record bytes=404.
+=== TEST_V180_CPP.cpp
+PASS V180: 1920 route/heading/order combinations, five-edge route with four turns, origin turn, both 180 directions, centering, 30 phase safety checks, duplicate samples, no count during turn, global/segment deadlines, contextual recovery uncertainty.
+=== TEST_V181_CPP.cpp
+PASS V181: echo classification, 36 maneuver safety checks, full OPEN route, valid obstacle during follow.
+=== TEST_V182_CPP.cpp
+PASS V182: static boost, approach probe settled/unsettled, no duplicate samples, border validation, safety/deadline, dynamic center, straight first node excluded, both 90 and 180 test directions, 100ms polarity dwell, readquisition and restart. Host PWM commands only.
+=== TEST_V183_CPP.cpp
+PASS V183: corrected entry both directions, raw logged PWM pairs, bounded guard, unsafe states rejected, safety and origin count. Host only.
+=== TEST_V184_CPP.cpp
+PASS V184: optional calibration side FAULT, logged, default blocked, near/stale/front/lease preserved.
+=== TEST_V185_CPP.cpp
+PASS V185: mixed route, both static 180 directions, dynamic 90, bounded visible IR correction, departure/timeout/front guards, isolated center, plan gates. Host only.
+=== TEST_V186_CPP.cpp
+PASS V186: three nominal profiles, common exterior PWM, cruise selection, candidate deceleration, center ramp, boosted correction, no blind search, timing boundary. Host only.
+=== TEST_V187_CPP.cpp
+PASS V187: exact fault snapshots, age boundaries, front fault/no echo/stale, side protection, 500ms expiry, no resurrection, STOP, coalesced route status.
+=== TEST_V188_CPP.cpp
+PASS V188: 350/500ms across all profiles, exact motor cap, coast/dwell/fresh stable 010, no re-drive, total timeout, unstable samples, zero correction, normal continuation, STOP/watchdog/front/stale.
+=== TEST_V189_CPP.cpp
+PASS V189: both sides, three profiles, coarse/fine targets, canceled boost, gradual ramp, no reboost, initial fine cap, same deadline, STOP/watchdog/front/stale/invalid pattern guards.
+=== TEST_V190_CPP.cpp
+PASS V190: 90/180 both directions and 3 profiles, branch count, initial line rejection, fine/adjacent stationary acceptance, bounded search, bounded ambiguity/partial branch fail, route resume, dynamic exit and safety.
+=== TEST_V191_CPP.cpp
+PASS V191: actual sparse trace replay, synthetic continuation, directional entry, transient 101/111, no 000 required, no duplicate 180 branch, bounded ambiguity, both directions and 3 profiles, safety.
+=== TEST_V192_CPP.cpp
+PASS V192: all stop origins, first cause preserved, stale scoped STOP rejected, emergency button global, unchanged 500ms watchdog.
+=== TEST_V179_API.py
+PASS V179 actual HTTP endpoints: all 5 factories JSON, strict fields and cross-limits, token, revision+checksum, blocked/preparing, save/apply/reload/factory, calibration JSON.
+=== TEST_V175_CSV.py
+PASS V175 actual .ino calibration: OOM, 200 rows, byte-identical CSV, bounded blocks, retry after disconnect, retention/release and active capture rejection; host CalRow=20 B.
+=== TEST_V176_SENSORS.py
+PASS V181 actual lineRead: NO_ECHO distinct, first valid required, retained close, fault, stale, OTA.
+PASS V176 actual lineRead: side mapping, raw values, validity, 350ms freshness boundary, wrap, OTA, polarity.
+=== TEST_V179_BROWSER.py
+PASS V179 browser: 90 editable fields, five selectors, unlimited, independent PWM, invalid input, apply/save, JSON import/export, logs, restore, active lock, mobile.
+=== TEST_V174_GZIP.py
+PASS GZIP: exact byte roundtrip for 7 assets; local Python HTTP response bytes verified with urllib; Chromium DecompressionStream decode and desktop/mobile rendering, no JS errors. Direct Chromium HTTP navigation blocked by environment; not ESP32 HTTP test.
+=== TEST_V175_WIRE.py
+PASS V192 actual WS STOP and failureJson: scope, origin, duplicate, diagnostic export.
+PASS V181 route policy WS: strict reject, OPEN authorized, raw invalid preserved, STOP.
+PASS V175 actual .ino WS handlers: rejection reasons, owner, expiry, first heartbeat timing, compact JSON 1068 B vs 1289 B legacy-format V175, bounds, STOP, watchdog, failed STARTED send.
+=== TEST_V180_BROWSER.py
+PASS V184 browser (including explicit calibration authorization): deterministic/custom maps, adjacency, uncalibrated centering gate, staged plan, WS start/heartbeat, active lock, STOP, JSON export, mobile.
+=== TEST_V181_ACQUISITION.py
+PASS V181 actual pollUltrasonic/recordRange/rangeJson: 38ms timeout pulse, no rise, pre-high/stuck-high, fault latch, real measurement clears fault, raw JSON null, retained prior valid, cadence and stale.
+=== TEST_V187_BROWSER.py
+PASS V187 browser: 320ms ACK delay, independent heartbeat cadence, bounded in-flight window, invalid/duplicate ACK rejected, missing ACK causes STOP and disconnect.
+=== TEST_V192_BROWSER.py
+PASS V192 browser: 600ms ACK delay, bounded window, timeout origin and RTT metadata, idle tab does not STOP.
+PASS: 32 suites (22 C++ + 10 Python). SDK ESP32 y validación física no realizados.
