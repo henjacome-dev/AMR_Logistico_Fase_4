@@ -1,0 +1,15 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "sklearn": "1.8.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "threads": 1,
+  "warmups": 100,
+  "repeticiones": 1000,
+  "seed": 42,
+  "fuentes": {
+    "datos/color_procesado.csv": "d11c72a513ad19334167705dfda7b3c023cca2c57e9c611431db9723e0427850",
+    "datos/IJ_folds.csv": "50244bc4d9e0b304115ce856305b8be92bada88dd128f8503de37506a5264c95"
+  }
+}
