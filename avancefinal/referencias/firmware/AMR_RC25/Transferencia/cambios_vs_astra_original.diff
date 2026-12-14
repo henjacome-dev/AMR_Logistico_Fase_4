@@ -1,0 +1,108 @@
+--- original/AMR_v1_10_0/MotorBench.h
++++ reconstruido/AMR_v1_10_0/MotorBench.h
+@@ -394,11 +394,11 @@
+    if(!routeCoast(now))return;routePhase(BEFORE_TURN,ms);return;}
+   // RC24: finish the bounded, calibrated move at a confirmed intermediate node.
+   // White is an admissible transition after PWM settles; never extend the move.
+-  { const bool centerWhite=lastLine.bits==0&&q.adtMode==1&&fuzzyMode()&&route.plan.hybrid&&
++  { const bool centerWhite=(lastLine.bits==0||lastLine.bits==5)&&q.adtMode==1&&fuzzyMode()&&route.plan.hybrid&&
+     route.originConfirmed&&route.index>0&&route.centerMoving&&!route.dynamicRun&&route.centerSettled&&
+     st.appliedA==routeCounts(30)&&st.appliedB==routeCounts(30)&&
+     elapsed<q.hybridStopCenter;
+-  if(lastLine.bits==5||(lastLine.bits==0&&!centerWhite)){stopLocked(ROUTE_UNCERTAIN);return;} }
++  if((lastLine.bits==0||lastLine.bits==5)&&!centerWhite){stopLocked(ROUTE_UNCERTAIN);return;} }
+   if(route.centerMoving){if(routeDynamicWheel(now)&&route.plan.hybrid&&!route.centerSettled&&st.appliedA==routeCounts(30)&&st.appliedB==routeCounts(30)){route.centerSettled=true;routeEvent(ms,75);}}else routeSoft(now,routeCounts(q.centerBoostD),routeCounts(q.centerBoostI),q.centerBoostHold);return;
+  case BEFORE_TURN:
+   if(routePauseReady(now,elapsed,q.pauseMs)){if(route.plan.pivot&&!(pivotTrack(lastLine.bits)||lastLine.bits==7)){stopLocked(ROUTE_UNCERTAIN);return;}const bool left=turnLeft(route.plan,route.turnDelta);if(!routeDrive(now,routeCounts(route.plan.pivot?q.pivotCoarsePWM:q.turnD),routeCounts(route.plan.pivot?q.pivotCoarsePWM:q.turnI),left,left))return;route.seqSeen=false;routePhase(TURN,ms);if(route.plan.pivot)routeEvent(ms,80);}return;
+@@ -430,6 +430,32 @@
+    // ADT: bounded forward correction, no blind search, no node counting in ACQUIRE.
+    if(elapsed>=q.acquireMax){stopLocked(ROUTE_ACQUIRE_FAIL);return;}
+    const uint8_t b=lastLine.bits;
++   // Contextual departure: 111 at a known junction is not a second node.
++   // Normal ADT missions only. Keep the actual 010 acquisition requirement.
++   if(b==7&&q.adtMode==1&&fuzzyMode()&&route.plan.hybrid&&
++      !route.plan.turnTest&&!route.plan.centerOnly&&!route.plan.testCenterStop&&
++      route.originConfirmed&&!route.uncertain&&!nodes.positionUncertain&&route.turnDeparted&&
++      (route.index>0||route.plan.resumeCheckpoint)&&route.index+1<route.plan.size&&
++      (route.turnDelta==1||route.turnDelta==3)){
++    constexpr uint32_t junctionExitMaxMs=300;
++    if(route.acquireDriving){
++     if(!route.acquireMoved||route.pivotState.stablePattern!=7||
++        ms-route.acquireDriveAt>=junctionExitMaxMs){stopLocked(ROUTE_ACQUIRE_FAIL);return;}
++     routeDynamicWheel(now);return;
++    }
++    if(route.acquireMoved){stopLocked(ROUTE_ACQUIRE_FAIL);return;}
++    if(route.seqSeen&&route.lastSeq==lastLine.irSeq)return;
++    route.seqSeen=true;route.lastSeq=lastLine.irSeq;
++    if(route.pivotState.stablePattern!=7){route.pivotState.stablePattern=7;route.centerRun=0;}
++    if(!route.centerRun)route.centerAt=ms;if(route.centerRun<255)++route.centerRun;
++    if(route.centerRun<q.alignSamples||ms-route.centerAt<q.alignMs)return;
++    if(st.appliedA||st.appliedB||!routePauseReady(now,elapsed,0)){stopLocked(ROUTE_ACQUIRE_FAIL);return;}
++    routeEvent(ms,90);
++    const auto c=NavProfile::command(departureConfig,2,1);
++    if(!routeDrive(now,routeCounts(c.right),routeCounts(c.left),true,false))return;
++    route.acquireMoved=route.acquireDriving=true;route.acquireDriveAt=ms;route.centerRun=0;
++    routeEvent(ms,91);return;
++   }
+    if(!adtTrack(b)){
+     // RC21: wait on a fresh all-white reading before energizing ADT.
+     // Existing acquireMax remains live; no unobserved motion or restart.
+--- original/AMR_v1_10_0/AdtTiming.h
++++ reconstruido/AMR_v1_10_0/AdtTiming.h
+@@ -15,9 +15,17 @@
+   }
+ };
+ struct Departure {
+-  uint8_t seen=0;
++  uint8_t seen=0,initial=255;
++  static uint8_t side(uint8_t b){
++    return (b==1||b==3)?1:(b==4||b==6)?2:0;
++  }
+   bool sample(uint8_t bits, bool driven){
+-    if(!driven||!(bits==0||bits==1||bits==4)){seen=0;return false;}
++    if(initial==255)initial=bits;
++    // Evidence only: an opposite lateral pattern or an inter-line crossing.
++    // Neither confirms heading; ACQUIRE remains responsible for alignment.
++    const bool opposite=side(initial)!=0&&side(bits)!=0&&side(initial)!=side(bits);
++    const bool crossing=bits==5&&initial!=5;
++    if(!driven||!(bits==0||bits==1||bits==4||opposite||crossing)){seen=0;return false;}
+     if(seen<2)++seen;
+     return seen>=2;
+   }
+--- original/Windows/mission_v110_rc25.py
++++ reconstruido/Windows/mission_v110_rc25.py
+@@ -24,7 +24,7 @@
+     if [p['config']['follow2I'],p['config']['follow2D']]!=[25+5*slot]*2:raise RuntimeError('Perfil nominal incompatible')
+     if args.resume_checkpoint and s.get('id')!=args.resume_checkpoint:raise RuntimeError('Checkpoint previo cambio')
+     if not(s.get('ready') is True and s.get('blocked') is False and s.get('trace_retained') is False and s.get('result')!='running' and s.get('applied_i')==s.get('applied_d')==0 and s.get('ir_fresh') is True and start_pattern_ok(s,exterior,args.resume_checkpoint)):raise RuntimeError('Estado inicial no seguro')
+-    settings=dict(base.SETTINGS,centerMs=args.center_ms,turn90L=args.giro_i_ms,turn90R=args.giro_d_ms,hybridStopCenter=args.centro_paso_ms)
++    settings=dict(base.SETTINGS,centerMs=args.center_ms,turn90L=args.giro_i_ms,turn90R=args.giro_d_ms,hybridStopCenter=args.centro_paso_ms,acquireMax=base.SETTINGS["acquireMax"] if (args.medir_giro or args.medir_centro) else 2000)
+     if not exterior and not args.resume_checkpoint and graph.direction(path[0],path[1])!=heading and not args.center_ms:raise RuntimeError('Giro desde nodo detenido requiere center-ms calibrado')
+     fields=dict(settings,slot=slot,checksum=p['checksum'],token=s['token'],guard=s['start_guard'],arm=1,heading=heading,path=''.join(format(x,'x') for x in path),centerOnly=0,left180=0,exterior=int(exterior),dynamic=0,hybrid=1,pivot=0,turnTest=int(args.medir_giro or args.medir_centro),testCenterStop=int(args.medir_centro),smoothFollow=int(args.linea=="suave"),openSpace=1,irOnly=0,irOnlyAck=0,allowSideFault=0,echoAck=1,fuzzyAlpha10=round(args.alpha*10),fuzzyStopMm=args.stop_mm,stopAck=int(args.validated_stop),reverseAllowed=int(args.reverse_tested or args.reverse_test),reverseAck=int(args.reverse_tested or args.reverse_test),blockedMask=sum(1<<n for n in blocked))
+     fields['recoveryCenterMs']=args.recovery_center_ms if args.return_only or args.auto_replan else 0
+@@ -171,7 +171,7 @@
+     p.add_argument('--interior',action='store_true',help='Iniciar detenido en 111, no en extension exterior')
+     p.add_argument('--vmax',choices=PROFILES,default='MEDIUM')
+     p.add_argument('--alpha',type=float,choices=[.8,1,1.2],default=1.2)
+-    p.add_argument('--stop-mm',type=int,choices=[120,200],default=200)
++    p.add_argument('--stop-mm',type=int,choices=[120,200],default=None)
+     p.add_argument('--validated-stop',action='store_true')
+     p.add_argument('--reverse-tested',action='store_true',help=argparse.SUPPRESS)
+     p.add_argument('--reverse-test',action='store_true',help=argparse.SUPPRESS)
+@@ -185,11 +185,14 @@
+     p.add_argument('--linea',choices=['suave','original'],default='suave',help='Modificar solo el seguimiento regular')
+     modo=p.add_mutually_exclusive_group()
+     modo.add_argument('--medir-centro',action='store_true',help='Detener tras centrar el eje, antes de girar')
+-    p.add_argument('--centro-paso-ms',type=int,default=742,choices=range(682,803,10),help='Centrado intermedio desde 111 confirmado')
++    p.add_argument('--centro-paso-ms',type=int,default=550,choices=sorted(set(range(300,801,10)) | set(range(682,803,10))),help='Centrado intermedio desde 111 confirmado')
+     modo.add_argument('--medir-giro',action='store_true',help='Detener al girar hacia el ultimo tramo, sin recorrerlo')
+     p.add_argument('--giro-i-ms',type=int,default=600,choices=range(560,641,10),help='Tiempo izquierdo en ms')
+-    p.add_argument('--giro-d-ms',type=int,default=610,choices=range(570,651,10),help='Tiempo derecho en ms')
++    p.add_argument('--giro-d-ms',type=int,default=600,choices=range(570,651,10),help='Tiempo derecho en ms')
+     a=p.parse_args()
++    measurement=a.medir_giro or a.medir_centro
++    if a.stop_mm is None:a.stop_mm=200 if measurement else 120
++    if not measurement and a.stop_mm!=120:p.error('Operacion normal: CBF exclusivamente 120 mm')
+     if (a.auto_replan or a.return_only) and a.stop_mm!=120:
+         p.error('Los retornos de RC24 solo son compatibles con su configuracion de 120 mm previamente validada')
+     if (a.medir_giro or a.medir_centro) and (not a.interior or a.vmax!='MEDIUM' or a.auto_replan or a.return_only

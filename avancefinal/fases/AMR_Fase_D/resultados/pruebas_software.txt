@@ -1,0 +1,11 @@
+test_empty (test_optimizar.Tests.test_empty) ... ok
+test_incomplete (test_optimizar.Tests.test_incomplete) ... ok
+test_infeasible (test_optimizar.Tests.test_infeasible) ... ok
+test_mixed_config (test_optimizar.Tests.test_mixed_config) ... ok
+test_no_comparability (test_optimizar.Tests.test_no_comparability) ... ok
+test_pipeline (test_optimizar.Tests.test_pipeline) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.971s
+
+OK

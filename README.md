@@ -31,3 +31,14 @@ Para el firmware, consultar los README y scripts incluidos en `firmware/`. Resta
 - Presentación final: evasión local, equivalencia MATLAB/eFLL, optimización y validación real; cámara OV7670/ESP32-S como alternativa futura, no integrada.
 
 Consultar `docs/ESTADO.md`, `docs/INVENTARIO.csv` y `docs/SEGURIDAD.md`. Se excluyeron deliberadamente conversaciones privadas, perfiles personales, material docente y fotografías/capturas no revisadas. Este repositorio conserva los archivos técnicos disponibles, no acredita automáticamente los avances 1–3 de Gazebo si sus proyectos originales no están presentes.
+
+
+<!-- AMR-AVANCEFINAL -->
+## Entrega final - AMR-001 (14/12/2026)
+
+- [Indice tecnico, resultados y limitaciones](avancefinal/README.md)
+- [Informe IEEE de ocho paginas](avancefinal/informe/AMR_001_Informe_Tecnico_IEEE.pdf)
+- [Reproduccion de las pruebas y pipelines](avancefinal/REPRODUCCION.md)
+
+Etiquetas de esta entrega: `avancefinal` y `final`. Se conserva `avance4`.
+<!-- /AMR-AVANCEFINAL -->

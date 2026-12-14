@@ -1,0 +1,10 @@
+vmax,alpha,required,eligible_attempts,success_no_collision,remaining
+LOW,0.8,3,0,0,3
+LOW,1.0,3,0,0,3
+LOW,1.2,3,0,0,3
+MEDIUM,0.8,3,0,0,3
+MEDIUM,1.0,3,0,0,3
+MEDIUM,1.2,3,0,0,3
+HIGH,0.8,3,0,0,3
+HIGH,1.0,3,0,0,3
+HIGH,1.2,3,0,0,3

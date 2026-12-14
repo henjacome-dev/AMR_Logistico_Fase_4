@@ -1,0 +1,25 @@
+EJECUTANDO: notebooks/01_auditoria_limpieza.ipynb
+[NbConvertApp] Converting notebook notebooks/01_auditoria_limpieza.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 26205 bytes to notebooks/01_auditoria_limpieza.ipynb
+EJECUTANDO: notebooks/02_caracteristicas.ipynb
+[NbConvertApp] Converting notebook notebooks/02_caracteristicas.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 209868 bytes to notebooks/02_caracteristicas.ipynb
+EJECUTANDO: notebooks/03_seleccion_normalizacion.ipynb
+[NbConvertApp] Converting notebook notebooks/03_seleccion_normalizacion.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 251806 bytes to notebooks/03_seleccion_normalizacion.ipynb
+EJECUTANDO: notebooks/04_kmeans_PCA.ipynb
+[NbConvertApp] Converting notebook notebooks/04_kmeans_PCA.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 153638 bytes to notebooks/04_kmeans_PCA.ipynb
+EJECUTANDO: notebooks/05_clasificacion_validacion.ipynb
+[NbConvertApp] Converting notebook notebooks/05_clasificacion_validacion.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 106035 bytes to notebooks/05_clasificacion_validacion.ipynb
+EJECUTANDO: notebooks/06_A15_validacion_altura.ipynb
+[NbConvertApp] Converting notebook notebooks/06_A15_validacion_altura.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 8233 bytes to notebooks/06_A15_validacion_altura.ipynb
+PIPELINE COMPLETADO CORRECTAMENTE

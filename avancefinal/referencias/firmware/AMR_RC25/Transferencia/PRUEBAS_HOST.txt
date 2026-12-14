@@ -1,0 +1,19 @@
+PASS V190: 90/180 both directions and 3 profiles, branch count, initial line rejection, fine/adjacent stationary acceptance, bounded search, bounded ambiguity/partial branch fail, route resume, dynamic exit and safety.
+PASS V191: actual sparse trace replay, synthetic continuation, directional entry, transient 101/111, no 000 required, no duplicate 180 branch, bounded ambiguity, both directions and 3 profiles, safety.
+PASS V192: all stop origins, first cause preserved, stale scoped STOP rejected, emergency button global, unchanged 500ms watchdog.
+PASS V193: full sensor-guided routes with all ultrasound invalid across 3 profiles and both directions, near distance bypass, real telemetry, IR/STOP/watchdog retained, strict and recovery isolation.
+PASS V194: five start patterns, bounded no-count recovery, invalid patterns, stale/obstacle/lease, full left/right routes, separate exterior center. Host only.
+PASS V195: MEDIUM factory, non-destructive legacy migration, custom NVS preserved, session timings, atomic HTTP metrics, bounded WebSocket TX frame and failure policy.
+PASS V196: session timing wrap, mutex/poll gap, ring chronology, outcome counters, terminal freeze, new-session reset, 512 route events and terminal preservation.
+Synthetic MEDIUM 140 samples: differential variation 800 -> 164 pp
+PASS RC25: turns, measurement, ramps, full routes, line damping, guards and checkpoint
+In file included from /mnt/data/Astra_RC25_BASE_EXITOSA/AMR_RC25/Pruebas/test_transferencia.cpp:3:
+/mnt/data/Astra_RC25_BASE_EXITOSA/AMR_RC25/Pruebas/test_rc25.cpp: In function ‘int original_main()’:
+/mnt/data/Astra_RC25_BASE_EXITOSA/AMR_RC25/Pruebas/test_rc25.cpp:193:14: warning: control reaches end of non-void function [-Wreturn-type]
+  193 |   std::cout<<"PASS RC25: turns, measurement, ramps, full routes, line damping, guards and checkpoint\n";
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+PASS TRANSFERENCIA: centrado 550 con 101, salida 111 acotada, CBF, evidencia cruzada y adquisicion 2000
+500 secuencias simuladas. Tiempo al pico en ms (min, mediana, max): 130, 131, 140
+PASS RC25: supervisor -> stage C++ -> JSON log, 6 variantes, rechazo de parametros y parada de ensayo
+PASS TRANSFERENCIA: preview HIGH 550/600/600 con CBF por defecto y rechazo 200 en ruta
+PASS RC25: 9 previsualizaciones sin conexion, incluidas 5 opciones rechazadas

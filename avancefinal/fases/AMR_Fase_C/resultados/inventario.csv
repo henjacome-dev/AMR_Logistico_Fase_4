@@ -1,0 +1,6 @@
+file,type,rows
+RC24_giros.csv,turns,57
+RC24_tramos.csv,legs,46
+RC25_resumen_transcrito.csv,order_summary,1
+evidencia_mision.csv,turn_evidence,8
+mediciones_pista.csv,track_template,25

@@ -1,0 +1,18 @@
+prueba,resultado
+origen igual destino,PASS
+destino bloqueado,PASS
+origen bloqueado,PASS
+orientacion exterior invalida,PASS
+sin ruta con vecinos bloqueados,PASS
+checkpoint: ID incorrecto,PASS
+checkpoint: IR no fresco,PASS
+checkpoint: PWM no cero,PASS
+checkpoint: patron invalido,PASS
+checkpoint: nodo bloqueado incorrecto,PASS
+checkpoint: rumbo incompatible,PASS
+checkpoint: sin evento certificacion,PASS
+checkpoint: centrado insuficiente,PASS
+checkpoint: certificacion prematura,PASS
+supervisor: tres replans y destino virtual,PASS
+supervisor: checkpoint rechazado sin nuevo tramo,PASS
+"supervisor: sin ruta alternativa, termina orden",PASS

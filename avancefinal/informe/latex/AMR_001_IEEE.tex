@@ -1,0 +1,384 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,capt-of,url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\renewcommand{\tablename}{TABLA}
+\renewcommand{\figurename}{Fig.}
+\newcommand{\colbreak}{\newpage}
+\newcommand{\pagebreaktwo}{\clearpage}
+\newcommand{\fig}[3]{\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{figs/#1}\captionof{figure}{#3}\end{minipage}\par\smallskip}
+\newcommand{\tabcap}[1]{\captionof{table}{#1}\vspace{2pt}}
+\newcommand{\tbl}[1]{\begin{center}\footnotesize #1\end{center}}
+\title{AMR-001: navegación logística con planificación A*, control difuso y reconocimiento de estaciones mediante aprendizaje automático}
+\author{\IEEEauthorblockN{Equipo AMR-001}\IEEEauthorblockA{Ingeniería Mecatrónica, Universidad ECOTEC\\Autómatas y Expertos (MEC451), Unidad 4\\Guayaquil, Ecuador --- 14 de diciembre de 2026}}
+\begin{document}
+\maketitle
+\thispagestyle{plain}\pagestyle{plain}
+\begin{abstract}
+Se presenta el desarrollo y la evaluación parcial de un robot móvil autónomo (AMR) de tracción diferencial para transporte entre estaciones de un almacén a escala. La solución combina seguimiento de línea, planificación A* orientada al rumbo, regulación longitudinal Mamdani y reconocimiento cromático mediante una red neuronal multicapa (MLP 3--8--4). El planificador coincidió con una búsqueda independiente en 14.400 casos; el supervisor superó 17 pruebas lógicas. En una misión física histórica RC25, el robot alcanzó D2 desde A4 en 78,625 s con tres replanificaciones y ocho giros confirmados. La distancia frontal mínima registrada por el filtro CBF fue 81 mm, sin verificación concluyente de colisiones. La MLP obtuvo 100\% de exactitud en el conjunto reservado de iluminación alta en PC; la exportación C++ reprodujo 1.700 predicciones de Python. Se implementaron los programas para regresión, optimización de 400 configuraciones y evaluación comparativa. Sin embargo, la integración física no es aún repetible y no se dispone de órdenes factoriales acreditadas para ajustar los modelos logísticos. Se distinguen los resultados experimentales, los computacionales y las actividades pendientes de validación.
+\end{abstract}
+\begin{IEEEkeywords}
+AMR, A*, Mamdani, ESP32, MLP, eFLL, replanificación, optimización logística.
+\end{IEEEkeywords}
+\section{Introducción}
+La automatización del transporte interno requiere combinar percepción, decisión y actuación. Un algoritmo de búsqueda puede calcular trayectorias factibles en un mapa discreto; no garantiza por sí solo que una plataforma física ejecute los giros, reconozca las intersecciones o mantenga una separación segura. La inteligencia artificial aplicada a la robótica debe, por tanto, evaluarse tanto en el nivel del algoritmo como en el nivel del sistema integrado \cite{russell,siegwart}.
+
+AMR-001 aborda este problema mediante una maqueta de almacén con cuatro estaciones cromáticas y una cuadrícula de 16 intersecciones. La arquitectura distribuye las decisiones de alto nivel en una PC y la percepción, el seguimiento y la actuación local en un ESP32. El objetivo es transportar el robot entre estaciones, responder ante obstrucciones y generar registros para mejorar el rendimiento de las órdenes.
+\colbreak
+\subsection{Objetivos y alcance}
+El objetivo general es integrar técnicas de IA clásica, lógica difusa y aprendizaje automático en una plataforma móvil de bajo costo. Los objetivos específicos son: modelar el espacio de navegación como grafo; ejecutar rutas mediante una máquina de estados; adaptar la velocidad a la proximidad de obstáculos; reconocer las cuatro estaciones con lecturas RGBC; y establecer una metodología de optimización basada en órdenes reales.
+
+El proyecto académico considera una fase de simulación y una transferencia a hardware real \cite{enunciado}. Se conserva la separación entre el planificador global y el controlador local. En la adaptación física, la orientación se estima a partir del rumbo lógico y los sensores de línea, sin encoders. El rodeo libre fuera de la trayectoria se excluyó del alcance efectivo por las limitaciones de localización y recuperación observadas; se utiliza retorno al último nodo confirmado y replanificación. Esto constituye una desviación del requisito original, no una equivalencia demostrada.
+
+\subsection{Metodología y trazabilidad}
+Se empleó una estrategia incremental de diseño, implementación y validación: ensayos individuales de hardware, calibración de sensores y motores, verificación de módulos, pruebas integradas y análisis posterior de fallos. RC25 se conserva como referencia de la misión exitosa; RC24 y RC27--RC37 se consideran antecedentes de diagnóstico y desarrollo. No se mezclan sus registros como si correspondieran a una sola versión experimental.
+
+\tbl{\tabcap{Naturaleza de las evidencias}\begin{tabularx}{\columnwidth}{@{}p{0.25\columnwidth}X@{}}\toprule
+Tipo & Interpretación \\\midrule
+Física & Lecturas cromáticas, ensayos de locomoción y misión histórica RC25.\\
+Computacional & A* frente a BFS, inferencia Python/C++, cálculo de centroides y pruebas unitarias.\\
+Simulada & Evaluación cinemática y pruebas con entradas virtuales o sintéticas.\\
+Pendiente & Equivalencia MATLAB/eFLL en hardware, MLP en ESP32 y campañas logísticas definitivas.\\\bottomrule\end{tabularx}}
+
+Las fuentes son los paquetes A--F, el historial y los registros técnicos \cite{hist,mlpack,rc25}.
+\pagebreaktwo
+\section{Arquitectura electromecánica}
+\subsection{Plataforma y percepción}
+El prototipo utiliza un ESP32-D0WD-V3, un chasis 2WD con dos motores TT y el controlador de puente H TB6612FNG. La alimentación consta de dos celdas 18650 de 2.500 mAh conectadas en serie, BMS 2S y regulador ZK-SJVA-4X. La tensión lógica del ESP32 es 3,3 V y la distribución de potencia se realiza a 5 V según la configuración documentada. Se requiere adaptación de nivel para las señales ECHO de 5 V, conforme a las restricciones del microcontrolador.
+
+El robot dispone de tres HC-SR04 (frontal y laterales a $\pm45^\circ$), un módulo TCRT5000 con tres canales activos y un TCS34725. Los ultrasónicos utilizan filtrado de mediana de cinco muestras; las señales de línea proporcionan una observación discreta lateral y el sensor RGBC identifica las estaciones. La pista tiene 4 $\times$ 4 nodos, con 45 cm de separación efectiva. Este cambio respecto a los 30 cm del enunciado fue aceptado según el historial del equipo \cite{hist,enunciado}.
+
+\tbl{\tabcap{Configuración física y eléctrica documentada}\begin{tabularx}{\columnwidth}{@{}p{0.47\columnwidth}X@{}}\toprule
+Elemento & Valor / asignación \\\midrule
+Radio de rueda $r_w$ & 32,5 mm\\
+Trocha $L$ & 140 mm\\
+Longitud aprox. & 270 mm\\
+Separación de nodos & 450 mm\\
+HC-SR04 frontal & GPIO 13/34 (TRIG/ECHO)\\
+HC-SR04 izquierdo & GPIO 14/35\\
+HC-SR04 derecho & GPIO 27/21\\
+TCRT5000 I/C/D & GPIO 39/33/32\\
+TCS34725 SDA/SCL & GPIO 18/19\\
+TB6612FNG A & GPIO 25/16/17\\
+TB6612FNG B & GPIO 26/4/22\\
+STBY & GPIO 23\\\bottomrule\end{tabularx}}
+
+La sustitución de la rueda loca por una bola loca adaptada redujo perturbaciones direccionales reportadas en los ensayos. El arranque autónomo del ESP32 se estabilizó, según el historial, mediante un condensador de 1 $\mu$F entre EN y GND. Los valores históricos de consumo a 5 V fueron 167 mA en reposo y 345 mA como máximo visible en el instrumento; no representan picos transitorios ni una caracterización de autonomía.
+
+La adquisición nominal histórica del TCRT5000 se realiza cada 10 ms y la de RGBC cada 60 ms. Los ultrasonidos se disparan secuencialmente para mitigar interferencia acústica: un ciclo de 65 ms entre disparos corresponde a 195 ms por sensor cuando se recorren los tres canales. Estas frecuencias son parámetros documentados de firmware; no se consideran latencias de seguridad medidas.\par
+La separación entre nodos, el diámetro de las ruedas y la ubicación de los sensores condicionan el centrado de intersecciones. La maqueta conserva una pista de guiado explícita: la autonomía se refiere a la decisión de ruta y ejecución de misiones, no a navegación libre ni SLAM.
+\colbreak
+\subsection{Modelo cinemático diferencial}
+La configuración del robot se describe mediante $\mathbf{q}=[x,y,\theta]^T$. Para velocidades angulares de ruedas $\omega_D$ y $\omega_I$, la cinemática ideal de un vehículo diferencial \cite{siegwart} se expresa como
+\begin{equation}
+v=\frac{r_w}{2}(\omega_D+\omega_I),\quad
+\omega=\frac{r_w}{L}(\omega_D-\omega_I).
+\end{equation}
+\begin{equation}
+\dot x=v\cos\theta,\quad \dot y=v\sin\theta,\quad \dot\theta=\omega.
+\end{equation}
+Para una maniobra de intervalo $\Delta t$, la variación nominal de orientación es $\Delta\theta=\omega\Delta t$. En el prototipo, las consignas PWM se traducen a velocidades modeladas a partir de la caracterización de los motores. La ausencia de encoders impide inferir el desplazamiento real únicamente a partir del PWM. La fricción estática, carga, tensión de batería y diferencias entre motores afectan al giro y a la velocidad efectiva.
+
+\subsection{Arquitectura de control y comunicaciones}
+El supervisor en PC mantiene el grafo, solicita una ruta y recibe estados de misión por la red local. El ESP32 interpreta el recorrido, controla motores y sensores y reporta telemetría. La infraestructura histórica incluye Wi-Fi SoftAP, HTTP, WebSocket, OTA local y micro-ROS/ROS 2 Humble. La operación de micro-ROS fue confirmada por el equipo, pero no se repitió una prueba de publicación concurrente en la versión definitiva.
+
+\begin{center}\footnotesize
+\setlength{\fboxsep}{5pt}
+\fbox{\parbox{0.84\columnwidth}{\centering PC: orden logística, A*, supervisión y registro}}\\[2pt]
+$\updownarrow$ Wi-Fi / protocolo de misión\\[2pt]
+\fbox{\parbox{0.84\columnwidth}{\centering ESP32: máquina de estados, Mamdani, ADT y protecciones}}\\[2pt]
+$\updownarrow$ GPIO / I$^2$C / PWM\\[2pt]
+\fbox{\parbox{0.84\columnwidth}{\centering HC-SR04, TCRT5000, TCS34725 y TB6612FNG}}\\[2pt]
+\captionof{figure}{Arquitectura funcional del sistema; elaboración a partir de la documentación del proyecto.}
+\end{center}
+
+El seguimiento local y la replanificación se mantienen desacoplados del canal de diagnóstico. El heartbeat y el watchdog limitan la permanencia del movimiento frente a interrupciones de comunicación. El control difuso opera sobre la consigna longitudinal; la máquina de estados y la protección frontal tienen autoridad para detener el robot. La corrección angular se mantiene en el seguimiento IR, no en la salida de Mamdani.
+
+\subsection{Antecedentes de locomoción}
+El historial de V1.9.3 registra 15/15 recorridos rectilíneos y 45/45 intersecciones recorridas. Estos ensayos muestran que la locomoción nominal y el conteo de nodos eran viables antes del desarrollo de RC25, pero no deben extrapolarse a giros interiores, retorno ante obstáculos ni a las versiones posteriores. Las calibraciones temporizadas dependen de la velocidad efectiva y la condición mecánica de cada rueda. El diseño recurre por ello a realimentación IR contextual, sin estimar una odometría métrica no disponible.
+\pagebreaktwo
+\section{Planificación y replanificación}
+\subsection{Representación del mapa y búsqueda A*}
+El almacén se modela mediante un grafo $G=(V,E)$ con 16 nodos y 24 conexiones bidireccionales. Cada conexión tiene costo unitario y corresponde a un tramo nominal de 0,45 m. El estado incorpora posición y rumbo cardinal $s=(n,\theta)$, de manera que el planificador puede prohibir la inversión inmediata de 180 grados. El costo de un camino es el número de tramos, no el tiempo real de entrega.
+
+A* selecciona los estados según \cite{russell}
+\begin{equation}
+f(s)=g(s)+h(s),\qquad
+h(s)=|x_n-x_d|+|y_n-y_d|,
+\end{equation}
+donde $g$ acumula las transiciones y $h$ es la distancia Manhattan en unidades de cuadrícula. La heurística no sobreestima el número de tramos en una cuadrícula ortogonal de costos unitarios; las restricciones de rumbo y los obstáculos pueden aumentar el costo real. La optimalidad se refiere al espacio discreto evaluado, no a una trayectoria continua óptima.
+
+\subsection{Pruebas independientes del planificador}
+La Fase F ejecutó el código original de RC25 y lo contrastó con BFS (búsqueda en anchura), que utiliza el mismo espacio de estados y costo unitario, pero no usa la heurística. Se cubrieron las parejas origen--destino distintas, cuatro orientaciones iniciales y cero o un nodo intermedio bloqueado \cite{phasef}.
+\tbl{\tabcap{Validación A* frente a BFS en PC}\begin{tabularx}{\columnwidth}{@{}Xr@{}}\toprule
+Indicador & Casos \\\midrule
+Sin bloqueo & 960\\
+Un nodo intermedio bloqueado & 13.440\\
+Total & 14.400\\
+Con ruta disponible & 14.288\\
+Sin ruta disponible & 112\\
+Coincidencias con BFS & 14.400\\
+Discrepancias & 0\\\bottomrule\end{tabularx}}
+
+El supervisor superó 17 pruebas específicas, entre ellas rechazo de checkpoints inválidos, PWM no nulo, rumbo incompatible, lectura IR desactualizada, identificador incorrecto y ausencia de ruta. La coincidencia del planificador demuestra su coherencia y optimalidad dentro del dominio evaluado. Las pruebas de supervisor se realizan con checkpoints virtuales: no prueban las frenadas, el desplazamiento ni la separación real.
+
+La validación exhaustiva combina $16\cdot15\cdot4=960$ estados iniciales sin bloqueo y $960\cdot14=13.440$ combinaciones con un nodo bloqueado distinto del origen y destino. Los 112 casos sin solución son resultados válidos del algoritmo bajo sus restricciones, no fallos de software. Esta distinción es esencial: una orden puede ser imposible en el grafo aun con un controlador físico funcional. En un escenario con varios bloqueos, la reconstrucción de la sección siguiente demuestra un caso específico, no una cobertura exhaustiva de todas las posibles obstrucciones múltiples.
+\colbreak
+\subsection{Estrategia de recuperación}
+Ante una obstrucción persistente, la estrategia adoptada detiene el robot, intenta retornar por el tramo recorrido y confirma un checkpoint en la última intersección. El supervisor registra el bloqueo y solicita otra ruta. Si la confirmación falla o no existe camino admisible, no inicia otro tramo. La versión AS07 admite bloqueo de aristas; RC25 bloquea nodos completos. Esta última política es más conservadora en conectividad, pero puede excluir caminos que serían viables con bloqueo individual de aristas.
+
+\fig{rutas_replanificadas.png}{2.65in}{Reconstrucción computacional de las cuatro rutas planificadas de RC25; Fase F \cite{phasef}.}
+\tbl{\tabcap{Secuencia de replanificación reconstruida}\begin{tabularx}{\columnwidth}{@{}lllX@{}}\toprule
+Etapa & Nodo & Bloqueo & Destino \\\midrule
+Inicial & A4 & -- & D2\\
+R1 & B2 & C2 & D2\\
+R2 & B1 & C1 & D2\\
+R3 & B3 & C3 & D2\\\bottomrule\end{tabularx}}
+
+La trayectoria nominal A4--A3--A2--B2--C2--D2 cambia tres veces; la ruta final reconstruida parte de B3 y continúa por B4, C4, D4, D3 y D2. La reconstrucción utiliza los bloqueos y checkpoints documentados, no una medición continua de pose. Se evita, así, equiparar la ruta planificada con la trayectoria geométrica real.
+
+El requisito de rodear una caja abandonando la línea y reincorporarse a ella no se cumple mediante esta estrategia. La decisión de excluir el rodeo se fundamenta en la falta de observación fiable de pose fuera de la línea y la baja repetibilidad de las maniobras sin encoders. Se conserva el objetivo de recuperación logística mediante rutas alternativas, con reconocimiento explícito de dicha limitación.
+\pagebreaktwo
+\section{Control difuso y locomoción}
+\subsection{Sistema Mamdani longitudinal}
+La lógica difusa permite interpolar decisiones ante mediciones inciertas mediante funciones de pertenencia y reglas lingüísticas \cite{ross}. Mamdani V2 es un sistema de una entrada y una salida (SISO) implementado en el encabezado de eFLL de RC25. La entrada es la distancia frontal filtrada $d_f$; la salida es una velocidad continua en cm/s. La distancia se normaliza mediante el factor $\alpha$:
+\begin{equation}
+x=\min(100,\max(0,d_f/\alpha)),
+\end{equation}
+con $d_f$ en centímetros y $\alpha\in\{0,8;1,0;1,2\}$. Las membresías trapezoidales se definen por cuatro vértices $(a,b,c,d)$, incluyendo los casos triangulares $b=c$. La base de reglas contiene tres asociaciones: cerca $\rightarrow$ LOW; media $\rightarrow$ MEDIUM; lejos $\rightarrow$ HIGH.
+
+\tbl{\tabcap{Universos y funciones de membresía RC25}\begin{tabularx}{\columnwidth}{@{}lX@{}}\toprule
+Conjunto & Vértices $(a,b,c,d)$ \\\midrule
+Cerca (cm) & 0; 0; 20; 40\\
+Media (cm) & 25; 45; 45; 70\\
+Lejos (cm) & 55; 80; 100; 100\\
+LOW (cm/s) & 8,0556; 11,1217; 11,1217; 14,1879\\
+MEDIUM (cm/s) & 11,1217; 14,1879; 14,1879; 17,2540\\
+HIGH (cm/s) & 14,1879; 17,2540; 17,2540; 20,3201\\\bottomrule\end{tabularx}}
+
+La implicación mínimo y la agregación máximo producen el conjunto de salida
+\begin{equation}
+\mu_{\mathrm{agg}}(u)=\max_i\min\{\mu_i(x),\mu_{B_i}(u)\}.
+\end{equation}
+La defuzzificación mediante el centroide se calcula como
+\begin{equation}
+u^*=\frac{\int u\mu_{\mathrm{agg}}(u)\,du}{\int\mu_{\mathrm{agg}}(u)\,du}.
+\end{equation}
+Las consignas LOW, MEDIUM y HIGH se cuantizan y limitan posteriormente, con histéresis documentada de 4 cm. Una salida difusa positiva a distancia cero no autoriza el movimiento: la parada tiene prioridad. El parámetro $\alpha$ desplaza la respuesta longitudinal y, si la cuantización lo permite, modifica el perfil efectivo; esto debe verificarse en las órdenes reales.
+\fig{membresia_entrada.png}{1.55in}{Funciones de pertenencia de distancia normalizada, recuperadas de la Fase B.}
+\colbreak
+\subsection{Verificación numérica y comparación pendiente}
+La Fase B conservó el encabezado original del controlador y generó una referencia numérica mediante 100.001 puntos de integración. Se evaluaron diez entradas y 501 puntos del universo con $\alpha=1$, obteniendo respuesta finita y monótona \cite{phaseb}.
+\tbl{\tabcap{Diez casos de referencia: inferencia previa a protecciones}\begin{tabular}{@{}rrrr@{}}\toprule
+Caso & $d_f$ (cm) & $\alpha$ & $u^*$ (cm/s)\\\midrule
+1 & 0 & 1,0 & 11,1217\\
+2 & 20 & 1,0 & 11,1217\\
+3 & 30 & 1,0 & 12,1757\\
+4 & 35 & 1,0 & 13,1339\\
+5 & 45 & 1,0 & 14,1879\\
+6 & 60 & 1,0 & 15,2099\\
+7 & 65 & 1,0 & 16,2320\\
+8 & 80 & 1,0 & 17,2540\\
+9 & 36 & 0,8 & 14,1879\\
+10 & 120 & 1,2 & 17,2540\\\bottomrule\end{tabular}}
+\fig{respuesta_difusa.png}{1.95in}{Respuesta calculada para los tres factores de escala; no corresponde a velocidad medida.}
+
+Se prepararon el script MATLAB, el sketch eFLL y el comparador serial para MAE, RMSE y error máximo. La tolerancia de 0,05 cm/s es una propuesta de ingeniería para la comparación. No se ejecutó MATLAB ni la biblioteca eFLL en el microcontrolador durante este cierre; por ello, la tabla presenta solo centroides de referencia y no una equivalencia MATLAB/eFLL demostrada.
+
+\subsection{Control ADT}
+El seguimiento utiliza los patrones IR de tres bits: 010 corresponde a línea centrada; 100/110 y 001/011 indican desviación lateral; 111 puede indicar una intersección contextual; 000 indica ausencia de línea. El controlador de ruta distingue seguimiento, centrado, giro, adquisición y recuperación. El significado de un patrón depende de la fase y su vigencia, por lo que un único valor IR no acredita un giro ni una posición. Esta coordinación es el principal punto de fragilidad física.
+\pagebreaktwo
+\section{Reconocimiento de estaciones}
+\subsection{Adquisición y preprocesamiento cromático}
+El sensor TCS34725 obtiene los canales rojo, verde, azul y claro (RGBC). Las clases E1, E2, E3 y E4 se asocian respectivamente con azul, amarillo, verde y rojo. El corpus principal contiene 1.600 lecturas. Se mantuvieron 1.200 para el diseño y evaluación inicial (800 de condiciones de desarrollo y 400 de iluminación alta reservada) y 400 para una evaluación adicional a 50 mm. El conjunto de 100 registros de rojo protegido D03 se considera una comprobación adicional, no una quinta estación \cite{mlpack,hist}.
+
+\tbl{\tabcap{Particiones del corpus de 1.600 lecturas}\begin{tabularx}{\columnwidth}{@{}Xrr@{}}\toprule
+Conjunto & Por clase & Total\\\midrule
+Entrenamiento & 140 & 560\\
+Validación & 30 & 120\\
+Prueba interna & 30 & 120\\
+Iluminación alta reservada & 100 & 400\\
+Altura 50 mm & 100 & 400\\\midrule
+Total & 400 & 1.600\\\bottomrule\end{tabularx}}
+
+El análisis de validez óptica D03 registra un canal claro entre 86 y 8.740 unidades para las 1.600 lecturas, dentro del criterio operativo documentado ($60\leq C<16.128$). Se realizó una evaluación IQR con grupos por estación, altura e iluminación: se marcaron 137 lecturas (8,56\%). La comparación con el corpus alternativo de 1.463 registros no produjo una mejora generalizada, por lo que se conservaron las muestras originales. Los atípicos estadísticos no se equiparan automáticamente a errores instrumentales.
+
+Las características seleccionadas fueron
+\begin{equation}
+r=\frac{R}{R+G+B},\quad b=\frac{B}{R+G+B},\quad g_c=\frac{G}{C}.
+\end{equation}
+El escalado estándar utiliza parámetros calculados con datos de entrenamiento. Se evita ajustar la transformación con la iluminación reservada. La selección consideró correlación, información mutua y estabilidad. En el historial se reporta 25\% de exactitud bajo iluminación alta para MLP con RGB crudo frente a 100\% con las características seleccionadas. La reducción de sensibilidad a intensidad es específica de los datos evaluados, no una garantía universal.
+
+La regla de atípicos se define a partir de los cuartiles $Q_1$ y $Q_3$ mediante $IQR=Q_3-Q_1$. Los límites inferior y superior son $Q_1-1,5IQR$ y $Q_3+1,5IQR$. Los resultados del análisis de sensibilidad muestran que el árbol mejora de 50 a 75\% bajo iluminación alta al excluir las 137 lecturas, pero desciende de 100 a 75\% en la prueba de altura. La MLP conserva 100\% en ambas pruebas; por tanto, se conserva la variabilidad observada en lugar de elegir el filtrado por una mejora aislada.
+\colbreak
+\subsection{Aprendizaje no supervisado}
+Se evaluó k-means para $k=2,3,4,5,6$, con semilla 42 y 50 inicializaciones. El algoritmo minimiza la suma de distancias cuadráticas a los centroides \cite{alpaydin}:
+\begin{equation}
+J=\sum_{i=1}^{N}\|\mathbf{x}_i-\boldsymbol{\mu}_{c_i}\|_2^2.
+\end{equation}
+La elección $k=4$ coincidió con el método del codo y la máxima silueta. La calidad de agrupamiento se evaluó mediante el índice Rand ajustado (ARI), que compara clústeres con etiquetas conocidas sin depender de la permutación de sus identificadores.
+\tbl{\tabcap{Resultados de k-means y PCA en PC}\begin{tabularx}{\columnwidth}{@{}Xr@{}}\toprule
+Indicador & Resultado\\\midrule
+Clústeres seleccionados & 4\\
+Silueta entrenamiento & 0,970512\\
+ARI entrenamiento, prueba y validación & 1,000000\\
+ARI iluminación alta & 0,712743\\
+Varianza PCA acumulada (2 CP) & 99,9061\%\\\bottomrule\end{tabularx}}
+\fig{H_PCA_entrenamiento.png}{1.83in}{Proyección PCA del conjunto de entrenamiento; archivo original de la fase H del paquete de aprendizaje.}
+
+El índice ARI de 0,712743 revela degradación de la estructura no supervisada cuando cambia la iluminación. En contraste, el conjunto interno presenta grupos bien separados. La PCA es una herramienta de visualización y análisis de dimensionalidad; no constituye una medida de exactitud de clasificación. Se mantiene la MLP como clasificador final propuesto y k-means como evidencia del comportamiento no supervisado.
+
+Las evaluaciones de altura e iluminación se reportan según las etiquetas del corpus y las confirmaciones del historial. No se dispone aquí de un registro independiente de todas las sesiones de adquisición. La repetición de lecturas cercanas en el tiempo puede inflar el rendimiento de particiones aleatorias; una futura evaluación por sesión física independiente fortalecerá la inferencia de generalización.
+\pagebreaktwo
+\subsection{Comparación de aprendizaje supervisado}
+Se compararon kNN, árbol de decisión, SVM con núcleo RBF, MLP y umbral HSV. La ejecución de evidencias J en PC utilizó Python 3.10.12, scikit-learn 1.7.2, validación cruzada de cinco particiones, semilla 42, 100 inferencias de calentamiento y 1.000 mediciones temporales por modelo. Se informa la mediana de latencia, no la latencia esperada del ESP32.
+\tbl{\tabcap{Comparación reproducida en PC (evidencias J)}\begin{tabular}{@{}lrrrr@{}}\toprule
+Modelo & CV5 & Alta & $F_1$ alta & $t_{50}$ ($\mu$s)\\\midrule
+kNN & 100\% & 75\% & 0,667 & 621,02\\
+Árbol & 100\% & 50\% & 0,375 & 151,21\\
+SVM & 100\% & 75\% & 0,667 & 161,01\\
+MLP & 100\% & 100\% & 1,000 & 154,46\\
+HSV & 100\% & 100\% & 1,000 & 44,53\\\bottomrule\end{tabular}}
+
+Los cinco modelos obtuvieron 100\% en la prueba interna y en la evaluación de 50 mm del corpus original. La MLP y HSV también obtuvieron 100\% de exactitud bajo iluminación alta. En consecuencia, la MLP no muestra superioridad de exactitud frente a HSV en estos datos; su selección responde a la capacidad de aprendizaje y a la arquitectura compacta requerida para el despliegue académico. HSV se conserva como referencia de diagnóstico.
+
+Los hiperparámetros documentados fueron $k=5$ en kNN, profundidad máxima 4 para el árbol, $C=1$ en SVM y optimización LBFGS para MLP, con penalización $\alpha_{MLP}=0,001$ y 2.000 iteraciones máximas. Este último parámetro es de regularización del aprendizaje y no corresponde a la escala difusa del robot. Se mantuvo el conjunto reservado fuera del ajuste.
+
+\subsection{Arquitectura neuronal}
+La red utiliza tres entradas, ocho neuronas ocultas con activación hiperbólica tangente y cuatro salidas softmax \cite{goodfellow}. Sea $\mathbf{z}$ el vector normalizado, entonces
+\begin{equation}
+\mathbf{z}=(\mathbf{x}-\boldsymbol{\mu})/\boldsymbol{\sigma},\qquad
+\mathbf{h}=\tanh(W_1^T\mathbf{z}+\mathbf{b}_1),
+\end{equation}
+\begin{equation}
+p_j=\frac{\exp(a_j)}{\sum_{k=1}^4\exp(a_k)},\quad
+\mathbf{a}=W_2^T\mathbf{h}+\mathbf{b}_2.
+\end{equation}
+La clase seleccionada es $\arg\max_j p_j$. El número de parámetros entrenables es $(3\cdot8+8)+(8\cdot4+4)=68$. En float32 representan 272 bytes; las medias y escalas de normalización agregan 24 bytes. Estos 296 bytes excluyen código, búferes, pila y demás memoria dinámica. No se han medido aún recursos reales de ejecución en el microcontrolador.
+\colbreak
+\section{Despliegue y portabilidad}
+\subsection{Exportación de la MLP a C++}
+La Fase A exportó directamente los pesos y sesgos del modelo scikit-learn, preservando el orden de características y de clases, sin entrenamiento adicional. Los parámetros de normalización recuperados se muestran en la tabla siguiente. El motor de inferencia C++ implementa la misma transformación y las activaciones originales; la equivalencia se evaluó en PC \cite{phasea}.
+\tbl{\tabcap{Normalización exportada (StandardScaler)}\begin{tabular}{@{}lrr@{}}\toprule
+Característica & Media & Escala\\\midrule
+$r$ & 0,341487159 & 0,121445935\\
+$b$ & 0,301621277 & 0,082273908\\
+$G/C$ & 0,399680904 & 0,070001005\\\bottomrule\end{tabular}}
+\tbl{\tabcap{Equivalencia Python frente a C++ en PC}\begin{tabularx}{\columnwidth}{@{}Xrr@{}}\toprule
+Grupo & $N$ & Coincidencias\\\midrule
+Entrenamiento & 560 & 560\\
+Validación & 120 & 120\\
+Prueba & 120 & 120\\
+Iluminación alta & 400 & 400\\
+Altura 50 mm & 400 & 400\\
+Rojo protegido D03 & 100 & 100\\\midrule
+Total & 1.700 & 1.700\\\bottomrule\end{tabularx}}
+El error máximo absoluto de probabilidad fue $1,44\times10^{-7}$. Se superaron además cinco casos de entrada inválida. Esto acredita la portabilidad numérica del código de inferencia, no la exactitud en condiciones nuevas del ESP32 ni la ejecución en el dispositivo.
+
+\subsection{Pruebas embebidas previstas}
+Se preparó un firmware independiente de la locomoción que conserva SDA 18, SCL 19, dirección I$^2$C 0x29, frecuencia de bus 100 kHz, ganancia 4$\times$ y periodo de captura 60 ms. El protocolo incluye 1.000 inferencias para latencia, reproducción de 400 vectores históricos y adquisición de 400 nuevas lecturas de las cuatro estaciones. Deben registrarse el resultado por clase, la exactitud, la latencia y memoria del ESP32, con potencia de motores desconectada. Se empleó C++ nativo en lugar de TensorFlow Lite Micro, indicado por el enunciado recuperado \cite{enunciado}. La compilación y prueba física se mantienen pendientes; no se afirma cumplimiento del requisito tecnológico ni del umbral de 90\% en hardware.
+
+La comparación embebida debe comprobar la correspondencia de clase entre host y ESP32, descartar muestras ópticas inválidas sin asignarles una estación ficticia y separar el tiempo de inferencia del tiempo de lectura del sensor. El benchmark de memoria debe incluir heap disponible y mínimo observado, además de flash y parámetros estáticos. La implementación aislada facilita atribuir cualquier discrepancia al modelo o al sensor, sin introducir cambios en la navegación.
+\pagebreaktwo
+\section{Optimización logística mediante ML}
+\subsection{Diseño de experimentos y calidad de datos}
+La optimización requiere un experimento factorial de tres consignas de velocidad y tres factores de escala, con tres repeticiones por combinación (27 órdenes). Cada registro debe identificar origen, destino, obstáculos, firmware, velocidad, escala, duración, distancia mínima, resultado, colisión y replanificaciones. El diseño debe conservar escenarios comparables y el efecto físico del factor difuso, sin confundir el éxito lógico con una medición completa.
+
+La Fase C genera los archivos crudos y auditados, detecta duplicados y conflictos, verifica integridad y separa registros de diagnóstico de candidatos a regresión \cite{phasec}. Se preservan intentos fallidos para medir la confiabilidad, y las colisiones desconocidas no se convierten en valores negativos. La duración de una orden incompleta no equivale a un tiempo de entrega exitoso. Los valores atípicos son marcados para revisión, no descartados automáticamente.
+\tbl{\tabcap{Cobertura experimental acreditada al corte}\begin{tabular}{@{}lccc@{}}\toprule
+Perfil & $\alpha=0,8$ & $\alpha=1,0$ & $\alpha=1,2$\\\midrule
+LOW & 0/3 & 0/3 & 0/3\\
+MEDIUM & 0/3 & 0/3 & 0/3\\
+HIGH & 0/3 & 0/3 & 0/3\\\midrule
+Total & 0/9 & 0/9 & 0/9\\\bottomrule\end{tabular}}
+Se recuperaron 22 órdenes diagnósticas RC24, 46 tramos y 57 giros. La misión RC25 se conserva como evidencia histórica, no como orden factorial elegible. El informe previo reportó 15 órdenes, pero no se recuperó el CSV original verificable de dicha campaña; sus métricas de regresión no se reutilizan como resultados finales.
+
+El conjunto de datos registra además la procedencia de la distancia (CBF o cruda) y la confirmación experimental de colisión. Un filtro de mediana u otra política conservadora modifica la semántica de la medida; debe mantenerse el mismo método a lo largo de la campaña. La cobertura factorial representa intentos acreditados, mientras que los candidatos de regresión requieren resultados completos y pertinentes para el objetivo.
+
+\subsection{Modelos predictivos}
+Para cada objetivo $y\in\{T,d_{\min}\}$ se ajustarán una regresión lineal, una polinómica de segundo grado y un Random Forest de 200 árboles (mínimo de dos muestras por hoja). Las dos variables explicativas son la velocidad máxima $v$ y la escala $\alpha$ \cite{alpaydin,phased}:
+\begin{equation}
+\hat y_L=\beta_0+\beta_1v+\beta_2\alpha,
+\end{equation}
+\begin{equation}
+\hat y_P=\hat y_L+\beta_3v^2+\beta_4v\alpha+\beta_5\alpha^2.
+\end{equation}
+\colbreak
+El bosque aleatorio produce la media de las predicciones de sus árboles:
+\begin{equation}
+\hat y_{RF}=\frac{1}{200}\sum_{j=1}^{200}h_j(v,\alpha).
+\end{equation}
+El pipeline evalúa el error de predicciones fuera de muestra mediante validación cruzada de hasta cinco particiones. Las métricas son
+\begin{equation}
+MAE=\frac{1}{N}\sum_i |y_i-\hat y_i|,
+\end{equation}
+\begin{equation}
+R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}.
+\end{equation}
+La selección se basa en el menor MAE de validación cruzada para cada variable objetivo, con verificación de comparabilidad e independencia. Las repeticiones de escenarios correlacionados requieren especial atención para no sobreestimar la generalización.
+
+\subsection{Búsqueda restringida y factibilidad física}
+El optimizador evalúa una malla de 20 velocidades por 20 escalas, para 400 combinaciones virtuales, dentro de $v\in[0,1112;0,1725]$ m/s y $\alpha\in[0,8;1,2]$. El criterio matemático es
+\begin{equation}
+\underset{v,\alpha}{\operatorname{minimizar}}\;\hat T(v,\alpha)
+\quad\text{s.a.}\quad \hat d_{\min}(v,\alpha)\geq0,10\;\mathrm{m}.
+\end{equation}
+Los límites de velocidad son consignas modeladas, no velocidades físicas verificadas en la última revisión. Una distancia predicha admisible no garantiza ausencia de colisiones; se exige la validación física de cinco órdenes nuevas.
+
+El RC25 restringe el perfil de crucero LOW y exige $\alpha=1,2$ con replanificación automática. Por ello, el programa separa el óptimo continuo (400 combinaciones), el óptimo discreto factorial (nueve configuraciones) y los dos candidatos compatibles con el supervisor RC25 (MEDIUM/HIGH, $\alpha=1,2$). Para completar el factorial se debe disponer de una configuración autorizada que permita todas las combinaciones y produzca un efecto físico verificable.
+
+\tbl{\tabcap{Estado del pipeline de optimización}\begin{tabularx}{\columnwidth}{@{}Xl@{}}\toprule
+Componente & Estado\\\midrule
+Importación y auditoría & Implementado\\
+Modelos y validación cruzada & Implementado\\
+Malla y filtro de factibilidad & Implementado\\
+Pruebas de software & 6/6\\
+Entrenamiento con órdenes reales & Pendiente\\
+Óptimo experimental y 5 ensayos & Pendiente\\\bottomrule\end{tabularx}}
+La ejecución real del pipeline se detiene ante cero órdenes elegibles; las pruebas sintéticas comprueban el código, no constituyen resultados del AMR. No se publican coeficientes, MAE, $R^2$ ni una configuración óptima experimental sin datos suficientes.
+\pagebreaktwo
+\section{Evaluación del impacto y discusión}
+\subsection{Evidencia física e incidencias}
+RC25 completó una misión histórica A4--D2 en 78,625 s, con tres retornos/replanificaciones y ocho giros confirmados por IR 010 \cite{rc25,phasef}. La separación mínima frontal CBF de 81 mm queda por debajo del objetivo de 100 mm; la colisión no fue verificada. En una corrida posterior RC36 se registraron 22,703 s, una replanificación, distancia mínima CBF de 96 mm y fallo de adquisición de línea. Estas corridas no son pares inicial--optimizado y no permiten calcular una mejora temporal.
+\tbl{\tabcap{Estados terminales históricos RC24 (diagnóstico)}\begin{tabularx}{\columnwidth}{@{}Xr@{}}\toprule
+Estado & Órdenes\\\midrule
+Fallo de adquisición de línea & 9\\
+Pérdida de línea & 4\\
+Tiempo de recuperación excedido & 4\\
+Obstáculo en línea & 3\\
+Posición o ruta incierta & 2\\\midrule
+Total & 22\\\bottomrule\end{tabularx}}
+Los estados terminales no son necesariamente causas raíz. Los ensayos RC27--RC37 evidencian sensibilidad al PWM bajo, fricción estática y temporización del centrado. Se registraron consignas de 25\% incapaces de asegurar el arranque y, en RC36, una corrección interrumpida 10 ms después de alcanzar 011. Las soluciones propuestas de impulso inicial y ampliación temporal se evaluaron en escritorio; no demuestran estabilidad física final \cite{hist}.
+\subsection{Protocolo comparativo y brecha simulación-realidad}
+La Fase E prepara diez parejas inicial--optimizado con igual origen, destino, obstáculos y firmware. Calcula medias, desviaciones estándar, tasa de éxito y colisiones; el tiempo se compara sobre parejas completadas sin colisión. Los fallos se conservan en los indicadores de confiabilidad. La mejora temporal se calculará como $100(\bar T_i-\bar T_o)/\bar T_i$.
+
+Actualmente hay 0/10 órdenes iniciales y 0/10 optimizadas acreditadas; tampoco se recuperaron registros de simulación logística equivalentes para una comparación cuantitativa. El análisis cualitativo identifica la geometría de pista, el modelo PWM, la tracción, la incertidumbre ultrasónica y el retorno físico como fuentes potenciales de brecha. Las 11 pruebas del evaluador fueron superadas \cite{phasee}, pero no sustituyen las mediciones.
+
+Como antecedente distinto de la campaña logística, el historial de simulación Monte Carlo R4 reporta 11.839 recuperaciones correctas de 12.000 ejecuciones (98,66\%), cero colisiones simuladas y 161 paradas con margen. Ese modelo incluía localización externa y una estrategia de evasión diferente de RC25; su holgura mínima simulada de 4,10 cm tampoco equivale a distancia frontal CBF. No es metodológicamente válido comparar su tasa de recuperación con la única misión física exitosa. Este contraste explica por qué la simulación no reemplaza la validación integrada.
+\colbreak
+\section{Conclusiones}
+La plataforma demuestra que la planificación A*, el control difuso longitudinal y el reconocimiento cromático pueden implementarse como subsistemas reproducibles. A* coincidió con BFS en todo el dominio probado; el supervisor reprodujo tres replanificaciones virtuales. La misión RC25 constituye evidencia histórica de una ejecución integral exitosa, no una estimación de su probabilidad de éxito. La MLP ofrece portabilidad C++ comprobada en PC y buena exactitud en los conjuntos disponibles.
+
+El principal desafío es la integración física repetible, especialmente la transición entre giro, readquisición y seguimiento. Se excluyó el rodeo libre y se conserva el retorno con bloqueo de nodos, indicando la desviación respecto del enunciado. Los programas de optimización y evaluación están implementados; el entrenamiento logístico, las cinco validaciones y las diez parejas comparativas permanecen pendientes. No se acredita todavía éxito optimizado de al menos 80\%, cero colisiones ni mejora de tiempo. La prioridad técnica es cerrar las pruebas aisladas del ESP32, estabilizar el control integrado y adquirir datos trazables en condiciones comparables.
+
+\begin{thebibliography}{00}\footnotesize
+\bibitem{russell} S. Russell y P. Norvig, \emph{Inteligencia artificial: Un enfoque moderno}, 4.\textsuperscript{a} ed. Pearson Educación, 2021.
+\bibitem{siegwart} R. Siegwart, I. R. Nourbakhsh y D. Scaramuzza, \emph{Introduction to Autonomous Mobile Robots}, 2nd ed. MIT Press, 2011.
+\bibitem{enunciado} Universidad ECOTEC, ``Proyecto 1: AMR logístico en almacén'', Autómatas y Expertos, enunciado de proyecto, Unidad 4, 2026.
+\bibitem{hist} Equipo AMR-001, ``Historial técnico de desarrollo y recap del proyecto'', exportaciones del 11--14 dic. 2026, archivos internos.
+\bibitem{mlpack} Equipo AMR-001, \emph{Fase3\_HIJ\_A15\_D03} y \emph{J\_Evidencias\_PC}, datasets y resultados, dic. 2026.
+\bibitem{rc25} Equipo AMR-001, \emph{Astra RC25 BASE EXITOSA}, código y evidencia de transferencia, dic. 2026.
+\bibitem{phasef} Equipo AMR-001, \emph{AMR Fase F Astar Replanificación}, 14 dic. 2026.
+\bibitem{ross} T. J. Ross, \emph{Fuzzy Logic with Engineering Applications}, 3rd ed. Wiley, 2010.
+\bibitem{phaseb} Equipo AMR-001, \emph{AMR Fase B Mamdani}, referencia y comparador, 14 dic. 2026.
+\bibitem{alpaydin} E. Alpaydin, \emph{Introducción al aprendizaje automático}, 3.\textsuperscript{a} ed. Editorial Reverté, 2020.
+\bibitem{goodfellow} I. Goodfellow, Y. Bengio y A. Courville, \emph{Aprendizaje profundo}. Editorial Reverté, 2018.
+\bibitem{phasea} Equipo AMR-001, \emph{AMR Fase A MLP}, código y equivalencia host, 14 dic. 2026.
+\bibitem{phasec} Equipo AMR-001, \emph{AMR Fase C Datos}, auditoría y procesamiento, 14 dic. 2026.
+\bibitem{phased} Equipo AMR-001, \emph{AMR Fase D Regresión y Optimización}, 14 dic. 2026.
+\bibitem{phasee} Equipo AMR-001, \emph{AMR Fase E Evaluación de Impacto}, 14 dic. 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,22 @@
+{
+  "modo": "EXPERIMENTAL",
+  "estado": "BLOQUEADO",
+  "esperado_por_campana": 10,
+  "filas_entrada": 1,
+  "simulacion": "NO_DISPONIBLE",
+  "seleccion_D": "NO_ACREDITADA",
+  "intentos": {
+    "baseline": 0,
+    "optimized": 0
+  },
+  "elegibles": {
+    "baseline": 0,
+    "optimized": 0
+  },
+  "motivo": "Se requieren exactamente 10 intentos registrados por campaña, incluidos fallos. No seleccionar retrospectivamente éxitos; delimitar prospectivamente la campaña.",
+  "sha256_entrada": "2c39b7688661cd0d7a64a0b4c4962343012df09bebab5f4153228d38b1980e3c",
+  "sha256_parejas": "e68d7d5229ab0fedef4bd4828547500361b111b2b0156d7977207b3364f112a8",
+  "sha256_seleccion": null,
+  "sha256_simulacion": null,
+  "ordenes_diagnostico_historico": 22
+}

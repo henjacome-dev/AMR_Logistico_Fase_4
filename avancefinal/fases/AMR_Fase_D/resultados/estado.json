@@ -1,0 +1,10 @@
+{
+  "modo": "EXPERIMENTAL",
+  "estado": "BLOQUEADO",
+  "filas_entrada": 0,
+  "restriccion_m": 0.1,
+  "version_sklearn": "1.8.0",
+  "intentos_factoriales": 0,
+  "motivo": "No existen órdenes factoriales elegibles. No se entrena ni se publica un óptimo.",
+  "sha256_entrada": "4a41dfaa40740fe2351b8d48ad3e7082319c65ef5037b1143c3d36878a49abb5"
+}

@@ -1,0 +1,14 @@
+{
+  "summaries_unique": 1,
+  "eligible": 0,
+  "factorial_eligible": 0,
+  "factorial_covered_slots": 0,
+  "factorial_remaining": 27,
+  "regression_candidates": 0,
+  "diagnostic_orders": 22,
+  "diagnostic_legs": 46,
+  "diagnostic_turns": 57,
+  "partial_json": 0,
+  "errors": 0,
+  "note": "Coverage counts attempts, not successes; review comparability and independence before training."
+}

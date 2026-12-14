@@ -1,0 +1,20 @@
+test_pipeline (test_procesar.Tests.test_pipeline) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK
+{
+  "summaries_unique": 5,
+  "eligible": 3,
+  "factorial_eligible": 2,
+  "factorial_covered_slots": 2,
+  "factorial_remaining": 25,
+  "regression_candidates": 1,
+  "diagnostic_orders": 0,
+  "diagnostic_legs": 0,
+  "diagnostic_turns": 0,
+  "partial_json": 1,
+  "errors": 0,
+  "note": "Coverage counts attempts, not successes; review comparability and independence before training."
+}

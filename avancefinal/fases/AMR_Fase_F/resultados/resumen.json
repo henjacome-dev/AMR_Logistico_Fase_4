@@ -1,0 +1,20 @@
+{
+  "naturaleza": "pruebas offline; no ensayos fisicos",
+  "astar": {
+    "sin_bloqueo": 960,
+    "ruta": 14288,
+    "un_bloqueo": 13440,
+    "sin_ruta": 112
+  },
+  "total_comparaciones": 14400,
+  "coincidencias": 14400,
+  "pruebas_especificas": 17,
+  "etapas_reconstruidas": 4,
+  "replanificaciones_reconstruidas": 3,
+  "sha256_fuentes": {
+    "AS07_stage.py": "f2fe5a22ef1dd8b2596f94459340b7dfeb0ca05cd119ed640bc1b3bc879557b3",
+    "B08_run.py": "84cc7c67dc9c4ffc6b02988962df22901d68520da075cd0c9074cc29710e96fa",
+    "mission_v110_rc25.py": "45a2c935fab09e76e96004c7f9f3a52f984c1226be3f0b231f4288a9c5c5f3ff",
+    "planner_v110.py": "8ddd8f29d0aad2293b17815a081096dd17d1c31df9f67f3a08f394fa12f25e1a"
+  }
+}

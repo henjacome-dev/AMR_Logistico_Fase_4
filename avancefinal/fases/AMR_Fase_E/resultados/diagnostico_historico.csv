@@ -1,0 +1,6 @@
+estado_terminal,n,pct
+route_acquire_fail,9,40.90909090909091
+line_lost,4,18.181818181818183
+line_recovery_timeout,4,18.181818181818183
+line_obstacle,3,13.636363636363637
+route_uncertain,2,9.090909090909092

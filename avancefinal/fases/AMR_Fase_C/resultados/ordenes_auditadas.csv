@@ -1,0 +1,2 @@
+order_id,utc,origin,destination,vmax,vmax_m_s,alpha,stop_mm,time_s,min_front_m,min_raw_m,distance_source,collision,replans,success,reason,firmware,metrics_complete,campaign,scenario_id,fuzzy_active,configuration_id,source,quality,issues
+325a829aba2241b3905250a61a9f9a1d,,A4,D2,HIGH,0.17253999,1.2,120.0,78.625,,,,,3.0,1,completed,1.10.0-rc25-adt-precision,1,,,,,RC25_resumen_transcrito.csv:1,review,missing_configuration_id;missing_scenario_id;missing_campaign;missing_or_invalid_distance;collision_unverified;fuzzy_effect_unverified;campaign_unknown

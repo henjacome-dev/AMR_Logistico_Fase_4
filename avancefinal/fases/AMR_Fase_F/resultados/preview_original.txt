@@ -1,0 +1,8 @@
+Centrado intermedio 550 ms | Giro I/D 600 600 ms | seguimiento suave
+Aproximacion a nodos de giro: techo MEDIUM; LOW de Mamdani conserva prioridad. fuzzy_profile muestra la seleccion difusa; PWM refleja la consigna efectiva.
+Salida de nodos: MEDIUM original. NO_ECHO y FAULT recientes se admiten como fuera de alcance en control; FAULT no acredita despeje de obstaculo confirmado. Laterales informativos; pista supervisada.
+Ruta inicial: A4 -> A3 -> A2 -> B2 -> C2 -> D2 | HIGH | alpha 1.2 | stop 120 mm CBF | evaluacion 5000 ms | limite de reevaluacion 132 mm
+Si bloqueo A3 desde A4 : A4 -> B4 -> B3 -> B2 -> C2 -> D2
+Si bloqueo A2 desde A3 : A3 -> B3 -> B2 -> C2 -> D2
+Si bloqueo B2 desde A2 : A2 -> A1 -> B1 -> C1 -> D1 -> D2
+Si bloqueo C2 desde B2 : B2 -> B1 -> C1 -> D1 -> D2

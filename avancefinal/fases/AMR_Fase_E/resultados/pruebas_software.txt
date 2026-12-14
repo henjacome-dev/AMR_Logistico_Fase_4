@@ -1,0 +1,16 @@
+test_d_match (test_evaluar.Test.test_d_match) ... ok
+test_d_mismatch (test_evaluar.Test.test_d_mismatch) ... ok
+test_duplicate (test_evaluar.Test.test_duplicate) ... ok
+test_empty (test_evaluar.Test.test_empty) ... ok
+test_failure_kept (test_evaluar.Test.test_failure_kept) ... ok
+test_mismatch (test_evaluar.Test.test_mismatch) ... ok
+test_no_confirmation (test_evaluar.Test.test_no_confirmation) ... ok
+test_reuse (test_evaluar.Test.test_reuse) ... ok
+test_sim_mismatch (test_evaluar.Test.test_sim_mismatch) ... ok
+test_success (test_evaluar.Test.test_success) ... ok
+test_unknown_collision (test_evaluar.Test.test_unknown_collision) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.168s
+
+OK
