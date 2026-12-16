@@ -1,0 +1,9 @@
+{
+  "fecha": "2026-12-16",
+  "fuente": "Confirmación explícita del operador del AMR durante la revisión de las 40 pruebas exportadas: 100% de las 40 pruebas (40/40 correctas).",
+  "pruebas_fisicas": 40,
+  "clasificaciones_correctas": 40,
+  "telemetrias_json": 40,
+  "etiquetado": "El operador confirma que la clase física presentada coincidió con la predicción de cada uno de los 40 registros. No se suministró un archivo de etiquetas independiente previo a la inferencia.",
+  "protocolo_iluminacion_no_vista": "no documentado"
+}

@@ -1,0 +1,28 @@
+{
+  "model": "MLP-3-8-4",
+  "engine": 2,
+  "status": "predicted",
+  "valid": true,
+  "station": "E2",
+  "color": "amarillo",
+  "probabilities": [
+    2.1e-7,
+    0.99947685,
+    0.00010604,
+    0.00041689
+  ],
+  "r": 144,
+  "g": 128,
+  "b": 65,
+  "c": 328,
+  "samples": 1357,
+  "age_ms": 34,
+  "sample_mode": 1,
+  "inference_us": 158,
+  "parameter_bytes": 272,
+  "scaler_bytes": 24,
+  "heap_before_bytes": 89452,
+  "heap_after_bytes": 89452,
+  "min_heap_bytes": 44628,
+  "sketch_bytes": 1603792
+}

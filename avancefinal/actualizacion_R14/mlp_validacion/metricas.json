@@ -1,0 +1,166 @@
+{
+  "modelo": "MLP-3-8-4",
+  "n": 40,
+  "validas": 40,
+  "aciertos_confirmados_operador": 40,
+  "exactitud_confirmada_pct": 100.0,
+  "parametros_y_normalizacion_bytes": 296,
+  "metricas": {
+    "confianza_pct": {
+      "min": 99.837059,
+      "max": 99.98641,
+      "mean": 99.94078915,
+      "median": 99.9623535,
+      "std_muestral": 0.05408350195977784
+    },
+    "inference_us": {
+      "min": 140,
+      "max": 160,
+      "mean": 144.45,
+      "median": 143.0,
+      "std_muestral": 5.620247279896098
+    },
+    "age_ms": {
+      "min": 4,
+      "max": 59,
+      "mean": 38.075,
+      "median": 42.0,
+      "std_muestral": 14.999807691074935
+    },
+    "parameter_bytes": {
+      "min": 272,
+      "max": 272,
+      "mean": 272,
+      "median": 272.0,
+      "std_muestral": 0.0
+    },
+    "scaler_bytes": {
+      "min": 24,
+      "max": 24,
+      "mean": 24,
+      "median": 24.0,
+      "std_muestral": 0.0
+    },
+    "heap_before_bytes": {
+      "min": 88552,
+      "max": 89460,
+      "mean": 89303.9,
+      "median": 89456.0,
+      "std_muestral": 317.7090912559266
+    },
+    "heap_after_bytes": {
+      "min": 88552,
+      "max": 89460,
+      "mean": 89303.9,
+      "median": 89456.0,
+      "std_muestral": 317.7090912559266
+    },
+    "min_heap_bytes": {
+      "min": 44628,
+      "max": 44628,
+      "mean": 44628,
+      "median": 44628.0,
+      "std_muestral": 0.0
+    },
+    "delta_heap_bytes": {
+      "min": 0,
+      "max": 0,
+      "mean": 0,
+      "median": 0.0,
+      "std_muestral": 0.0
+    },
+    "sketch_bytes": {
+      "min": 1603792,
+      "max": 1603792,
+      "mean": 1603792,
+      "median": 1603792.0,
+      "std_muestral": 0.0
+    }
+  },
+  "por_clase": [
+    {
+      "estacion": "E1",
+      "color": "azul",
+      "n": 10,
+      "aciertos_confirmados_operador": 10,
+      "exactitud_confirmada_pct": 100.0,
+      "confianza_pct_min": 99.977022,
+      "confianza_pct_max": 99.979299,
+      "confianza_pct_mean": 99.9783657,
+      "confianza_pct_median": 99.978417,
+      "confianza_pct_std_muestral": 0.000547482328479482,
+      "latencia_us_min": 142,
+      "latencia_us_max": 145,
+      "latencia_us_mean": 143,
+      "latencia_us_median": 143.0,
+      "latencia_us_std_muestral": 0.816496580927726,
+      "r_media": 26,
+      "g_media": 35,
+      "b_media": 44.9,
+      "c_media": 90.1
+    },
+    {
+      "estacion": "E2",
+      "color": "amarillo",
+      "n": 10,
+      "aciertos_confirmados_operador": 10,
+      "exactitud_confirmada_pct": 100.0,
+      "confianza_pct_min": 99.941742,
+      "confianza_pct_max": 99.94768499999999,
+      "confianza_pct_mean": 99.945097,
+      "confianza_pct_median": 99.94666,
+      "confianza_pct_std_muestral": 0.002323879419319578,
+      "latencia_us_min": 141,
+      "latencia_us_max": 158,
+      "latencia_us_mean": 145.2,
+      "latencia_us_median": 142.0,
+      "latencia_us_std_muestral": 6.795423296438403,
+      "r_media": 141.3,
+      "g_media": 125.8,
+      "b_media": 63.9,
+      "c_media": 322.9
+    },
+    {
+      "estacion": "E3",
+      "color": "verde",
+      "n": 10,
+      "aciertos_confirmados_operador": 10,
+      "exactitud_confirmada_pct": 100.0,
+      "confianza_pct_min": 99.837059,
+      "confianza_pct_max": 99.869764,
+      "confianza_pct_mean": 99.85341149999999,
+      "confianza_pct_median": 99.85341149999999,
+      "confianza_pct_std_muestral": 0.01723704847930488,
+      "latencia_us_min": 143,
+      "latencia_us_max": 160,
+      "latencia_us_mean": 146.5,
+      "latencia_us_median": 143.0,
+      "latencia_us_std_muestral": 6.637435917246625,
+      "r_media": 34,
+      "g_media": 48,
+      "b_media": 35.5,
+      "c_media": 100.5
+    },
+    {
+      "estacion": "E4",
+      "color": "rojo",
+      "n": 10,
+      "aciertos_confirmados_operador": 10,
+      "exactitud_confirmada_pct": 100.0,
+      "confianza_pct_min": 99.986088,
+      "confianza_pct_max": 99.98641,
+      "confianza_pct_mean": 99.98628240000001,
+      "confianza_pct_median": 99.9863325,
+      "confianza_pct_std_muestral": 0.0001476799843557574,
+      "latencia_us_min": 140,
+      "latencia_us_max": 155,
+      "latencia_us_mean": 143.1,
+      "latencia_us_median": 140.0,
+      "latencia_us_std_muestral": 6.026792034094276,
+      "r_media": 82.5,
+      "g_media": 35,
+      "b_media": 36,
+      "c_media": 135.2
+    }
+  ]
+}
