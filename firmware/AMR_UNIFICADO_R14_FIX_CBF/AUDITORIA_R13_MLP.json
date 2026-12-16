@@ -1,0 +1,568 @@
+{
+  "original_zip_sha256": "df4ba00ceb4a4c2c9cb9ac908e0b521d7f193c75af9531fea3c203b081217064",
+  "modified": [
+    {
+      "file": "firmware/AMR_Unificado/src/astra/Engine.cpp",
+      "original": "57a611911fb6895d8660498b9aad69bedb853cb405fbe24074982b0081148545",
+      "updated": "fc01039f0f4955bbd312a492f6b36fd46e72fe1fd21b62d95b8e83f2784fbf91"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/Engine.cpp",
+      "original": "fb68346f058502671477644f344a8f65f7242ce6aa99ecf0e4e4aba8fd1fcf64",
+      "updated": "6edcdc864fe0f841d17700287c7d68825198ff0c6b993dfdd79d5b6704ca7ae9"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/Engine.cpp",
+      "original": "610cc125a10b8830347c692bd6a94a3db22cd681ec6d2418520e506310d07903",
+      "updated": "0ef91740c2f51ecfd9bc9557ad9b427848e06a7861f8fe0f410df1b4a8743faa"
+    }
+  ],
+  "unchanged_count": 136,
+  "unchanged": [
+    {
+      "file": "PRUEBAS_R13.txt",
+      "sha256": "cea03de8125ac36bce61d74f4a91eb71791a11a6ad16870d16225a8222fc6ecb"
+    },
+    {
+      "file": "configurar_credenciales.py",
+      "sha256": "c899e24d7eed204484327502fbb8277744b8669cc8d3ee5e6bfe0c92e0238f7a"
+    },
+    {
+      "file": "CONFIGURAR_CREDENCIALES.bat",
+      "sha256": "6063bc2189a05f8cd25c486cc7b1ba5c7be4c1d48ad020525060d516bff4a039"
+    },
+    {
+      "file": "PRUEBAS_R11.txt",
+      "sha256": "9ec1c90d2cba402343197d95618a20e40a6d60cd091a567feaec17aa06e27256"
+    },
+    {
+      "file": "RECONSTRUCCION_RC1.json",
+      "sha256": "2ffeb4df52ac0ed955376601c939fe2f9a00005bcce5eb0f1d6f43b954a6d075"
+    },
+    {
+      "file": "PRUEBAS_R12.txt",
+      "sha256": "056f2ebff605bccb664747f84894d4a9bfc174c4c249e0f4d1ffc8d900389a93"
+    },
+    {
+      "file": "MANIFIESTO_FUENTES.json",
+      "sha256": "274b736706f602e9045e77e761e057935f173421263e66b68e0bb61773d74f8b"
+    },
+    {
+      "file": "PRUEBAS_R10.txt",
+      "sha256": "3b7787f57d04752461ae7cce1daf24daca8e6a110875adfaaf4722f62ced4e82"
+    },
+    {
+      "file": "LEEME.md",
+      "sha256": "88085f12aa46973c363625f113dbf625d79c245638467aae2f4be23cd426956d"
+    },
+    {
+      "file": "SHA256_R12.txt",
+      "sha256": "69b8c4b4faa5a3e3d0824ce88c8e2190500eae001280282109b4f618c5ce4fb2"
+    },
+    {
+      "file": "pruebas/test_dispatch.cpp",
+      "sha256": "86798ab7083005b6d3ea367623636d3a8a907ca5bb32311b56fe604e2336a337"
+    },
+    {
+      "file": "pruebas/test_isolation.cpp",
+      "sha256": "1212f80c0b0d5e61862f6cf18d58da0317969ba9fb1eefc464a334da7f6f82ba"
+    },
+    {
+      "file": "pruebas/test_native.js",
+      "sha256": "9c7c9e34bec87ad1409e244a017fbc130e359f1570ae1ee01e7f27e0ef6a23d4"
+    },
+    {
+      "file": "dashboard/test_mobile_r13.py",
+      "sha256": "3231efc76b6ad5e6e6f4614bffdf198880ea8f1e423b0da35649fdb5ba4d3647"
+    },
+    {
+      "file": "dashboard/test_dashboard.py",
+      "sha256": "f8044bb4b0db8e827bb3ff856a99790bc2c8c2f3ec8b26bf8e0ac46ba5d85a22"
+    },
+    {
+      "file": "dashboard/dashboard.js",
+      "sha256": "68fdab533badcef28f103060c7d568705c907cec67be274a186f1c16a11dc10b"
+    },
+    {
+      "file": "dashboard/README.md",
+      "sha256": "4a7f73ef2f0f0d6cd6e95b9433ea5c6f72b388efb27cf626e8db416db4417480"
+    },
+    {
+      "file": "dashboard/planner.js",
+      "sha256": "48c467e8a3a75f65953ad0059f96f4daaaa8605e241ce105004c9b22257cae23"
+    },
+    {
+      "file": "dashboard/FUENTES_SHA256.txt",
+      "sha256": "dccb5dcacacf2f9f89f99858022c00df470b1c3e133c3bc0a6c538801666c961"
+    },
+    {
+      "file": "dashboard/profile_astra.json",
+      "sha256": "381f801d33a464c3d1f5b9ae354f388a812db59c5e2ffe03b1ec4399bdf5e643"
+    },
+    {
+      "file": "dashboard/data.js",
+      "sha256": "1da08f933ac101f435ffe9fcb2ce0350c9d6ce8682bbc53918c0de6d12e9ed58"
+    },
+    {
+      "file": "dashboard/test_ir.py",
+      "sha256": "8da6b3a8a2079cb7fadbdca99d4956b6e1ac376b8a5989e532b9945e9b375797"
+    },
+    {
+      "file": "dashboard/profile_v110.json",
+      "sha256": "381f801d33a464c3d1f5b9ae354f388a812db59c5e2ffe03b1ec4399bdf5e643"
+    },
+    {
+      "file": "dashboard/test_r9.py",
+      "sha256": "38afb35d195d4434f6b461a29fa745210ec02d8cdc3ff7e0d56efa9ce88b4843"
+    },
+    {
+      "file": "dashboard/test_tcs.py",
+      "sha256": "aad2af5859b2301eb548de042b922de9eec9c98788f85f9d8fc9a176ed92ba52"
+    },
+    {
+      "file": "dashboard/native.js",
+      "sha256": "09c7ca47f095b45e4e76db38fb81f54e44cbfd423a22fa419325c6c352c4b39a"
+    },
+    {
+      "file": "dashboard/profile_v1.json",
+      "sha256": "381f801d33a464c3d1f5b9ae354f388a812db59c5e2ffe03b1ec4399bdf5e643"
+    },
+    {
+      "file": "dashboard/live.js",
+      "sha256": "63235234cbbaa01b0f0472fc81283d8cfb0cd611355d969deb825377f15fbaee"
+    },
+    {
+      "file": "dashboard/index.html",
+      "sha256": "54f115424ee1f0489bac53f5aa2ed7a0f7f3c93210265061e1e1cc0d10e5b477"
+    },
+    {
+      "file": "dashboard/test_panels.py",
+      "sha256": "d2b910628c66396c885f18348030f4d5a2d2dfb0934919195ec4b4e144513244"
+    },
+    {
+      "file": "evidencias/RC1_12109ms.json",
+      "sha256": "b4a827c0ffcfe762ecaa2a0d8c906c3f067a717c4959d950e9da0d64607ac413"
+    },
+    {
+      "file": "evidencias/V1_20120ms.json",
+      "sha256": "cafd459ac3495b4f22c8b4524039c3a3ffa8c81868931d9f9a25747f0ae5c750"
+    },
+    {
+      "file": "dashboard/originales_v1/LOCOMOCION.html",
+      "sha256": "2721d4be2ecfc6dde0519f94d5112dd4b5f900d737ac5f6e6370a9e6c1fe4f25"
+    },
+    {
+      "file": "dashboard/originales_v1/PANEL.html",
+      "sha256": "834a683fa533516b7c6b0668aadaae87bb8429d4a495ba44743f6f4ef9c818f0"
+    },
+    {
+      "file": "dashboard/originales_v1/MOTORES.html",
+      "sha256": "c52781b1f73c4e7099345185b14ff149ec05bd7a76f808e0b5f7f1ca118f605e"
+    },
+    {
+      "file": "dashboard/originales_v1/CALIBRACION.html",
+      "sha256": "c08481ba252d9bf925e824249c76b234b564c55653dda3b39db1bebbc18f4fe4"
+    },
+    {
+      "file": "firmware/AMR_Unificado/AMR_Unificado.ino",
+      "sha256": "06bef2caa0519b6c7f9f4975a48ac0b7f894f3c17e6cdebcd8561973314bbfee"
+    },
+    {
+      "file": "firmware/AMR_Unificado/Credenciales.example.h",
+      "sha256": "8217df1285fdb1aa2c2247d75b73c1fe4347901dd4cd95607229b9211e0b64d0"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/UnifiedSelect.h",
+      "sha256": "cd029d809b2ea7a06ca2ff6eda0e9df79f3b23261074630735b7999857a6a68d"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/UnifiedSelect.cpp",
+      "sha256": "9e171cb42bb1f9c23be8d4d6c03b98dd942af8b98856321a56d556a697c7710e"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/DashboardAssets.cpp",
+      "sha256": "3b2e0fc6fb8335203254250e231d8cf126f78f7f9a5266042950e0d3151fab34"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/DashboardAssets.h",
+      "sha256": "296639496dc74c0a3dc5a2c24982be86b64f6ae8ff3a76c7e8953a57ae7be6b6"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/Locomotion.h",
+      "sha256": "c19ef71f9cf0565876ffc8a8796e2415609a67decc49b57fcc74a7d25c5fc9f6"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/NodeTracker.h",
+      "sha256": "2510c378ff00ae1216862b5836caa8176cd6f7475ef3e7d5c19af1eaa5bca96f"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/CsvBlocks.h",
+      "sha256": "bce6bb36939403eb1d8ee583f5de83707ee7538c33ef5f9902cee7c9897ccbe3"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/ObstacleV2.h",
+      "sha256": "c58001364bf1ef203b7ee03d1c8971fe40e7efb93119a98e234e4aacb7280425"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/MotorBench.h",
+      "sha256": "130ca6f44739ba1ec5f7bf57dc653978e051504f0b642352fa188b80b96d92d5"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/HttpTimingDiag.h",
+      "sha256": "4b836ee6cefd85d05f51b78ee07960def9966b59184d4626840a2fc080dbb02d"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/WebAssets.h",
+      "sha256": "ae78fce1ed20dc3bc8182abffde66a791c9d1ecf4b9437d4ad2b48c1f0337848"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/BoundedWsTx.h",
+      "sha256": "9766e419216225bf2af2fc1b9d7b5ce2360a3251ada6cee5aa871014d2000684"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/GlobalDeps.h",
+      "sha256": "30d99772eed0f8b6bd22a0213aa501f2dfa92a137b9edcb8ec2fc5f75184154a"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/RuntimeOpt.h",
+      "sha256": "a143695b328181693cffe190346f724b510ccacdd4ee2afdee61d1bf1882148a"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/ACI_Model.h",
+      "sha256": "f073d2bc42178f65559ab98127b00b15b0c2290db2cb45aba648f02e361cc53d"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/LineFollower.h",
+      "sha256": "6e8706ae14e7c2452a0364e6cc78299b2bfb0a0dd52a142be3e5c4c3d33cd0fd"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/FreeMotionProfiles.h",
+      "sha256": "9160e2ee80683144bc3966315e0064e5c0ce93aa4d840fb9e37cabe61103937b"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/MamdaniV2.h",
+      "sha256": "7d8d4f734e411d75b45f40af8848cf70244224866c44f87ed9ed6457ad0038f1"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/StopDiagnostics.h",
+      "sha256": "793e0fa57e33639773d00182afcbc4e053243d89abe88bb5b5fef50176705015"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/ProfileStore.h",
+      "sha256": "a5d0b7b0bead0c056caf3cb210981b6ebd87e9a4f2e7a3204d65c4250d756505"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/NavProfile.h",
+      "sha256": "ee4c5fff00051373caffd9c2f011c67444d382cbe2aa643473385cddd1b1ac1f"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/NavWire.h",
+      "sha256": "d04241238685f233d9730618540e47cdc2b7520d5f9f4b50fdb9766115ec7bdc"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/RecoveryIntegration.h",
+      "sha256": "0d07887491b895f0dbbd815fefa38e41db84e470dea5cdcff130bcefde9fbfbc"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/AmrWebSocket.h",
+      "sha256": "a22e4a33a496a6b5cc5ebd88d51da0d4a71351aa33666dd25b83f8d4ec47ce6f"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/GroundKinematics.h",
+      "sha256": "3774a68a13a44761b398d6cdda230296844bcf40b47449c6d3addc66904368a0"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/MissionRoute.h",
+      "sha256": "b72d5dc529fcb3878a2b5a38e64ce47baed07e4b807a112ea0598d26eb47baa9"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/MicroROS_AP.h",
+      "sha256": "59d86bf722c3c950193accfa88fa88d648cf89a4b55847f0b9351616145496cd"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/LineDamping.h",
+      "sha256": "fe1bce54ba4b7333065747a17cc84638f9a4967c8876c528567c9f44634c80e1"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/MotorModel.h",
+      "sha256": "7d568af7057240f749a48c39dede532894f974e6428f1d9dbdb6282b6171290a"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/AdtTiming.h",
+      "sha256": "7905e743f0bcf0a88d372f684b827dd7334aa6844a393aee4a491231e55213e0"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/astra/EchoState.h",
+      "sha256": "6912f873a24a6792b1ed77c012e8c625c912e0e2f4e548d27f9a3fb7df2b2be4"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/Locomotion.h",
+      "sha256": "521d27c5e4ad01fa9acf78c88f63fa9d4fac427412c6488061c2296d09366614"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/NodeTracker.h",
+      "sha256": "25b7bccfcba44cc31836c631e5b242a9926506141696f8834218a7fedc5be2b0"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/CsvBlocks.h",
+      "sha256": "bd221d6d6609a812c0610bae881049d1a3a81b1f84c38cb9cd83cd90178cc783"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/MotorBench.h",
+      "sha256": "4c877715ae863974e8e3cf97c0cf7e630616c7ea90b86b672b649cd583ab8dc5"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/HttpTimingDiag.h",
+      "sha256": "b126850a56b8f672c3f035a9f99616f6b610c87766d7a95e30a672dd7405c6a1"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/WebAssets.h",
+      "sha256": "9f00b54b17d769f71029038c0199a7c1193a52189c46d4194362630879bb459a"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/BoundedWsTx.h",
+      "sha256": "c7bad03c084280957d311a5ce2b77ca72e470979ce6bc3ff43dae90e479b6e6a"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/GlobalDeps.h",
+      "sha256": "ea298e7c0609583e3258f2911f97e7bf7efd05be17e7e0875cf62763fd11ff9e"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/RuntimeOpt.h",
+      "sha256": "50c5a9cc9fe7e6eb7c6ec3f6afdf4e377a02af3128e59fc6dc59534264628105"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/ACI_Model.h",
+      "sha256": "f8701cc9b255279460a6308d3ac65f3f1f95bfc25a619c2336475494a985374a"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/LineFollower.h",
+      "sha256": "21bd81a8a5218e9692353848db4fe49f351d178e5c5266c1f17cbd3fb973e77d"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/FreeMotionProfiles.h",
+      "sha256": "f1aad3fe2ac92d36f001c881db08733027f0830b0831fc6527ab14ff668a67a7"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/StopDiagnostics.h",
+      "sha256": "864c6cad7060e1ccb079e0544b568ef05c767bf31e2a7d662f94ac1d573b5517"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/ProfileStore.h",
+      "sha256": "c4b94783f05c89f7b8538ecc287f627de4b542e2abd6879280e7a94bc06d46d5"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/NavProfile.h",
+      "sha256": "402ae4a7880541fd52e9e2aff0b8b1af95b645af4590ef28a6a7f09167901be5"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/NavWire.h",
+      "sha256": "9367204d4afee523b1c66d8399f0814f886a8b8264f5f7f3be7d7562e771b3cc"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/AmrWebSocket.h",
+      "sha256": "a13767f55f73af057ae77e4d3139eb8de814ed29b59807062c281f6fb684017d"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/GroundKinematics.h",
+      "sha256": "dcd97c82e280ea0e19a6686fa9a9c945d7233d52b0ce3c9deef396f2017cb528"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/MissionRoute.h",
+      "sha256": "1e369a53fc63d411c0d9e085b7aa2764a171bd2931b473343d6de95630f90a88"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/MicroROS_AP.h",
+      "sha256": "d69ed95e102b43ff1dcb4a70f64090030cb559491970054106f79d987dd85540"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/MotorModel.h",
+      "sha256": "b0d72f7dd99d1adbc9641f61ae611897f9f1d53f53801a817e1ed15c84fc14a1"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v1/EchoState.h",
+      "sha256": "e66ce0842eb613551bff573f5f75d88934086afdc5faba2abc539b96534f1dae"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/Locomotion.h",
+      "sha256": "243b2764a38851b91880e77843c817152b245c7283d208cc65efc90dc0d2eee5"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/NodeTracker.h",
+      "sha256": "83dea2600ed7f78f04b2a744e22e51f0ca7209fe95babc9b848578b6f3a10958"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/CsvBlocks.h",
+      "sha256": "2721808d077eb7ff2daff198454b7f32105600a3d85b30f9ba60e9730703582d"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/ObstacleV2.h",
+      "sha256": "80fcd3367d2a5eb6a229920c73fb6bc53093afebc5a3f7e1029dad55ff36af9f"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/MotorBench.h",
+      "sha256": "4d2531b810346a167c878328a1340be4a4e9d8d7b2f51978475b430e321efb61"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/HttpTimingDiag.h",
+      "sha256": "b4aea00ac262eade067036373bdee59c8f31908b0827f31f274bc84869abfae4"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/WebAssets.h",
+      "sha256": "c06d8a7c769799b06b83482ed990ed5681ee1236e3f3cf01984dcd317007a40d"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/BoundedWsTx.h",
+      "sha256": "c5ec6d9aac4c75debfa7b8b4e69ae9a0e082d0bbee7f6b5d6579092eec5ecbda"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/GlobalDeps.h",
+      "sha256": "30d99772eed0f8b6bd22a0213aa501f2dfa92a137b9edcb8ec2fc5f75184154a"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/RuntimeOpt.h",
+      "sha256": "f6a0f55b879b5f87cd51092a3fdbb7156a324f6fad01ca35f61fc24a2df99545"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/ACI_Model.h",
+      "sha256": "b76113b28f146f33a5f17f29bbff48782ddf85cb36fbe30fc384d22e5f157b6a"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/LineFollower.h",
+      "sha256": "96d04006639dbb6a1f89bd8cbd6cd56ebff027d0fad7a8bca1ff6b86508d99a4"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/FreeMotionProfiles.h",
+      "sha256": "1a2b033462b9d94f2733cafd5f090142669f6f45598d33b66fdbc4eb9ac03024"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/MamdaniV2.h",
+      "sha256": "a45ac4eadd157b9d7fded93fafab887bddb478ee14200e40c8441cc8f90924be"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/StopDiagnostics.h",
+      "sha256": "591f4de5684eb59eff926f2fdcbc81188afcace992289eb29841d5a34cd7a401"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/ProfileStore.h",
+      "sha256": "6085c15af68f8652d17d553789f647189af3ffb02bdb32df8a122281be1b659f"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/NavProfile.h",
+      "sha256": "ed847e33a2c9b554a37a105eb52a2cb75a4f72140a32fced20cd3b265bcbd494"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/NavWire.h",
+      "sha256": "d3c9e9f8c02905eb778fe8b862f40fd792e81dba459142184f1b4378c54e8c95"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/RecoveryIntegration.h",
+      "sha256": "6c846665e4ca79e71b4cc36b517a5b37e96e85d72baa77ec18560540c4fea96b"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/AmrWebSocket.h",
+      "sha256": "0c4e70575526bd09791620c76ae5868eb45b6da40771b9d52212f3d5afa57ca4"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/GroundKinematics.h",
+      "sha256": "5a5af9e07a47560bdc701edb8307d67f39c7aef3216f460b6d8cc4d4a6200bbe"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/MissionRoute.h",
+      "sha256": "528d15086ea5eef6666d4ed1b80c179c2b03c69820255773931325fa08ff495b"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/MicroROS_AP.h",
+      "sha256": "86fb88e0c1f9085c443b462ba3fd470839256f80d57f4515a5ad7ccb4575fccc"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/MotorModel.h",
+      "sha256": "b9d53df0c55800a4793f1095c4beda8093606d492c6c1b965676f20f8729d700"
+    },
+    {
+      "file": "firmware/AMR_Unificado/src/v110/EchoState.h",
+      "sha256": "dd3ee73f65a546e9e7f2b6342f361119e824e6dbb991c6ec955167e4a0127306"
+    },
+    {
+      "file": "pruebas/stubs/Fuzzy.h",
+      "sha256": "f3c4031f9ad9c1ac1d0327a9bdb9392a0cda2d8e688d26f6e74d8c39af7fb485"
+    },
+    {
+      "file": "pruebas/stubs/esp_timer.h",
+      "sha256": "024c389dd1ebbae072de297867e1d1c5cad09549b79834a05c6e99c80b2414e2"
+    },
+    {
+      "file": "pruebas/stubs/Preferences.h",
+      "sha256": "63008f010e052c9550f25c8121764509660f846a9a51e80584256e52b738fe21"
+    },
+    {
+      "file": "pruebas/stubs/Arduino.h",
+      "sha256": "c062db68cbb6f54f1675ac386c564437b0da0adc64dd72c215e2fc9dce6f0c74"
+    },
+    {
+      "file": "pruebas/stubs/driver/ledc.h",
+      "sha256": "52da574a33dadc434322978edc5cae8449bb845c6e22d5bcaeeb8ea5a4d608b7"
+    },
+    {
+      "file": "pruebas/stubs/freertos/FreeRTOS.h",
+      "sha256": "d19fa1b20171f72eb8d58ef8fe64c2ba657381c1164b2b46461f7c58f016f468"
+    },
+    {
+      "file": "pruebas/stubs/freertos/semphr.h",
+      "sha256": "d806b934487897158e002bd66e7aab932c3e405f077d25e36c9a557f0417ad5c"
+    },
+    {
+      "file": "pruebas/stubs/freertos/task.h",
+      "sha256": "0d24a415523e3d021cbce86ec5892eb600b7f7e1fc31605d841a8151fe91eac6"
+    },
+    {
+      "file": "supervisores/RC1/B08_run.py",
+      "sha256": "84cc7c67dc9c4ffc6b02988962df22901d68520da075cd0c9074cc29710e96fa"
+    },
+    {
+      "file": "supervisores/RC1/AS07_stage.py",
+      "sha256": "f2fe5a22ef1dd8b2596f94459340b7dfeb0ca05cd119ed640bc1b3bc879557b3"
+    },
+    {
+      "file": "supervisores/RC1/mission_v110.py",
+      "sha256": "4896d33f9f84ff6f47b371d79dc4e290d780413e3ebced85c073dcea6ff8e28c"
+    },
+    {
+      "file": "supervisores/RC1/requirements.txt",
+      "sha256": "769713e3bf1092a3392790b05318eca3e983605e503a700d47d9481c4cbb67d7"
+    },
+    {
+      "file": "supervisores/RC1/planner_v110.py",
+      "sha256": "8ddd8f29d0aad2293b17815a081096dd17d1c31df9f67f3a08f394fa12f25e1a"
+    },
+    {
+      "file": "supervisores/Astra/B08_run.py",
+      "sha256": "84cc7c67dc9c4ffc6b02988962df22901d68520da075cd0c9074cc29710e96fa"
+    },
+    {
+      "file": "supervisores/Astra/AS07_stage.py",
+      "sha256": "f2fe5a22ef1dd8b2596f94459340b7dfeb0ca05cd119ed640bc1b3bc879557b3"
+    },
+    {
+      "file": "supervisores/Astra/analizar.py",
+      "sha256": "790d6e07b8a21dc24d9c896c3e024641a85adea5e289193899de229d6cc27d81"
+    },
+    {
+      "file": "supervisores/Astra/requirements.txt",
+      "sha256": "769713e3bf1092a3392790b05318eca3e983605e503a700d47d9481c4cbb67d7"
+    },
+    {
+      "file": "supervisores/Astra/planner_v110.py",
+      "sha256": "8ddd8f29d0aad2293b17815a081096dd17d1c31df9f67f3a08f394fa12f25e1a"
+    },
+    {
+      "file": "supervisores/Astra/mission_v110_rc25.py",
+      "sha256": "4d654b2a29ac16ac6e5547a75e9d92d4cc9cb5340f451ac303d01e774b7751d7"
+    },
+    {
+      "file": "SHA256_R13.txt",
+      "sha256": "116faf9ec5cb8b99c04e20812e55abadf4ed3b866a5392dfc960e1dc035e5fdf"
+    }
+  ],
+  "model_sha256": "9f159e3a1d0c982497de309d10fb3e2d872eedec0bfd13c04d4171541e3a4d67"
+}

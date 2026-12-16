@@ -1,0 +1,36 @@
+{
+  "base": "AMR_UNIFICADO_R14 (1).zip",
+  "base_sha256": "78226d327a960055340961c89eb40cca7b629c1b20d661e0f4118d1f1a782e2f",
+  "original_files": 165,
+  "unchanged_original_files": 161,
+  "modified_original_files": [
+    "dashboard/index.html",
+    "dashboard/test_fuzzy_lab.py",
+    "firmware/AMR_Unificado/src/DashboardAssets.cpp",
+    "firmware/AMR_Unificado/src/DashboardAssets.h"
+  ],
+  "removed": [],
+  "gzip_assets_verified": 6,
+  "browser_tests": "PASS CBF, fuzzy, MLP, R14 mobile",
+  "supervisor_mock_tests": "19/19",
+  "esp32_compilation": "not run",
+  "physical_test": "not run",
+  "changed_file_hashes": {
+    "dashboard/index.html": {
+      "before": "c02b8370eeeb0292460dbc16c1fcb09fbee3ff10ea9f170947b7e362aa80b302",
+      "after": "516f1c590d8ee39769b7a08b9f532c03099055f776d4d48f678f305cfe4c531f"
+    },
+    "dashboard/test_fuzzy_lab.py": {
+      "before": "f30a827962ecf50f1f9be09ab69d1326b8a146456b84cabbc16c6237bb65eb79",
+      "after": "bdbd3a40f69c2cc35ef4511e9e793a359adf6728cf8e76fa1b5f640ecd38f249"
+    },
+    "firmware/AMR_Unificado/src/DashboardAssets.cpp": {
+      "before": "a16489f4575d3052b84a6c3dadee7e3c59bfdbbc105979037bbf4f447758a254",
+      "after": "669735de783aaf69f569dc7d7ba29f2a676ef45a48ef714357442b456e66b94c"
+    },
+    "firmware/AMR_Unificado/src/DashboardAssets.h": {
+      "before": "8c3720b6c65fa2dfd87263c3f5676b85406835a5937fb720d336baf80d80d609",
+      "after": "978fd75bce08b5c8af907fcd08d4a15728b0568af7d040983032b678490d4e78"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+--- R13/firmware/AMR_Unificado/src/astra/Engine.cpp
++++ R13_MLP/firmware/AMR_Unificado/src/astra/Engine.cpp
+@@ -1,6 +1,7 @@
+ #include "GlobalDeps.h"
+ #include "../UnifiedSelect.h"
+ #include "../DashboardAssets.h"
++#include "../MLP_Observer.h"
+ namespace Engine_astra {
+ static constexpr uint8_t MODEL_INDEX=2;
+ /* AMR v1.9.6 - SRE · Locomotion Control Edition. ESP32 clasico.
+@@ -1435,6 +1436,24 @@
+   guardedHttp("/api/filter/cbf",HTTP_POST,serveCbfChange);
+   guardedHttp("/api/energy/tcs",HTTP_POST,serveTcsWait);
+   guardedHttp("/api/telemetry",HTTP_GET,serveJson); guardedHttp("/telemetry",HTTP_GET,serveJson); guardedHttp("/status",HTTP_GET,serveJson); guardedHttp("/api",HTTP_GET,serveJson);
++  // MLP: diagnostico cromatico bajo demanda, sin modificar ACI ni la navegacion.
++  guardedHttp("/api/mlp",HTTP_GET,[](){
++    if(MotorBench::active.load()||navGate.live(millis())||otaBusy.load()||pendingProfile>=0||calActive.load()||irGuidedRunning||irAdcOn.load()||rosRequested.load()||rosTaskRunning.load()){
++      (*serverStorage).send(409,"application/json","{\"error\":\"MLP disponible solo en reposo, sin calibracion ni micro-ROS activo\"}");return;
++    }
++    const Color c=snapshot().color;
++    const MLPObserver::Sample sample{c.r,c.g,c.b,c.c,c.count,uint32_t(millis()-c.ms),c.valid,c.sampleMode,tcsWaitApplied.load(),tcsWaitRequested.load()};
++    const unsigned long heapBefore=ESP.getFreeHeap();
++    const int64_t t=esp_timer_get_time();
++    const auto observation=MLPObserver::evaluate(sample);
++    const unsigned long elapsed=static_cast<unsigned long>(esp_timer_get_time()-t);
++    const unsigned long heapAfter=ESP.getFreeHeap();
++    char out[768];
++    const int n=MLPObserver::format(out,sizeof(out),sample,observation,MODEL_INDEX,elapsed,heapBefore,heapAfter,ESP.getMinFreeHeap(),ESP.getSketchSize());
++    if(n<0||size_t(n)>=sizeof(out)){(*serverStorage).send(500,"application/json","{\"error\":\"MLP serialization\"}");return;}
++    (*serverStorage).sendHeader("Cache-Control","no-store");
++    (*serverStorage).send(200,"application/json",out);
++  });
+   guardedHttp("/api/boot",HTTP_GET,serveBoot);
+   guardedHttp("/api/unified",HTTP_GET,serveUnifiedInfo);
+   guardedHttp("/api/unified/model",HTTP_POST,serveUnifiedModel);
+--- R13/firmware/AMR_Unificado/src/v1/Engine.cpp
++++ R13_MLP/firmware/AMR_Unificado/src/v1/Engine.cpp
+@@ -1,6 +1,7 @@
+ #include "GlobalDeps.h"
+ #include "../UnifiedSelect.h"
+ #include "../DashboardAssets.h"
++#include "../MLP_Observer.h"
+ namespace Engine_v1 {
+ static constexpr uint8_t MODEL_INDEX=0;
+ /* AMR v1.9.6 - SRE · Locomotion Control Edition. ESP32 clasico.
+@@ -1406,6 +1407,24 @@
+   guardedHttp("/api/filter/cbf",HTTP_POST,serveCbfChange);
+   guardedHttp("/api/energy/tcs",HTTP_POST,serveTcsWait);
+   guardedHttp("/api/telemetry",HTTP_GET,serveJson); guardedHttp("/telemetry",HTTP_GET,serveJson); guardedHttp("/status",HTTP_GET,serveJson); guardedHttp("/api",HTTP_GET,serveJson);
++  // MLP: diagnostico cromatico bajo demanda, sin modificar ACI ni la navegacion.
++  guardedHttp("/api/mlp",HTTP_GET,[](){
++    if(MotorBench::active.load()||navGate.live(millis())||otaBusy.load()||pendingProfile>=0||calActive.load()||irGuidedRunning||irAdcOn.load()||rosRequested.load()||rosTaskRunning.load()){
++      (*serverStorage).send(409,"application/json","{\"error\":\"MLP disponible solo en reposo, sin calibracion ni micro-ROS activo\"}");return;
++    }
++    const Color c=snapshot().color;
++    const MLPObserver::Sample sample{c.r,c.g,c.b,c.c,c.count,uint32_t(millis()-c.ms),c.valid,c.sampleMode,tcsWaitApplied.load(),tcsWaitRequested.load()};
++    const unsigned long heapBefore=ESP.getFreeHeap();
++    const int64_t t=esp_timer_get_time();
++    const auto observation=MLPObserver::evaluate(sample);
++    const unsigned long elapsed=static_cast<unsigned long>(esp_timer_get_time()-t);
++    const unsigned long heapAfter=ESP.getFreeHeap();
++    char out[768];
++    const int n=MLPObserver::format(out,sizeof(out),sample,observation,MODEL_INDEX,elapsed,heapBefore,heapAfter,ESP.getMinFreeHeap(),ESP.getSketchSize());
++    if(n<0||size_t(n)>=sizeof(out)){(*serverStorage).send(500,"application/json","{\"error\":\"MLP serialization\"}");return;}
++    (*serverStorage).sendHeader("Cache-Control","no-store");
++    (*serverStorage).send(200,"application/json",out);
++  });
+   guardedHttp("/api/boot",HTTP_GET,serveBoot);
+   guardedHttp("/api/unified",HTTP_GET,serveUnifiedInfo);
+   guardedHttp("/api/unified/model",HTTP_POST,serveUnifiedModel);
+--- R13/firmware/AMR_Unificado/src/v110/Engine.cpp
++++ R13_MLP/firmware/AMR_Unificado/src/v110/Engine.cpp
+@@ -1,6 +1,7 @@
+ #include "GlobalDeps.h"
+ #include "../UnifiedSelect.h"
+ #include "../DashboardAssets.h"
++#include "../MLP_Observer.h"
+ namespace Engine_v110 {
+ static constexpr uint8_t MODEL_INDEX=1;
+ /* AMR v1.9.6 - SRE · Locomotion Control Edition. ESP32 clasico.
+@@ -1411,6 +1412,24 @@
+   guardedHttp("/api/filter/cbf",HTTP_POST,serveCbfChange);
+   guardedHttp("/api/energy/tcs",HTTP_POST,serveTcsWait);
+   guardedHttp("/api/telemetry",HTTP_GET,serveJson); guardedHttp("/telemetry",HTTP_GET,serveJson); guardedHttp("/status",HTTP_GET,serveJson); guardedHttp("/api",HTTP_GET,serveJson);
++  // MLP: diagnostico cromatico bajo demanda, sin modificar ACI ni la navegacion.
++  guardedHttp("/api/mlp",HTTP_GET,[](){
++    if(MotorBench::active.load()||navGate.live(millis())||otaBusy.load()||pendingProfile>=0||calActive.load()||irGuidedRunning||irAdcOn.load()||rosRequested.load()||rosTaskRunning.load()){
++      (*serverStorage).send(409,"application/json","{\"error\":\"MLP disponible solo en reposo, sin calibracion ni micro-ROS activo\"}");return;
++    }
++    const Color c=snapshot().color;
++    const MLPObserver::Sample sample{c.r,c.g,c.b,c.c,c.count,uint32_t(millis()-c.ms),c.valid,c.sampleMode,tcsWaitApplied.load(),tcsWaitRequested.load()};
++    const unsigned long heapBefore=ESP.getFreeHeap();
++    const int64_t t=esp_timer_get_time();
++    const auto observation=MLPObserver::evaluate(sample);
++    const unsigned long elapsed=static_cast<unsigned long>(esp_timer_get_time()-t);
++    const unsigned long heapAfter=ESP.getFreeHeap();
++    char out[768];
++    const int n=MLPObserver::format(out,sizeof(out),sample,observation,MODEL_INDEX,elapsed,heapBefore,heapAfter,ESP.getMinFreeHeap(),ESP.getSketchSize());
++    if(n<0||size_t(n)>=sizeof(out)){(*serverStorage).send(500,"application/json","{\"error\":\"MLP serialization\"}");return;}
++    (*serverStorage).sendHeader("Cache-Control","no-store");
++    (*serverStorage).send(200,"application/json",out);
++  });
+   guardedHttp("/api/boot",HTTP_GET,serveBoot);
+   guardedHttp("/api/unified",HTTP_GET,serveUnifiedInfo);
+   guardedHttp("/api/unified/model",HTTP_POST,serveUnifiedModel);

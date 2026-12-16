@@ -1,0 +1,12 @@
+PASS 1700/1700 predictions; max probability error=1.43592e-07; 10 invalid states; age boundary; JSON; parameter sizes
+PASS selector: default, 3 models, one setup/loop each, STBY low, invalid NVS and failed writes
+PASS lazy buffers, inactive models unallocated, original capacities and idempotence
+PASS three real controller headers compiled together, independent NVS, only V1 initialized
+PASS v1 mission
+PASS v110 mission
+PASS astra mission
+PASS astra A* checkpoint replan
+PASS astra blocked goal
+PASS v1 visibility STOP
+
+PENDIENTE: compilacion real Arduino ESP32, memoria/flash de compilacion, prueba de endpoint fisico, regresion fisica.

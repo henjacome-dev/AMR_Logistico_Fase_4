@@ -1,0 +1,38 @@
+{
+  "base": "AMR_UNIFICADO_R13_MLP_APRENDIZAJE_DIFUSA.zip",
+  "base_sha256": "4192ad09606309ecbd2fc1fc1b2e5b7d8ddd4fe4d0eb93e6958745cc19338057",
+  "changed": [
+    "LEEME.md",
+    "dashboard/dashboard.js",
+    "dashboard/index.html",
+    "dashboard/live.js",
+    "dashboard/native.js",
+    "dashboard/test_aprendizaje.py",
+    "dashboard/test_fuzzy_lab.py",
+    "firmware/AMR_Unificado/AMR_Unificado.ino",
+    "firmware/AMR_Unificado/src/DashboardAssets.cpp",
+    "firmware/AMR_Unificado/src/DashboardAssets.h",
+    "firmware/AMR_Unificado/src/UnifiedSelect.cpp",
+    "firmware/AMR_Unificado/src/UnifiedSelect.h",
+    "firmware/AMR_Unificado/src/astra/Engine.cpp",
+    "firmware/AMR_Unificado/src/astra/MissionRoute.h",
+    "firmware/AMR_Unificado/src/v1/Engine.cpp",
+    "firmware/AMR_Unificado/src/v110/Engine.cpp",
+    "pruebas/test_dispatch.cpp",
+    "pruebas/test_isolation.cpp",
+    "pruebas/test_native.js"
+  ],
+  "added": [
+    "LEEME_R14.md",
+    "PRUEBAS_R14.txt",
+    "dashboard/test_mobile_r14.py",
+    "regenerar_dashboard.py"
+  ],
+  "removed": [
+    "dashboard/test_mobile_r13.py"
+  ],
+  "unchanged_count": 141,
+  "gzip_verified": 6,
+  "esp32_build": "not run",
+  "physical_test": "not run"
+}

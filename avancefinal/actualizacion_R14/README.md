@@ -1,0 +1,20 @@
+# Actualización experimental AMR-001 / R14
+
+Corte de consolidación: 16-12-2026. Complemento del informe final publicado anteriormente; no reemplaza el historial ni acredita ensayos inexistentes.
+
+## Archivos recuperados
+- [Firmware R14 FIX CBF](../../firmware/AMR_UNIFICADO_R14_FIX_CBF/LEEME_R14.md): supervisión A* en navegador, modo factorial y pestañas Aprendizaje y Lógica Difusa. Código fuente y pruebas de escritorio. La ejecución física específica del FIX CBF requiere confirmación.
+- `datos/ordenes_originales/`: 29 JSON originales; identificadores cotejados con CSV auditado. `AMR_R14_27_ordenes_auditadas.csv` es el corte inicial, no 27 ensayos adicionales. Los otros dos CSV de 29 son representaciones del mismo conjunto.
+- `optimizacion/`: análisis original, requisitos, resultados de CV, predicciones, nueve configuraciones y malla de 400. Ver LEEME.md. Los objetos de modelo entrenados no se guardaron en el paquete de origen; se ajustan al reproducir `analisis.py`.
+- [Anexo R14](../../resultados/Anexo_tecnico_R14.pdf): 15/29 entregas, 51,72%; 26 órdenes con replanificación registrada; CBF mínimo 82 mm. Cero colisiones observadas, según equipo (sin etiqueta independiente en JSON). MLP 40/40 según equipo; no consta latencia numérica ni iluminación nueva. Predicción temporal polinómica MAE 0,305 s, R² 0,854; ninguna combinación predicha alcanza 100 mm. Resultados exploratorios, sin óptimo seguro.
+- `evidencias/`: recortes de capturas de la interfaz del 14 de diciembre. Benchmark eFLL 10/10 contra referencia numérica; latencia individual 365 µs. No es comparación directa con MATLAB.
+- [Presentación PDF](../../resultados/MEC451_P1_Grupo1_Presentacion.pdf) y [PPTX](../../resultados/MEC451_P1_Grupo1_Presentacion.pptx): copia del archivo de Drive del equipo (11 diapositivas), exportada a PDF. Versión anterior a los resultados R14; debe actualizarse. Guía docente recomienda 12–15 diapositivas.
+- [Video original](../../resultados/AMR_Demostracion_2026-12-12.mp4): copia del enlace del informe, 33,37 s, anterior a R14. No se certifica demostración R14 completa o ausencia de cortes.
+- [Ficha A4](../../docs/AMR_Ficha_A4_Conexiones.pdf).
+
+## Pendientes
+CSV crudo de la prueba MLP 40 muestras, latencia y memoria incremental MLP, iluminación no vista; CSV eFLL y salida de MATLAB; comprobar el FIX CBF en hardware; completar factorial (una celda global o seis ensayos D4–A4), obtener óptimo seguro, cinco validaciones nuevas y diez pares comparativos; evidencia de reconocimiento automático del destino, rodeo libre y repetibilidad de giros. Faltan registros originales de simulación Avances 1–3 (curvas CNN, ROS/Gazebo y datos comparables), no deben confundirse con la campaña R14. El anexo contiene las novedades; el informe canónico y las diapositivas necesitan armonización. No se incluyeron datos sintéticos.
+
+## Enlaces de origen de la entrega
+- [Presentación en Drive](https://docs.google.com/presentation/d/1BqHSjA8t83aZf9YI_eCOrSxeRPZwHmSE/edit)
+- [Video en Drive](https://drive.google.com/file/d/1qOCJsikQG7GmTgtQqEsnAZucC-tTTZ5V/view)

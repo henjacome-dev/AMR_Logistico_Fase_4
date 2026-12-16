@@ -1,0 +1,22 @@
+{
+  "base_ino_expected": "04932ecaa00c4965273ffa670f794120facd4670",
+  "base_ino_distributed": "240521884ffecfa8d5077b0089f2e39cd94149cf",
+  "comparacion_backup_rc1": {
+    "ObstacleV2.h": {
+      "igual": true,
+      "igual_sin_credenciales": true
+    },
+    "MotorBench.h": {
+      "igual": true,
+      "igual_sin_credenciales": true
+    },
+    "AMR_v1_10_0.ino": {
+      "igual": true,
+      "igual_sin_credenciales": true
+    },
+    "RecoveryIntegration.h": {
+      "igual": true,
+      "igual_sin_credenciales": true
+    }
+  }
+}

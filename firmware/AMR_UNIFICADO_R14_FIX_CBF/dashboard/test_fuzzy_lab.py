@@ -1,0 +1,31 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+root=Path(__file__).parent
+html=(root/'index.html').read_text()
+mock='''<script>window.fzRequests=0;window.fzMode='valid';window.mlpRequests=0;window.mlpMode='valid';window.fetch=async(path,opts)=>{let d;if(path==='/api/unified')d={unified:true,revision:14,model:0,version:'1.9.6-b01h1'};else if(path==='/api/line/status')d={ready:true,blocked:false,trace_retained:false,result:'idle',applied_i:0,applied_d:0,pattern:'111',ir_fresh:true,token:3,id:20,start_guard:11};else if(path==='/datos')d={filteredUS:[21.6,16.1,19.3],edadUS:[124,189,59],cbf_mode:1,ir_diag:{adc_on:false}};else if(path.startsWith('/api/fuzzy/observe?')){fzRequests++;if(opts.method!=='GET')throw Error('Unexpected method');if(fzMode==='blocked')return {ok:false,status:409};const u=new URL(path,'http://192.168.4.1'),mm=+u.searchParams.get('mm'),a=+u.searchParams.get('alpha10'),x=Math.min(100,mm/a);const tr=(x,a,b,c,d)=>x<a||x>d?0:x>=b&&x<=c?1:x<b?(x-a)/(b-a):(d-x)/(d-c);const ref={0:11.121749,200:11.121749,300:12.175729469,350:13.133893531,450:14.187874,600:15.209915667,650:16.231957333,800:17.253999,360:14.187874,1200:17.253999};d={model:'MamdaniV2-eFLL-diagnostic',engine:0,mm,alpha10:a,cm_normalizado:x,mu_cerca:tr(x,0,0,20,40),mu_media:tr(x,25,45,45,70),mu_lejos:tr(x,55,80,100,100),efll_cm_s:ref[mm]||14.187874,latencia_us:20,actuacion:false};}else if(path==='/api/mlp'){window.mlpRequests++;if(opts.method!=='GET')throw Error('Unexpected method');if(mlpMode==='blocked')return {ok:false,status:409};d={model:'MLP-3-8-4',engine:0,status:'predicted',valid:true,station:'E3',color:'verde',probabilities:[.01,.02,.96,.01],r:123,g:456,b:789,c:1500,samples:10,age_ms:30,inference_us:45,parameter_bytes:272,scaler_bytes:24,heap_before_bytes:90000,heap_after_bytes:90000,min_heap_bytes:80000,sketch_bytes:1611878};if(mlpMode==='stale')Object.assign(d,{status:'stale',valid:false,station:'',probabilities:null});}else throw Error('Unexpected '+path);return {ok:true,json:async()=>d};};</script>'''
+html=html.replace('<script src="planner.js"></script>',mock+'<script src="planner.js"></script>')
+for f in ['planner.js','data.js','dashboard.js','native.js','live.js']:
+ s=(root/f).read_text()
+ if f=='live.js':s=s.replace("const bridgeAvailable=location.protocol==='http:'&&location.hostname==='192.168.4.1';","const bridgeAvailable=true;")
+ html=html.replace('<script src="'+f+'"></script>','<script>'+s+'</script>')
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);page=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=2);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content(html)
+ expect(page.locator('#bridgeBadge')).to_contain_text('AMR Unificado R14');page.get_by_role('button',name='Lógica Difusa',exact=True).tap();expect(page.locator('#fuzzyLab')).to_be_visible();assert page.evaluate('fzRequests')==0
+ # Match the real /datos payload: no ecoUS. Copy must not issue an inference or motor command.
+ page.locator('#fzSensor').tap();expect(page.locator('#fzMm')).to_have_value('161');expect(page.locator('#fzStatus')).to_contain_text('Valor copiado');assert page.evaluate('fzRequests')==0
+ # Explicit valid echo metadata is accepted if present; invalid ranges, modes, ages and echo states are rejected.
+ page.evaluate('(()=>{const old=liveState.sensors;liveState.sensors={...old,ecoUS:["VALID","VALID","VALID"]};document.getElementById("fzSensor").click();liveState.sensors=old;})()');expect(page.locator('#fzStatus')).to_contain_text('Valor copiado')
+ for override in ['{filteredUS:[100,-1,150]}','{filteredUS:[100,401,150]}','{edadUS:[10,351,10]}','{edadUS:[10,-1,10]}','{cbf_mode:2}',"{ecoUS:['VALID','TIMEOUT','VALID']}",'{ecoUS:null}']:
+  page.evaluate('(()=>{const old=liveState.sensors;liveState.sensors={...old,...('+override+')};document.getElementById("fzSensor").click();liveState.sensors=old;})()');expect(page.locator('#fzStatus')).to_contain_text('No hay una lectura frontal');assert page.evaluate('fzRequests')==0
+ page.evaluate('(()=>{const old=liveState.sensors_at;liveState.sensors_at=Date.now()/1000-4;document.getElementById("fzSensor").click();liveState.sensors_at=old;})()');expect(page.locator('#fzStatus')).to_contain_text('No hay una lectura frontal');assert page.evaluate('fzRequests')==0
+ print('PASS CBF: /datos without ecoUS, 16.1 cm -> 161 mm, optional VALID echo, rejection of invalid range, age, mode, echo and stale snapshot, no inference on copy')
+ page.locator('#fzMm').fill('450')
+ page.locator('#fzRun').tap();expect(page.locator('#fzOutput')).to_have_text('14.18787');expect(page.locator('#fzMid')).to_have_text('1.000');assert page.evaluate('fzRequests')==1
+ page.wait_for_timeout(1200);assert page.evaluate('fzRequests')==1
+ page.locator('#fzBench').tap();expect(page.locator('#fzSummary')).to_contain_text('10/10 dentro');assert page.evaluate('fzRequests')==11;expect(page.locator('#fzDownload')).to_be_enabled()
+ with page.expect_download() as dl:page.locator('#fzDownload').tap()
+ assert dl.value.suggested_filename=='resultados_efll.csv';assert len(dl.value.path().read_text().splitlines())==11
+ page.evaluate("fzMode='blocked'");page.locator('#fzBench').tap();expect(page.locator('#fzSummary')).to_contain_text('incompleto: 0/10');expect(page.locator('#fzDownload')).to_be_disabled();assert page.evaluate('fzRequests')==12
+ page.evaluate('liveSubmitting=true');page.locator('#fzRun').tap();expect(page.locator('#fzStatus')).to_contain_text('detenido');assert page.evaluate('fzRequests')==12;page.evaluate('liveSubmitting=false')
+ page.get_by_role('button',name='Aprendizaje',exact=True).tap();expect(page.locator('#learning')).to_be_visible();page.locator('#mlpRead').tap();expect(page.locator('#mlpStation')).to_have_text('E3 · Verde');page.get_by_role('button',name='Navegación en vivo',exact=True).tap();assert page.locator('#map .node').count()==16;assert not errors,errors
+ print('PASS mobile: manual GET, no polling, 10-case benchmark, CSV download, blocked HTTP 409 and mission, MLP intact, navigation intact, no JS errors (mock transport)');b.close()

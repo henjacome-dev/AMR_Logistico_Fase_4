@@ -1,0 +1,6 @@
+PASS: validación de entradas, diez membresías y formato JSON (stub de eFLL, no inferencia real).
+PASS: navegador móvil, GET manual, sin polling, diez casos simulados, CSV, HTTP 409, bloqueo de misión, MLP intacta, navegación intacta, sin errores JS.
+PASS: prueba Aprendizaje original.
+PASS: seis pruebas del supervisor original (V1, RC1, Astra, replan, no ruta, STOP).
+PASS: auditoría de SHA-256 y reconstrucción exacta de los tres Engine.cpp eliminando exclusivamente las nuevas inserciones. Seis recursos GZIP coinciden con fuentes. Definiciones y reglas eFLL idénticas a MamdaniV2 original.
+PENDIENTE: compilación Arduino-ESP32, memoria, prueba eFLL real, MATLAB, regresión física.

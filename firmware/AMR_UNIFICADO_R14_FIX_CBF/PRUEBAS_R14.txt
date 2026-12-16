@@ -1,0 +1,26 @@
+PASS selector: default, 4 modes, 3 engines, one setup/loop each, STBY low, invalid NVS and failed writes
+PASS factorial admission 9/9 and invalid parameters
+PASS lazy buffers, inactive models unallocated, original capacities and idempotence
+PASS three real controller headers compiled together, independent NVS, only V1 initialized
+PASS v1 mission
+PASS v110 mission
+PASS astra mission
+PASS astra A* checkpoint replan
+PASS astra blocked goal
+PASS v1 visibility STOP
+PASS factorial A* checkpoint replan
+PASS factorial A* checkpoint replan
+PASS factorial A* checkpoint replan
+PASS factorial A* checkpoint replan
+PASS factorial A* checkpoint replan
+PASS factorial A* checkpoint replan
+PASS factorial A* checkpoint replan
+PASS factorial A* checkpoint replan
+PASS factorial A* checkpoint replan
+PASS rejection astra LOW 1.2
+PASS rejection astra HIGH 0.8
+PASS rejection factorial HIGH 0.9
+PASS factorial visibility STOP
+PASS Chromium 390x844: mocked native API, tactile A*, active model mismatch, factorial selector, isolated alpha, Profile Studio, no JS errors
+PASS: Aprendizaje móvil, GET manual, probabilidades y métricas, sin polling, muestra obsoleta, HTTP 409, bloqueo de misión, regreso a navegación, sin errores JS
+PASS mobile: manual GET, no polling, 10-case benchmark, CSV download, blocked HTTP 409 and mission, MLP intact, navigation intact, no JS errors (mock transport)

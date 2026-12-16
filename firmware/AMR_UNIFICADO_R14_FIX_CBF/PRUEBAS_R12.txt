@@ -1,0 +1,14 @@
+PASS lazy buffers, inactive models unallocated, original capacities and idempotence
+PASS three real controller headers compiled together, independent NVS, only V1 initialized
+PASS selector: default, 3 models, one setup/loop each, STBY low, invalid NVS and failed writes
+0.00s A2 ('follow', 'running', 3)
+0.00s B2 ('finished', 'line_junction', 3)
+0.00s A2 ('follow', 'running', 3)
+0.00s B2 ('finished', 'line_junction', 3)
+0.00s A2 ('follow', 'running', 3)
+0.00s B2 ('finished', 'line_junction', 3)
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.013s
+
+OK

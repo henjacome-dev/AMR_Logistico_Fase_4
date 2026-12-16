@@ -1,0 +1,56 @@
+{
+  "base": "AMR_UNIFICADO_R13_MLP.zip",
+  "original_count": 148,
+  "unchanged_count": 144,
+  "changed": {
+    "dashboard/dashboard.js": {
+      "before": "68fdab533badcef28f103060c7d568705c907cec67be274a186f1c16a11dc10b",
+      "after": "91b08975c8d2222193b0b99dbafa43457946e7ce32e37957ef0ced4695151de8"
+    },
+    "dashboard/index.html": {
+      "before": "54f115424ee1f0489bac53f5aa2ed7a0f7f3c93210265061e1e1cc0d10e5b477",
+      "after": "d7652875ec954526546558a9295d3b540750ce49377ef1e5ea5f2a82974ab5d9"
+    },
+    "firmware/AMR_Unificado/src/DashboardAssets.cpp": {
+      "before": "3b2e0fc6fb8335203254250e231d8cf126f78f7f9a5266042950e0d3151fab34",
+      "after": "539e78ac13727e592984b40a5402102a08cb0626b510366d21aed9c5f2039e95"
+    },
+    "firmware/AMR_Unificado/src/DashboardAssets.h": {
+      "before": "296639496dc74c0a3dc5a2c24982be86b64f6ae8ff3a76c7e8953a57ae7be6b6",
+      "after": "6385154c17b9e4832e42c09e7db1dd264af4e4f4e2f3a9391d4ad19a02767696"
+    }
+  },
+  "added": [
+    "dashboard/test_aprendizaje.py",
+    "LEEME_APRENDIZAJE.md",
+    "PRUEBAS_APRENDIZAJE.txt",
+    "AUDITORIA_APRENDIZAJE.json"
+  ],
+  "gzip_sizes": {
+    "INDEX": {
+      "before": 23904,
+      "after": 26338
+    },
+    "DASHBOARD": {
+      "before": 15680,
+      "after": 15697
+    },
+    "PLANNER": {
+      "before": 874,
+      "after": 874
+    },
+    "DATA": {
+      "before": 5482,
+      "after": 5482
+    },
+    "NATIVE": {
+      "before": 5914,
+      "after": 5914
+    },
+    "LIVE": {
+      "before": 4397,
+      "after": 4397
+    }
+  },
+  "verification": "all 6 gzip resources match source bytes; all 3 Engine.cpp and MLP files identical to base"
+}

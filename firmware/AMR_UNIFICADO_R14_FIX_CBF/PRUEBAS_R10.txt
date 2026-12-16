@@ -1,0 +1,26 @@
+R10 — Pruebas de escritorio (no ESP32 ni movimiento físico)
+--- Dispatcher ---
+PASS selector: default, 3 models, one setup/loop each, STBY low, invalid NVS and failed writes
+--- Aislamiento de controladores ---
+PASS three real controller headers compiled together, independent NVS, only V1 initialized
+--- Bridge / selector ---
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+0.00s A2 ('follow', 'running', 3)
+0.00s B2 ('finished', 'line_junction', 3)
+0.00s A2 ('follow', 'running', 3)
+0.00s B2 ('finished', 'line_junction', 3)
+0.00s A2 ('follow', 'running', 3)
+0.00s B2 ('finished', 'line_junction', 3)
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.011s
+
+OK
+--- Chromium ---
+PASS: A* real, replan, 3 perfiles x 3 modelos, aislamiento, restauración, sensores, sin errores JS (ejecutado en esta sesión)
+--- Compilación ESP32 ---
+NO EJECUTADA: arduino-cli y toolchain ESP32 no instalados. Memoria y compilación completa pendientes.

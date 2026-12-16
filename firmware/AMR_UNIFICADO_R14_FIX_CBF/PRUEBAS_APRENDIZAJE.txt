@@ -1,0 +1,10 @@
+PASS: Aprendizaje móvil, GET manual, probabilidades y métricas, sin polling, muestra obsoleta, HTTP 409, bloqueo de misión, regreso a navegación, sin errores JS
+PASS Chromium 390x844: mocked native API, tactile A*, active model mismatch, no JS errors
+PASS v1 mission
+PASS v110 mission
+PASS astra mission
+PASS astra A* checkpoint replan
+PASS astra blocked goal
+PASS v1 visibility STOP
+PASS SHA-256: solo cuatro archivos de interfaz modificados; seis recursos GZIP coinciden con sus fuentes.
+PENDIENTE: compilación Arduino-ESP32, prueba física y regresión en pista.

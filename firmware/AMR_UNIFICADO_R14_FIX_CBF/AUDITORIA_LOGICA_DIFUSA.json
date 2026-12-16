@@ -1,0 +1,47 @@
+{
+  "base": "AMR_UNIFICADO_R13_MLP_APRENDIZAJE.zip",
+  "original_count": 152,
+  "unchanged_count": 145,
+  "changed": {
+    "dashboard/dashboard.js": {
+      "before": "91b08975c8d2222193b0b99dbafa43457946e7ce32e37957ef0ced4695151de8",
+      "after": "986267e6731c922ba9758610e3b912e00b2b508042345360c9fbf55562fcd551"
+    },
+    "dashboard/index.html": {
+      "before": "d7652875ec954526546558a9295d3b540750ce49377ef1e5ea5f2a82974ab5d9",
+      "after": "d190bec394de5f328acc1364fb94ef84d972c756898389aa6646b44ceb28e151"
+    },
+    "firmware/AMR_Unificado/src/DashboardAssets.cpp": {
+      "before": "539e78ac13727e592984b40a5402102a08cb0626b510366d21aed9c5f2039e95",
+      "after": "bcb74c438732d5caefa8d6bf28fffd80ef151f0de20696fa2acbd9b6b445a4ac"
+    },
+    "firmware/AMR_Unificado/src/DashboardAssets.h": {
+      "before": "6385154c17b9e4832e42c09e7db1dd264af4e4f4e2f3a9391d4ad19a02767696",
+      "after": "0a76e28f00215be1120c07f48bda454e44db9761b21c2c91b72e17371d1e46ce"
+    },
+    "firmware/AMR_Unificado/src/astra/Engine.cpp": {
+      "before": "fc01039f0f4955bbd312a492f6b36fd46e72fe1fd21b62d95b8e83f2784fbf91",
+      "after": "b804ba85ea9327addf17c5cde22d06a5c5280926b11106cff6cb03499edf389b"
+    },
+    "firmware/AMR_Unificado/src/v1/Engine.cpp": {
+      "before": "6edcdc864fe0f841d17700287c7d68825198ff0c6b993dfdd79d5b6704ca7ae9",
+      "after": "8e68e3ca89fa7a86d08a822658b4db0e1d099b00180a639aa4bf2d931f81adc3"
+    },
+    "firmware/AMR_Unificado/src/v110/Engine.cpp": {
+      "before": "0ef91740c2f51ecfd9bc9557ad9b427848e06a7861f8fe0f410df1b4a8743faa",
+      "after": "ccc05121cd3fed4e4ed0e707f726ece5f847b54babfba709a10c8bf60fac50e8"
+    }
+  },
+  "added": [
+    "AUDITORIA_LOGICA_DIFUSA.json",
+    "LEEME_LOGICA_DIFUSA.md",
+    "PRUEBAS_LOGICA_DIFUSA.txt",
+    "dashboard/test_fuzzy_lab.py",
+    "firmware/AMR_Unificado/src/FuzzyObserver.h",
+    "pruebas/test_fuzzy_observer.cpp",
+    "validacion_difusa/comparar.py",
+    "validacion_difusa/comparar_matlab.m",
+    "validacion_difusa/referencia_numerica.csv"
+  ],
+  "validation": "exact original Engine.cpp recovered after removing endpoint/include; six gzip resources verified; eFLL model construction and evaluation code preserved; simulated tests only"
+}

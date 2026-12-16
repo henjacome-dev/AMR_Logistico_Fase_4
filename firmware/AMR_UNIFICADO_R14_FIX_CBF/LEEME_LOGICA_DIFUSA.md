@@ -1,0 +1,13 @@
+# R13 + Aprendizaje + Lógica Difusa
+
+Base: AMR_UNIFICADO_R13_MLP_APRENDIZAJE.zip. Conservar una copia del R13 funcional. Copiar Credenciales.h local a firmware/AMR_Unificado, compilar AMR_Unificado.ino con la misma placa, core ESP32, particiones y bibliotecas (incluida eFLL ya requerida por RC1/Astra). Cargar con potencia de motores físicamente desconectada. Conectar al Wi-Fi del AMR y abrir http://192.168.4.1; recargar sin caché. No requiere bibliotecas nuevas en la configuración R13.
+
+## Uso estacionario
+- Abrir Lógica Difusa. Introducir distancia entera en mm (0–4000) y escala 0.8, 1.0 o 1.2. Evaluar Mamdani.
+- Opcional: copiar frontal CBF Standard de la última telemetría válida, sin nueva lectura ni comando. La distancia es una entrada del banco, no una medición de la velocidad ni necesariamente el filtro del motor activo.
+- Ejecutar 10 casos: diez GET secuenciales por acción manual; descarga resultados_efll.csv solo si los diez casos se completan. No hay polling adicional. Se muestra comparación con referencia numérica histórica, no MATLAB. La instancia eFLL se inicializa una vez en reposo y permanece separada de MamdaniV2 de navegación. V1 no usa Mamdani para locomoción; el banco sigue siendo independiente y accesible en V1.
+- Para MATLAB: copiar resultados_efll.csv a validacion_difusa, abrir esa carpeta en MATLAB con Fuzzy Logic Toolbox, ejecutar comparar_matlab. Luego en PowerShell, desde validacion_difusa: python comparar.py. Genera comparacion_final.csv solo con ambas mediciones reales; tolerancia propuesta 0.05 cm/s. El archivo referencia_numerica.csv es previo, no se presenta como medición nueva.
+- API GET /api/fuzzy/observe?mm=450&alpha10=10. Guardas HTTP existentes más bloqueo por actividad de motor, calibración, OTA, cambios de perfil y micro-ROS. No comandos de movimiento. La salida del centroide no es consigna aplicada ni velocidad medida. Una salida positiva a 0 mm no autoriza marcha. No desactivar protecciones. Si se bloquea, no forzar: detenerse y revisar el estado.
+
+## Límites y auditoría
+No se modifica ningún controlador de locomoción, sensor, MLP, MamdaniV2 original, supervisor, calibración ni perfil. Solo registro del endpoint en Engine.cpp y recursos del dashboard. Se añade una instancia eFLL, inicializada bajo demanda (consumo adicional de memoria por comprobar). Pruebas de escritorio con stub y navegador con transporte simulado; no constituyen validación eFLL ni prueba física. No se compiló para ESP32 en este entorno. No se ejecutó MATLAB. Los manifiestos anteriores son históricos; consultar AUDITORIA_LOGICA_DIFUSA.json. Antes de recuperar potencia de motores, comprobar firmware en reposo y luego regresión controlada.

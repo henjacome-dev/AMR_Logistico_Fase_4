@@ -1,0 +1,4 @@
+PASS: six native supervisor mock scenarios (V1, RC1, Astra, checkpoint replan, blocked goal, visibility STOP); model switching mocked.
+PASS: Chromium mobile 390x844 with in-memory mocked API; sandbox blocks navigation to private IP.
+PASS: six gzip assets byte-for-byte round trip and shared definitions; three root and mission route registrations; all motor controller headers identical to R12.
+PENDING: real ESP32 compilation/link, actual browser via AP, physical tests and heap after startup.
