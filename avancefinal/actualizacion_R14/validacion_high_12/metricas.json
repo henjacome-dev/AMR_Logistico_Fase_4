@@ -1,0 +1,35 @@
+{
+  "n": 5,
+  "exitos": 5,
+  "cumple_cbf_100": 3,
+  "replanes": 5,
+  "giros": 15,
+  "colisiones": "no acreditadas por JSON",
+  "tiempo_s": {
+    "prediccion": 28.91070837917519,
+    "media": 30.4772,
+    "de_muestral": 0.49830231787540363,
+    "minimo": 29.704,
+    "maximo": 30.902,
+    "mae": 1.5664916208248094,
+    "rmse": 1.6286620760963086,
+    "sesgo_real_menos_pred": 1.5664916208248094,
+    "diferencia_media_pct": 5.418378547767366
+  },
+  "distancia_cbf_mm": {
+    "prediccion": 101.37742176849663,
+    "media": 103.8,
+    "de_muestral": 6.97853852894716,
+    "minimo": 95,
+    "maximo": 112,
+    "mae": 5.924515646300674,
+    "rmse": 6.69543764721575,
+    "sesgo_real_menos_pred": 2.422578231503368,
+    "diferencia_media_pct": 2.3896625000342953
+  },
+  "distancia_bruta_media_mm": 107.8,
+  "entrenamiento_congelado": 35,
+  "registros_totales": 40,
+  "exitos_totales": 26,
+  "perfil_final": "no evaluado"
+}
