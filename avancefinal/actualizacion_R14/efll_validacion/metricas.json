@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-16",
+  "n": 10,
+  "motor": "Astra",
+  "engine": 2,
+  "tolerancia_cm_s": 0.05,
+  "metodo_matlab": "Mamdani_numerico_MATLAB_base",
+  "Fuzzy_Logic_Toolbox": false,
+  "comparacion_matlab_efll": {
+    "MAE_cm_s": 9.1325e-07,
+    "RMSE_cm_s": 1.062895045843087e-06,
+    "max_cm_s": 2.4166667e-06,
+    "casos_dentro_tolerancia": 10
+  },
+  "comparacion_efll_referencia": {
+    "MAE_cm_s": 9.132e-07,
+    "RMSE_cm_s": 1.062925209034013e-06,
+    "max_cm_s": 2.417e-06,
+    "casos_dentro_tolerancia": 10
+  },
+  "latencia_efll_us": {
+    "media": 585,
+    "mediana": 393.0,
+    "min": 368,
+    "max": 1245,
+    "desviacion_estandar_muestral": 296.3661399163017
+  },
+  "sha256_originales": {
+    "resultados_efll.csv": "3d4fecee486a8ce428ff658f3c72945fa7c8f624bdae8a72e6abcbfdd2c9aa22",
+    "resultados_matlab.csv": "201310475c6e182c1f938a5caee9c6525cefc3275bdee7e3b0e832793c24b222"
+  }
+}
